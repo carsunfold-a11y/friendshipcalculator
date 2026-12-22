@@ -1,0 +1,16 @@
+title: "FriendshipCalculator.in"
+url: "https://friendshipcalculator.in"
+baseurl: ""
+lang: en-IN
+contact_email: "contact@friendshipcalculator.in"
+encoding: "utf-8"
+timezone: Asia/Kolkata
+theme: null
+# The template and editing guide stay in the repository.
+exclude:
+  - _guide
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
