@@ -1,0 +1,11 @@
+<dialog id="share-dialog" data-game-url="{{ '/' | absolute_url }}" aria-labelledby="shareTitle">
+ <button type="button" class="close" aria-label="Close" id="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+ <h2 id="shareTitle">Share with friends</h2>
+ <textarea readonly aria-label="Message to share" id="preview" dir="auto"></textarea>
+ <div class="social">
+  <a class="action" id="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+  <button type="button" class="action" id="copyMessage">Copy message</button>
+  <button type="button" class="action" id="native" hidden>More options</button>
+ </div>
+ <p id="feedback" role="status"></p>
+</dialog>

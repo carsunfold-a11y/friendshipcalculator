@@ -1,0 +1,36 @@
+{% assign canonical = page.url | absolute_url %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+<link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
+<meta name="theme-color" content="#fffbf0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page.social_title | default: page.title | escape }}">
+<meta property="og:description" content="{{ page.social_description | default: page.description | escape }}">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="{{ '/assets/fonts/dm-bold.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if page.url == '/' %}
+<link rel="stylesheet" href="{{ '/assets/css/calculator.css' | relative_url }}">
+{% else %}
+<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}">
+{% endif %}
+{% include schema.html %}
+<noscript>
+  <style>
+    #menu, #invite { display: none }
+    .bar { flex-wrap: wrap; padding-block: 12px }
+    #main-nav { width: 100% }
+    #menu[aria-expanded="false"] + #menu-links {
+      display: flex; flex-wrap: wrap; gap: 4px 16px; width: auto;
+      position: static; background: none; border: none; padding: 0;
+      max-height: none; box-shadow: none
+    }
+    #menu-links a, #menu-links a + a { border: none; min-height: 0; padding: 5px 0 }
+  </style>
+</noscript>

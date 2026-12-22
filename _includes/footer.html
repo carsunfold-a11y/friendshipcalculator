@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="foot-main">
+    <div id="about">
+      <h2>About {{ site.title | escape }}</h2>
+      <p>Remember writing two names on the last page of a school notebook? Try the <a href="{{ '/' | relative_url }}">name calculator</a> for a duo nickname, or count matching letters in our <a href="{{ '/' | relative_url }}#paper">paper game</a>.</p>
+    </div>
+    <div id="contact">
+      <h2>Contact us</h2>
+      <p>Found a bug or have a nickname idea? <a href="{{ '/contact-us.html' | relative_url }}">Get in touch</a>.</p>
+      <a href="mailto:{{ site.contact_email | escape }}">{{ site.contact_email | escape }}</a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <p>© <span id="year">{{ site.time | date: '%Y' }}</span> {{ site.title | escape }}</p>
+    <nav aria-label="Footer" id="privacy">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      {% for item in site.data.navigation.footer %}
+      <a href="{{ item.url | relative_url | escape }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+      {% endfor %}
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>

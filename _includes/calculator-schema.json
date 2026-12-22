@@ -1,0 +1,48 @@
+{
+      "@type": "WebApplication",
+      "@id": "{{ home }}#calculator",
+      "url": "{{ home }}",
+      "name": "Friendship Calculator",
+      "description": "A free name game that gives two friends a percentage, a duo nickname and a question to ask each other.",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "featureList": [
+        "Friendship score by name",
+        "Duo nickname and conversation starter",
+        "Downloadable PNG score card",
+        "WhatsApp sharing"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "{{ home }}#paper",
+      "url": "{{ home }}#paper",
+      "name": "How to calculate a friendship percentage on paper",
+      "description": "Pair up matching letters in two names to calculate a separate score by hand.",
+      "inLanguage": "en-IN",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "url": "{{ home }}#write",
+          "text": "Write one name above the other. Ignore spaces, punctuation and capital letters."
+        },
+        {
+          "@type": "HowToStep",
+          "url": "{{ home }}#match",
+          "text": "Circle a letter in the first name and its match in the second. Use each letter only once. Keep going until there are no more pairs."
+        },
+        {
+          "@type": "HowToStep",
+          "url": "{{ home }}#count",
+          "text": "Count all the circled letters in both names. Divide by the total number of letters, multiply by 100 and round to the nearest whole number."
+        }
+      ]
+    }

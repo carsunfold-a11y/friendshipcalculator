@@ -1,0 +1,21 @@
+# The main links appear in the header on every page.
+main:
+  - label: Calculator
+    url: "/"
+  - label: How to play
+    url: "/#how"
+  - label: Score guide
+    url: "/#score-guide"
+  - label: Paper game
+    url: "/#paper"
+  - label: FAQs
+    url: "/#faq"
+
+# These links appear in the footer and in the mobile menu.
+footer:
+  - label: About Us
+    url: "/about-us.html"
+  - label: Contact Us
+    url: "/contact-us.html"
+  - label: Privacy Policy
+    url: "/privacy-policy.html"

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.lang | escape }}">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  {% include symbols.html %}
+  {% include header.html %}
+  <main id="content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% include share.html %}
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% if page.script %}
+  <script defer src="{{ '/assets/js/' | append: page.script | relative_url }}"></script>
+  {% endif %}
+</body>
+</html>

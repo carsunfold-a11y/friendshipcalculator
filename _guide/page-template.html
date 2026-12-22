@@ -1,0 +1,16 @@
+---
+layout: default
+title: "Your page title | FriendshipCalculator.in"
+description: "Write one clear sentence about the question this page answers."
+label: "Your page title"
+---
+<div class="wrap">
+  {% include breadcrumbs.html %}
+  <article class="guide-page">
+    <h1>{{ page.label | escape }}</h1>
+    <p>Start with a direct answer for the reader.</p>
+    <h2>Give a worked example</h2>
+    <p>Replace this paragraph with your own example and explain the steps.</p>
+    <a class="btn primary" href="{{ '/' | relative_url }}">Try the calculator</a>
+  </article>
+</div>

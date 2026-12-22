@@ -1,0 +1,29 @@
+<a class="skip" href="#content">Skip to content</a>
+<header id="top" class="site-header">
+  <div class="bar">
+    <a class="brand" href="{% if page.url == '/' %}#top{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="{{ site.title | escape }} home">
+      <svg viewBox="0 0 68 50" aria-hidden="true">
+        <use href="#smile" fill="#ffdc51" width="41" height="41" x="1" y="2" transform="rotate(-13 21 22)"/>
+        <use href="#love" fill="#ff91bc" width="43" height="43" x="24" y="7" transform="rotate(13 45 29)"/>
+      </svg>
+      <span>FriendshipCalculator<b>.in</b></span>
+    </a>
+    <nav aria-label="Main" id="main-nav">
+      <button id="menu" type="button" aria-label="Navigation menu" aria-controls="menu-links" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H21M3 19H21"/></svg>
+      </button>
+      <div id="menu-links">
+        {% for item in site.data.navigation.main %}
+        <a href="{% if page.url == '/' and item.url == '/' %}#top{% else %}{{ item.url | relative_url | escape }}{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+        {% endfor %}
+        {% for item in site.data.navigation.footer %}
+        <a class="mobile-link" href="{{ item.url | relative_url | escape }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+    <button type="button" class="action invite" id="invite" aria-label="Share with friends" aria-haspopup="dialog" aria-controls="share-dialog">
+      <svg class="icon" aria-hidden="true"><use href="#share"/></svg>
+      <span>Share<span class="long"> with friends</span></span>
+    </button>
+  </div>
+</header>
