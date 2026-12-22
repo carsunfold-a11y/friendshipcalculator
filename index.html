@@ -3,18 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Friendship Calculator – Check Your Friendship Score by Name</title>
-<meta name="description" content="Enter two names to find your friendship percentage, get a fun duo nickname and save a shareable score card. Try the free friendship calculator with your best friend.">
+<title>Friendship Calculator by Names – Check Your Percentage</title>
+<meta name="description" content="Enter two names to get a friendship score, a duo nickname and a question to ask your friend. Save your result as a card or try the matching game on paper.">
 <link rel="canonical" href="https://friendshipcalculator.in/">
 <meta name="theme-color" content="#fffbf0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Friendship Calculator – What's your friendship score?">
-<meta property="og:description" content="Two names, one friendship score. Find your duo nickname and share your result with a friend.">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="FriendshipCalculator.in">
+<meta property="og:title" content="Friendship Calculator – What’s our score?">
+<meta property="og:description" content="Try our names to get a friendship percentage, a nickname and a question for us both.">
 <meta property="og:url" content="https://friendshipcalculator.in/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff91bc' stroke='%23211c29' stroke-width='3' d='M24 12C12 -5 -9 14 10 31L24 43L38 31C57 14 36 -5 24 12Z'/%3E%3Cpath stroke='%23211c29' stroke-width='3' stroke-linecap='round' fill='none' d='M17 18v3M31 18v3M19 26q5 7 10 0'/%3E%3C/svg%3E">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Friendship Calculator","url":"https://friendshipcalculator.in/","description":"A playful name-based friendship test that creates a score and a downloadable card for two friends.","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://friendshipcalculator.in/#website",
+      "url": "https://friendshipcalculator.in/",
+      "name": "FriendshipCalculator.in",
+      "alternateName": "Friendship Calculator",
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://friendshipcalculator.in/#webpage",
+      "url": "https://friendshipcalculator.in/",
+      "name": "Friendship Calculator by Names – Check Your Percentage",
+      "description": "Enter two names to get a friendship score, a duo nickname and a question to ask your friend. Save your result as a card or try the matching game on paper.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://friendshipcalculator.in/#website"
+      },
+      "mainEntity": {
+        "@id": "https://friendshipcalculator.in/#calculator"
+      },
+      "hasPart": {
+        "@id": "https://friendshipcalculator.in/#paper"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://friendshipcalculator.in/#calculator",
+      "url": "https://friendshipcalculator.in/",
+      "name": "Friendship Calculator",
+      "description": "A free name game that gives two friends a percentage, a duo nickname and a question to ask each other.",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript enabled",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "INR"
+      },
+      "featureList": [
+        "Friendship score by name",
+        "Duo nickname and conversation starter",
+        "Downloadable PNG score card",
+        "WhatsApp sharing"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://friendshipcalculator.in/#paper",
+      "url": "https://friendshipcalculator.in/#paper",
+      "name": "How to calculate a friendship percentage on paper",
+      "description": "Pair up matching letters in two names to calculate a separate score by hand.",
+      "inLanguage": "en-IN",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "url": "https://friendshipcalculator.in/#write",
+          "text": "Write one name above the other. Ignore spaces, punctuation and capital letters."
+        },
+        {
+          "@type": "HowToStep",
+          "url": "https://friendshipcalculator.in/#match",
+          "text": "Circle a letter in the first name and its match in the second. Use each letter only once. Keep going until there are no more pairs."
+        },
+        {
+          "@type": "HowToStep",
+          "url": "https://friendshipcalculator.in/#count",
+          "text": "Count all the circled letters in both names. Divide by the total number of letters, multiply by 100 and round to the nearest whole number."
+        }
+      ]
+    }
+  ]
+}
 </script>
 <style>
 /* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
@@ -131,7 +210,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #8d6dfc;outline-offset:5px}
 button:disabled{cursor:wait;opacity:.7}
 header{border-bottom:2px solid var(--ink);background:var(--cream)}
-.bar,footer{width:min(1180px,91%);margin:auto;display:flex;align-items:center;justify-content:space-between}
+.bar{width:min(1180px,91%);margin:auto;display:flex;align-items:center;justify-content:space-between}
 .bar{height:82px}
 .brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:-1.1px;font-size:22px;font-weight:700;-webkit-text-stroke:.4px;line-height:1}
 .brand svg{width:62px;height:50px}
@@ -139,7 +218,7 @@ header{border-bottom:2px solid var(--ink);background:var(--cream)}
 nav,.action,.row,.note,.reset,.social{display:flex;align-items:center;justify-content:center}
 nav{gap:35px;font-weight:700;font-size:16px}
 .action{gap:10px;border:var(--edge);border-radius:15px;padding:13px 20px;box-shadow:3px 4px 0 var(--ink);transition:transform .16s,box-shadow .16s;background:white;line-height:1.25}
-.action:hover{transform:translate(-1px,-2px);box-shadow:4px 6px var(--ink);color:var(--ink)}
+.action:hover{box-shadow:4px 6px var(--ink);color:var(--ink)}
 .action:active{transform:translate(2px,3px);box-shadow:1px 1px var(--ink)}
 .invite{background:var(--yellow);border-radius:30px;padding:10px 20px;box-shadow:2px 3px var(--ink);font-size:15px;gap:9px}
 .invite svg{width:18px;height:18px;stroke-width:2.4}
@@ -155,7 +234,7 @@ label{display:block;font-weight:700;font-size:17px;letter-spacing:-.02em;margin:
 .entry{display:flex;align-items:center;position:relative}
 .entry svg{position:absolute;left:17px;width:30px;height:30px;pointer-events:none}
 input{background:#fffcf6;border:2px solid var(--ink);border-radius:14px;width:100%;height:59px;padding:0 15px 0 60px;font-size:17px;min-width:0}
-input::placeholder{color:#77717d;opacity:1}
+input::placeholder{color:#706a75;opacity:1}
 input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px #eee7ff}
 input[aria-invalid=true]{border-color:#b02047}
 .error{font-size:14px;color:#b02047;margin-top:5px}
@@ -194,14 +273,11 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:'+';font-size:27px;line-height:1;color:var(--purple)}
 details[open] summary::after{content:'−'}
 .faq p{padding:0 22px 22px 0}
-footer{padding:25px 0;border-top:2px solid;gap:16px;flex-wrap:wrap;font-size:15px}
-footer p{color:var(--muted)}
-footer a{font-weight:700}
 #result{text-align:center}
-#pair{font-size:24px;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.25}
+#pair{font-size:24px;font-weight:700;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.25}
 #pair:focus{outline:0}
 #score{display:block;color:var(--purple);font-size:clamp(74px,8vw,100px);line-height:1.15;letter-spacing:-.065em;-webkit-text-stroke:.025em}
-#duo{display:inline-block;background:var(--yellow);border:2px solid;padding:5px 16px;transform:rotate(-2deg);font-size:20px;letter-spacing:-.025em;border-radius:10px;margin:4px 0 14px}
+#duo{display:inline-block;line-height:1.15;background:var(--yellow);border:2px solid;padding:5px 16px;transform:rotate(-2deg);font-size:20px;letter-spacing:-.025em;border-radius:10px;margin:4px 0 14px}
 #message{color:var(--muted);font-size:16px;margin:0 auto 23px;max-width:390px}
 .row{gap:12px}
 .row .action{padding:14px 8px;font-size:16px;flex:1;gap:7px}
@@ -212,7 +288,7 @@ dialog{width:min(410px,92%);border:var(--edge);box-shadow:5px 6px var(--ink);bor
 dialog::backdrop{background:#211c298c}
 dialog h2{font-size:29px;margin:0 0 18px}
 .close{position:absolute;right:15px;top:14px;padding:5px}
-textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);padding:12px;border-radius:12px;display:block;background:var(--cream);margin-bottom:18px;height:130px}
+textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);padding:12px;border-radius:12px;display:block;background:var(--cream);margin-bottom:18px;height:170px}
 .social{flex-direction:column;gap:13px}
 .social>*{width:100%;font-weight:700;font-size:17px}
 #wa{background:#92edba}
@@ -237,7 +313,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
 }
 @media(max-width:680px){
  .bar{height:67px;width:92%}.brand{font-size:clamp(16px,4.3vw,20px);letter-spacing:-.85px;gap:5px}.brand svg{width:44px;height:40px}
- nav a{display:none}.invite{font-size:14px;padding:8px 12px;gap:6px;border-width:2px}.invite svg{width:16px;height:16px}.long{display:none}
+ .invite{font-size:14px;padding:8px 12px;gap:6px;border-width:2px}.invite svg{width:16px;height:16px}.long{display:none}
  .hero{padding:35px 18px 66px}.wave{height:27px}
  h1{font-size:clamp(44px,12.6vw,60px);line-height:1.01}h1 span{display:table;margin:auto}
  .lead{font-size:16px;max-width:310px;margin-top:18px;line-height:1.4}
@@ -252,10 +328,191 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
  .how{padding:32px 22px 47px}.how h2{gap:9px}.how h2 svg{width:23px}
  .steps{margin-top:32px}.steps article{grid-template-columns:60px 1fr;gap:0 15px}.steps svg{width:60px}.steps p{font-size:15px}.steps h3{font-size:21px}
  .faq{padding:48px 22px 56px}.faq h2{margin-bottom:19px}.faq summary{font-size:17px}
- footer{justify-content:center;flex-direction:column;font-size:14px}
+ 
  .row{gap:9px}.row .action{font-size:14px;padding:13px 5px}.row svg{width:17px;height:17px}
 }
 @media(max-width:355px){input{padding-right:6px}.invite{padding:7px 9px}.invite svg{display:none}.brand svg{width:36px}.row{flex-direction:column}.row .action{width:100%}#calculate{font-size:16px}.how h2 svg{display:none}}
+/* Navigation and keyboard access */
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;left:15px;top:10px;z-index:5;background:white;padding:10px 16px;font-weight:bold;border:2px solid}
+header{position:relative;z-index:3}
+.bar{gap:22px}
+#main-nav{display:flex;align-items:center;gap:clamp(18px,2.1vw,32px);margin-left:auto}
+#main-nav a{padding:10px 0}
+#menu{display:none}
+#main-nav .extra-link{display:none}
+#pair:focus,.skip:focus{scroll-margin-top:90px}
+.form-links{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:19px}
+.form-links button{margin:0;min-height:36px}
+.text-button{font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.text-button:hover{color:var(--purple)}
+#question{margin:13px auto 20px;max-width:370px;font-size:16px;font-weight:700;text-wrap:pretty}
+#question span:first-child{display:block;font-size:14px;margin-bottom:1px;color:#6136c7}
+#message{margin-bottom:0}
+#pair,#duo{text-wrap:balance}
+#hero-lead{max-width:620px}
+#calculator{scroll-margin-top:45px}
+.steps p,p,li{text-wrap:pretty}
+summary::after{min-width:18px;text-align:center}
+:where(.faq,.policy,.contact) a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#5430b7;overflow-wrap:anywhere}
+:where(.faq,.policy,.contact) a:hover{text-decoration-thickness:2px}
+.spread{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(44px,7vw,106px)}
+.guide,.paper{padding:clamp(68px,6.5vw,100px) 6%;border-bottom:2px solid var(--ink)}
+.copy h2{font-size:clamp(35px,3.1vw,46px);text-wrap:balance;margin-bottom:24px}
+.copy p,.instructions li,.policy p{font-size:17px;line-height:1.65;color:#46404f}
+.copy strong,.policy h3{color:var(--ink)}
+.copy p+p{margin-top:15px}
+.bands{margin-top:8px}
+.bands summary{font-size:18px;padding:16px 0}
+.bands p{font-size:16px}
+.bands table{border-spacing:0;border-collapse:collapse;text-align:left;width:100%;margin:17px 0 24px;border-bottom:1px solid #d3c7b4;font-size:16px}
+.bands th,.bands td{padding:8px 12px}
+.bands th{background:var(--lilac)}
+.bands tr:nth-child(even){background:#fff4d8}
+.bands tr.active{background:var(--yellow);font-weight:bold}
+.bands[open] summary{color:#5d31c9}
+.spread:has(.bands[open]){align-items:start}
+figure{margin:0;text-align:center;min-width:0}
+figcaption{margin:23px auto 0;font-size:15px;line-height:1.5;max-width:370px;color:var(--muted);text-wrap:balance}
+.ticket,.sheet{position:relative;border:var(--edge);box-shadow:5px 6px 0 var(--ink);background:white}
+.ticket{border-radius:25px;overflow:hidden}
+.mini-title{display:block;padding:15px 7px;background:var(--yellow);font-weight:bold;letter-spacing:-.02em;border-bottom:2px solid}
+#sample{padding:25px 20px 21px}
+#sampleNames{font-size:23px;font-weight:700;letter-spacing:-.045em}
+.sample-score{display:flex;align-items:center;justify-content:center;gap:24px;line-height:1.1}
+.sample-score svg{width:28px;transform:rotate(-10deg)}
+.sample-score svg:last-child{transform:rotate(10deg);width:22px}
+.sample-score strong{font-size:clamp(68px,7vw,90px);color:var(--purple);letter-spacing:-.065em;-webkit-text-stroke:.02em}
+#sampleDuo{font-weight:700;font-size:20px;letter-spacing:-.03em}
+#sampleLine{max-width:310px;min-height:3em;color:var(--muted);font-size:16px;margin:8px auto 0;text-wrap:balance}
+.toggle{display:flex;gap:4px;border:2px solid var(--ink);border-radius:50px;padding:4px;max-width:275px;width:82%;margin:0 auto 26px;background:#faf7ff}
+.toggle button{flex:1;min-height:42px;border-radius:40px;font-size:16px}
+.toggle button[aria-pressed=true]{background:var(--purple);color:white}
+.toggle button[aria-pressed=false]:hover{background:var(--lilac)}
+.toggle button:focus-visible{outline-offset:1px}
+.paper{background:#fff0f4}
+.paper .spread{grid-template-columns:1fr 1.14fr}
+.paper .copy{grid-column:2;grid-row:1}
+.instructions{list-style:none;counter-reset:step;padding:0;margin:23px 0}
+.instructions li{position:relative;counter-increment:step;padding-left:44px;margin-bottom:13px}
+.instructions li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;border:2px solid;background:var(--yellow);color:var(--ink);font-weight:700;width:25px;height:25px;border-radius:50%;font-size:15px}
+.instructions li:nth-child(2)::before{background:var(--pink)}
+.instructions li:nth-child(3)::before{background:#bca8ff}
+.sheet{border-radius:12px;padding:41px 25px 30px;background:linear-gradient(to right,transparent 0 8%,#ffcbcf 8% calc(8% + 1.5px),transparent calc(8% + 1.5px)),repeating-linear-gradient(white 0 33px,#e1e8fc 33px 34px)}
+.tape{position:absolute;top:-15px;left:calc(50% - 60px);width:120px;height:31px;transform:rotate(-5deg);background:repeating-linear-gradient(55deg,#ffc53cdc 0 7px,#ffdf71e6 7px 14px);clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,0 100%,3% 80%,0 60%,3% 40%,0 20%)}
+.worksheet-title{display:flex;justify-content:center;align-items:center;gap:9px}
+.worksheet-title svg{width:28px}
+.worksheet-title h3{margin:0;font-size:26px;letter-spacing:-.05em}
+.letter-lines{margin:24px 0 19px;display:grid;gap:13px}
+.letter-lines>div{display:flex;justify-content:center;flex-wrap:wrap;gap:.26em;font-weight:700;font-size:clamp(24px,2.3vw,30px);line-height:1.2}
+.letter-lines span{min-width:1.5em;min-height:1.5em;padding:0 .12em;display:inline-grid;place-items:center;position:relative;overflow-wrap:anywhere;max-width:100%}
+.circled::before{content:"";position:absolute;inset:0;border:2.6px solid #7340e8;border-radius:54% 44% 53% 49%;transform:rotate(-12deg);box-shadow:inset 0 0 0 1px #7041ea45}
+.circled:nth-child(2n)::before{transform:rotate(23deg);inset:-1px 0 1px -1px}
+.equation{font-size:clamp(19px,1.7vw,24px);font-weight:bold}
+#percent{position:relative;display:inline-block;padding:0 5px;font-size:1.2em;background:linear-gradient(transparent 55%,#ffdf60 55% 89%,transparent 89%)}
+.sheet-buttons{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:27px;flex-wrap:wrap}
+.small-action{background:#cbb8ff;font-size:16px;padding:12px 20px;border-radius:13px}
+.paper-fields{display:grid;gap:14px;margin:22px auto 0;width:88%;text-align:left}
+.paper-fields label{margin:0;font-size:16px}
+.paper-fields input{margin-top:4px;padding:4px 12px;background:white;height:46px;border-radius:10px}
+#paperError{padding-left:8%}
+#paper-form .sheet-buttons{margin-top:18px}
+#paper-form .small-action{background:var(--yellow)}
+#worksheet:focus{outline:none}
+.faq h2{text-wrap:balance}
+footer{padding:0;border-top:2px solid var(--ink);background:var(--lilac);font-size:16px}
+.foot-main,.foot-base,#privacy{width:min(1080px,88%);margin:auto}
+.foot-main,.foot-base{display:flex;justify-content:space-between;gap:35px}
+.foot-main{padding:48px 0 30px}
+.about{max-width:550px}
+.contact{min-width:290px}
+footer h2{font-size:22px;letter-spacing:-.035em;margin-bottom:11px}
+footer p{line-height:1.6;color:#494253}
+.contact a{display:inline-block;padding:6px 0}
+#privacy{border-top:1px solid #aea2ca;border-bottom:1px solid #aea2ca}
+#privacy summary{font-size:17px;padding:15px 0}
+.policy{max-width:780px;padding-bottom:28px}
+.policy h3{font-size:19px}
+.policy p{font-size:16px;margin-bottom:12px}
+.foot-base{padding:22px 0;align-items:center;flex-wrap:wrap;font-size:15px;gap:18px}
+.foot-base nav{gap:20px;font-size:15px;flex-wrap:wrap}
+.foot-base a{display:inline-block;padding:6px 0}
+@media(max-width:1100px){
+ .bar{gap:20px}
+ .bar .long{display:none}
+ .spread{gap:5vw}
+ .copy p,.instructions li{font-size:16px}
+ .brand{font-size:20px;gap:6px}
+ .brand svg{width:50px}
+}
+@media(max-width:930px){
+ .bar{gap:16px}
+ .bar nav{gap:12px}
+ #menu{width:42px;height:42px;display:grid;place-items:center;border-radius:10px}
+ #menu .icon{width:26px;height:26px}
+ #menu[aria-expanded=true]{background:var(--lilac)}
+ #menu[aria-expanded=true] path{d:path("M5 5 L19 19 M19 5 L5 19")}
+ #main-nav{margin-left:auto}
+ #menu:not([aria-expanded=true]) + #menu-links{display:none}
+ #menu-links{z-index:5;position:absolute;top:calc(100% + 7px);right:4%;max-height:calc(100dvh - 108px);overflow-y:auto;width:min(300px,92vw);background:white;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 5px var(--ink);padding:8px 18px}
+ #menu-links a,#menu-links .extra-link{display:block;min-height:44px;font-size:16px}
+ #menu-links a+a{border-top:1px solid #e6dfef}
+ .bar .invite{margin-left:0}
+ .bar{justify-content:start}
+ .foot-main{gap:25px}
+}
+@media(min-width:931px){
+ #menu-links{display:flex;align-items:center;gap:clamp(16px,2vw,30px)}
+ #main-nav{order:1}
+ .invite{order:2}
+}
+@media(max-width:850px){
+ .guide,.paper{padding:56px 24px}
+ .spread,.paper .spread{grid-template-columns:1fr;max-width:550px;gap:34px}
+ .paper .copy{grid-column:auto;grid-row:auto}
+ .copy h2{font-size:clamp(31px,5vw,39px);margin-bottom:18px}
+ figure{width:100%;max-width:425px;justify-self:center}
+ .paper .spread{gap:42px}
+ .foot-main{flex-direction:column}
+ .about{max-width:none}
+ .foot-base{justify-content:center;flex-direction:column;gap:10px}
+ .foot-base nav{justify-content:center;gap:6px 20px}
+ .contact{min-width:0}
+}
+@media(max-width:680px){
+ .bar{gap:8px}
+ .brand{font-size:clamp(15px,4.25vw,20px)}
+ .brand svg{width:41px}
+ #hero-lead{max-width:355px;margin-inline:auto}
+ .guide,.paper{padding:48px 22px}
+ .sheet{padding:34px 17px 25px}
+ .copy h2{letter-spacing:-.047em}
+ #sample{padding:20px 13px}
+ .mini-title{font-size:16px}
+ .sheet-buttons{gap:12px}
+ .small-action{padding:11px 14px;font-size:15px}
+ .steps p,figcaption{font-size:15px}
+ .foot-main{padding:35px 0 25px}
+ .foot-base nav{font-size:14px;gap:3px 14px}
+ .foot-base{padding:14px 0 22px;text-align:center}
+ .how h2{font-size:30px}
+ .invite{padding:8px 10px}
+ .form-links{gap:18px}
+}
+@media(max-width:390px){
+ .bar{gap:5px}
+ .brand svg{width:36px}
+ .bar .invite>span{display:none}
+ .bar .invite{width:40px;height:40px;padding:0}
+ .bar .invite svg{display:block;width:18px;height:18px}
+ .letter-lines>div{font-size:21px}
+ .instructions li{padding-left:37px}
+ .contact a{font-size:15px}
+ .steps h3{font-size:20px}
+ .how h2{font-size:28px}
+ .how h2 svg{width:19px}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -273,16 +530,26 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
   <path d="M13 13v2M23 13v2M14 19Q18 25 22 19" fill="none" stroke="#211c29" stroke-width="2.2" stroke-linecap="round"/>
  </symbol>
 </svg>
+<a class="skip" href="#first">Skip to calculator</a>
 <header id="top">
  <div class="bar">
-  <a href="#top" class="brand" aria-label="Friendship Calculator home">
+  <a href="#top" class="brand" aria-label="FriendshipCalculator.in home">
    <svg viewBox="0 0 68 50" aria-hidden="true"><use href="#smile" fill="#ffdc51" width="41" height="41" x="1" y="2" transform="rotate(-13 21 22)"/><use href="#love" fill="#ff91bc" width="43" height="43" x="24" y="7" transform="rotate(13 45 29)"/></svg>
    <span>FriendshipCalculator<b>.in</b></span>
   </a>
-  <nav aria-label="Main">
-   <a href="#how">How it works</a><a href="#faq">FAQs</a>
-   <button class="action invite" id="invite"><svg class="icon" aria-hidden="true"><use href="#share"/></svg><span>Share<span class="long"> with friends</span></span></button>
+  <nav aria-label="Main" id="main-nav">
+   <button id="menu" type="button" aria-label="Navigation menu" aria-controls="menu-links" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+   <div id="menu-links">
+    <a href="#top" class="extra-link">Calculator</a>
+    <a href="#how">How to play</a>
+    <a href="#score-guide">Score guide</a>
+    <a href="#paper">Paper game</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact" class="extra-link">Contact</a>
+    <a href="#privacy" class="extra-link">Privacy policy</a>
+   </div>
   </nav>
+  <button class="action invite" id="invite" aria-label="Share with friends"><svg class="icon" aria-hidden="true"><use href="#share"/></svg><span>Share<span class="long"> with friends</span></span></button>
  </div>
 </header>
 <main>
@@ -296,7 +563,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
    <svg class="squiggle" viewBox="0 0 110 42"><path d="M3 30C22 -13 26 64 50 21S74 59 106 9" fill="none" stroke="#9871f9" stroke-width="7" stroke-linecap="round"/></svg>
   </div>
   <h1 id="title">Friendship <span>Calculator<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1>
-  <p class="lead">Enter two names to see how well you click!</p>
+  <p class="lead" id="hero-lead">Enter two names to see your friendship percentage.</p>
   <div class="stage">
    <svg class="ministar" viewBox="0 0 40 46" fill="#ff91bc" aria-hidden="true"><use href="#four"/></svg>
    <svg xmlns="http://www.w3.org/2000/svg" class="pal star" viewBox="0 0 320 323" aria-hidden="true" fill="none" stroke="#211c29" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
@@ -380,7 +647,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
 </svg>
 
    <div class="panel">
-    <form id="calculator" autocomplete="off" novalidate>
+    <form aria-labelledby="title" id="calculator" autocomplete="off" novalidate>
      <div class="field">
       <label for="first">Your name</label>
       <div class="entry">
@@ -401,59 +668,189 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
      <noscript>Please enable JavaScript to calculate your score.</noscript>
     </form>
     <section id="result" aria-labelledby="pair" hidden>
-     <h2 id="pair" tabindex="-1"></h2>
+     <p id="pair" tabindex="-1" aria-describedby="score duo message question"></p>
      <strong id="score"></strong>
-     <h3 id="duo"></h3>
+     <strong id="duo"></strong>
      <p id="message"></p>
+     <p id="question"><span>Ask your friend</span> <span id="promptText"></span></p>
      <div class="row">
       <button class="action primary" id="shareResult"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share result</button>
       <button class="action" id="save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 16v5h16v-5"/></svg>Save card</button>
      </div>
      <p id="cardError" role="alert" class="error"></p>
-     <button class="reset" id="reset"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></svg>Try another pair</button>
+     <div class="form-links"><button id="edit" class="text-button">Edit names</button><button class="reset" id="reset"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></svg>Try another pair</button></div>
     </section>
    </div>
    <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 15v2"/></svg>Just for fun. We don’t save your names.</p>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 24Q88 -12 178 24T358 24T538 24T718 24T898 24T1078 24T1258 24T1438 24L1442 23V52H-2Z" fill="#eee7ff" stroke="#211c29" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
  </section>
- <section id="how" class="how">
-  <h2><svg fill="#ffdc51" aria-hidden="true"><use href="#four"/></svg>How it works<svg fill="#ffdc51" aria-hidden="true"><use href="#four"/></svg></h2>
+ <section id="how" class="how" aria-labelledby="how-title">
+  <h2 id="how-title"><svg fill="#ffdc51" aria-hidden="true"><use href="#four"/></svg>How to play<svg fill="#ffdc51" aria-hidden="true"><use href="#four"/></svg></h2>
   <div class="steps">
    <article>
     <svg viewBox="0 0 96 84" aria-hidden="true"><use href="#smile" fill="#ffdc51" width="56" height="56" x="1" y="7" transform="rotate(-15 30 35)"/><use href="#love" fill="#ff91bc" width="60" height="60" x="36" y="24" transform="rotate(10 66 54)"/></svg>
-    <h3>Enter two names</h3><p>Use first names, nicknames, or the names you’ve saved each other as in your phone.</p>
+    <h3>Enter two names</h3><p>Use first names or nicknames. You can even type one in Hindi and the other in English.</p>
    </article>
    <article>
     <svg viewBox="0 0 96 84" aria-hidden="true" stroke="#211c29" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
      <g transform="rotate(-10 48 42)"><rect x="20" y="7" width="55" height="70" rx="9" fill="#b299ff"/><rect x="29" y="16" width="37" height="17" rx="3" fill="white"/><path d="M31 45h3m11 0h3m12 0h3M31 56h3m11 0h3m12 0h3M31 67h3m11 0h18"/></g><use href="#four" fill="#ffdc51" width="26" height="31" x="65" y="1"/>
     </svg>
-    <h3>Get your score</h3><p>Tap Calculate Friendship to see your percentage and a nickname for your duo.</p>
+    <h3>Get your score</h3><p>Tap Calculate Friendship to see your score, your duo nickname and a question to ask each other.</p>
    </article>
    <article>
     <svg viewBox="0 0 96 84" aria-hidden="true" stroke="#211c29" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
      <g transform="rotate(12 48 43)"><rect x="19" y="9" width="58" height="67" fill="white" rx="5"/><rect x="26" y="16" width="44" height="40" fill="#ffdc51" rx="2"/><use href="#love" width="34" height="34" x="31" y="19" fill="#ff91bc"/><path d="M37 66H59"/></g><path d="M9 13l6 6M22 5l1 8M4 27l8 1"/>
     </svg>
-    <h3>Send it to your friend</h3><p>Ask them to guess your score first. Then send the result or the card.</p>
+    <h3>Send it to your friend</h3><p>Ask your friend to guess the score. Then share the result on WhatsApp or save the card as an image.</p>
    </article>
   </div>
  </section>
- <section class="faq" id="faq">
-  <h2>Frequently asked questions</h2>
-  <details><summary>How is the friendship percentage calculated?</summary><p>The calculator cleans up extra spaces, ignores capital letters and puts both names in a fixed order. It turns the characters into a number between 0 and 100. Swapping the two names gives you the same score.</p></details>
-  <details><summary>Does the score say how close we really are?</summary><p>It’s a name game. A score of 12% can still belong to the friend who picks up your call at 2 a.m. Real friendship comes from the way you treat each other.</p></details>
-  <details><summary>Can I enter names in Hindi or use nicknames?</summary><p>Yes. Try names like आरव and सिया, or use the nicknames only you two know. Changing a spelling or switching scripts can change the result.</p></details>
-  <details><summary>Are our names stored or shared?</summary><p>Your browser calculates the score on this device. The calculator doesn’t store or upload your names. When you share a result, the message includes both names and the score. You can preview it before sending.</p></details>
-  <details><summary>How do I share my friendship score?</summary><p>Choose Share result to copy your message or open WhatsApp. Choose Save card to download a PNG image for your status or story. The Share button at the top sends a link to the calculator without your names.</p></details>
+ <section class="guide" id="score-guide" aria-labelledby="guide-title">
+  <div class="spread">
+   <div class="copy">
+    <h2 id="guide-title">How is your friendship percentage calculated?</h2>
+    <p>The friendship percentage calculator ignores capital letters and extra spaces. It puts both names in a fixed order before doing the maths. So <strong>Mira and Zoya</strong> get the same score as <strong>Zoya and Mira</strong>.</p>
+    <p>The calculator turns the characters in both names into one number, then divides it by 101. The remainder becomes your score. It can be anything from 0 to 100.</p>
+    <p>For <strong>Mira</strong> and Zoya, the number is 396,675,475. Dividing it by 101 leaves a remainder of 96, so their score is <strong>96%</strong>. Spell it <strong>Meera</strong> and the same two friends get <strong>63%</strong>.</p>
+    <details class="bands">
+     <summary>What does my score mean?</summary>
+     <p>Your score picks a nickname and a question to ask each other. A low score can still give you a perfect nickname, especially if you’ve turned a ten-minute chai break into a two-hour chat.</p>
+     <table>
+      <caption class="sr">Friendship scores and the nicknames they unlock</caption>
+      <thead><tr><th scope="col">Score</th><th scope="col">Duo nickname</th></tr></thead>
+      <tbody>
+       <tr><td>0–9%</td><td>Plot Twisters</td></tr>
+       <tr><td>10–19%</td><td>Chai &amp; Chaos</td></tr>
+       <tr><td>20–29%</td><td>Opposite Magnets</td></tr>
+       <tr><td>30–39%</td><td>Meme Merchants</td></tr>
+       <tr><td>40–49%</td><td>Snack Bandits</td></tr>
+       <tr><td>50–59%</td><td>Inside Joke Club</td></tr>
+       <tr><td>60–69%</td><td>Partners in Crime</td></tr>
+       <tr><td>70–79%</td><td>Midnight Hotline</td></tr>
+       <tr><td>80–89%</td><td>Soul Siblings</td></tr>
+       <tr><td>90–99%</td><td>Telepathic Twins</td></tr>
+       <tr><td>100%</td><td>Legendary Duo</td></tr>
+      </tbody>
+     </table>
+    </details>
+   </div>
+   <figure class="example">
+    <div class="ticket">
+     <span class="mini-title">Same friends, different spelling</span>
+     <div id="sample" aria-live="polite" aria-atomic="true">
+      <p id="sampleNames">Mira &amp; Zoya</p>
+      <div class="sample-score">
+       <svg viewBox="0 0 40 46" fill="#ffdc51" aria-hidden="true"><use href="#four"/></svg>
+       <strong id="sampleScore">96%</strong>
+       <svg viewBox="0 0 40 46" fill="#ff91bc" aria-hidden="true"><use href="#four"/></svg>
+      </div>
+      <p id="sampleDuo">Telepathic Twins</p>
+      <p id="sampleLine">You send each other the same reel at exactly the same time.</p>
+     </div>
+     <div class="toggle" role="group" aria-label="Choose a spelling for this example">
+      <button type="button" aria-pressed="true">Mira</button>
+      <button type="button" aria-pressed="false">Meera</button>
+     </div>
+    </div>
+    <figcaption>Switch between Mira and Meera to compare their scores with Zoya.</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="paper" id="paper" aria-labelledby="paper-title">
+  <div class="spread">
+   <div class="copy">
+    <h2 id="paper-title">How to calculate a friendship percentage on paper</h2>
+    <p>Try this letter game with a pen and the back of a notebook. It counts the letters you share, so you’ll usually get a different score from the calculator above.</p>
+    <ol class="instructions">
+     <li id="write">Write one name above the other. Ignore spaces, punctuation and capital letters.</li>
+     <li id="match">Circle a letter in the first name and its match in the second. Use each letter only once. Keep going until there are no more pairs.</li>
+     <li id="count">Count all the circled letters in both names. Divide by the total number of letters, multiply by 100 and round to the nearest whole number.</li>
+    </ol>
+    <p>In <strong>Tara</strong> and <strong>Arya</strong>, you can pair up two A’s and one R. That’s six circled letters out of eight, or <strong>75%</strong>.</p>
+   </div>
+   <figure class="exercise">
+    <div class="sheet">
+     <span class="tape" aria-hidden="true"></span>
+     <div class="worksheet-title">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 21L21 4L28 11L11 28L2 30Z" fill="#ffdc51"/><path d="M21 4L23 2Q25 0 27 2L30 5Q32 7 30 9L28 11Z" fill="#ff91bc"/><path fill="#fff" d="M4 21L11 28L2 30Z"/><path d="M3 26L6 29L2 30ZM18 7L25 14" fill="#211c29"/></svg>
+      <h3>Letter match</h3>
+     </div>
+     <div tabindex="-1" id="worksheet" aria-live="polite" aria-atomic="true">
+      <div class="letter-lines" aria-hidden="true">
+       <div id="wordA"><span>T</span><span class="circled">A</span><span class="circled">R</span><span class="circled">A</span></div>
+       <div id="wordB"><span class="circled">A</span><span class="circled">R</span><span>Y</span><span class="circled">A</span></div>
+      </div>
+      <p id="paperDescription" class="sr">Tara and Arya. Six of eight letters circled.</p>
+      <p class="equation"><span id="math">6 ÷ 8 × 100 = </span><strong id="percent">75%</strong></p>
+     </div>
+     <form id="paper-form" autocomplete="off" novalidate hidden>
+      <div class="paper-fields">
+       <label>First name<input required maxlength="48" id="paperFirst" aria-describedby="paperError" dir="auto" spellcheck="false"></label>
+       <label>Second name<input required maxlength="48" id="paperSecond" aria-describedby="paperError" dir="auto" spellcheck="false"></label>
+      </div>
+      <p class="error" id="paperError" role="alert"></p>
+      <div class="sheet-buttons"><button class="action small-action" type="submit">Match letters</button><button type="button" class="text-button" id="cancel">Cancel</button></div>
+     </form>
+     <div class="sheet-buttons" id="paper-actions">
+      <button class="action small-action" id="editPaper" type="button">Try your names</button>
+      <button class="text-button" id="paperReset" type="button" hidden>Reset</button>
+     </div>
+    </div>
+    <figcaption>Try Anna and Anu. Only one N in Anna gets a circle because Anu has just one N.</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <details><summary>Can a calculator tell how close two friends are?</summary><p>No. Your result depends entirely on what you type. A friend who scores 12% might still be the one who picks up your call at 2 a.m. Treat the percentage as a game, especially when you’re comparing results in a group.</p></details>
+  <details><summary>Should I use full names or nicknames?</summary><p>Either works. If you and your friend want to compare scores, agree on the spelling first. For a second round, try the names you’ve saved each other as in your contacts.</p></details>
+  <details><summary>Can I enter names in Hindi?</summary><p>Yes. Try <span lang="hi">आरव</span> and <span lang="hi">सिया</span>. You can also mix scripts. Typing Aarav instead of <span lang="hi">आरव</span> changes the characters, so the percentage can change too.</p></details>
+  <details><summary>Do we need to enter our dates of birth?</summary><p>No. Two names are enough. The calculator doesn’t use birthdays, zodiac signs or information from your contacts.</p></details>
+  <details><summary>What if we both have the same name?</summary><p>Enter it twice. Identical names follow the same rule as any pair, so they won’t automatically score 100%. In the <a href="#paper">paper game</a>, every letter will match and you’ll get 100%.</p></details>
+  <details><summary>How do I share the game without sharing our names?</summary><p>Use the Share button at the top. It includes the homepage link and an invitation. <strong>Share result</strong> includes both names, the score and a question for your friend. You can read the message before you send it.</p></details>
+  <details><summary>Can I save my score for later?</summary><p>Choose <strong>Save card</strong> to download a PNG with both names, your score and your nickname. The calculator keeps no results history. If you lose the card, use the same spellings to make it again.</p></details>
  </section>
 </main>
-<footer><p>© <span id="year">2026</span> FriendshipCalculator.in</p><a href="#top">Back to top ↑</a></footer>
+<footer>
+ <div class="foot-main">
+  <div class="about" id="about">
+   <h2>About FriendshipCalculator.in</h2>
+   <p>Remember writing two names on the last page of a school notebook? This free game gives you two ways to play. Try the calculator for a duo nickname, or count matching letters the old-fashioned way.</p>
+  </div>
+  <div class="contact" id="contact">
+   <h2>Get in touch</h2>
+   <p>Found a bug or have a nickname idea?</p>
+   <a href="mailto:contact@friendshipcalculator.in">contact@friendshipcalculator.in</a>
+  </div>
+ </div>
+ <details id="privacy">
+  <summary>Privacy policy</summary>
+  <div class="policy">
+   <h3>Names and scores</h3>
+   <p>Both games run in your browser. They don’t send your entries to our server, put them in the page address or save a history of results. You can use nicknames. The games work without an account or tracking cookies.</p>
+   <h3>Sharing and downloads</h3>
+   <p>Saving a card puts an image on your device. Copying a result puts it on your clipboard. Opening WhatsApp with a result passes the message, including the two names, to WhatsApp. If you use another sharing app, its privacy terms apply. Check with your friend before posting a card publicly.</p>
+   <h3>Hosting and email</h3>
+   <p>GitHub Pages hosts this site. GitHub logs visitors’ IP addresses for security. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a> for details. If you email us, we receive your address and whatever you include in your message so we can reply.</p>
+   <h3>Advertising and cookies</h3>
+   <p>On pages that display Google ads, Google and other advertising partners may use cookies, web beacons, IP addresses or other identifiers to deliver and measure ads. Advertising cookies can personalise ads based on past visits to this and other sites. You can <a href="https://myadcenter.google.com/" rel="noopener noreferrer">manage personalised ads on Google</a> or <a href="https://optout.aboutads.info/" rel="noopener noreferrer">review choices for participating vendors</a>. Learn <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data on partner sites</a>.</p>
+   <p>For privacy questions, email <a href="mailto:contact@friendshipcalculator.in">contact@friendshipcalculator.in</a>.</p>
+  </div>
+ </details>
+ <div class="foot-base">
+  <p>© <span id="year">2026</span> FriendshipCalculator.in</p>
+  <nav aria-label="Footer"><a href="#score-guide">Score guide</a><a href="#paper">Paper game</a><a href="#faq">FAQs</a><a href="#top">Back to top ↑</a></nav>
+ </div>
+</footer>
 <dialog id="sharing" aria-labelledby="shareTitle">
  <button class="close" aria-label="Close" id="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
  <h2 id="shareTitle">Share with friends</h2>
  <textarea readonly aria-label="Message to share" id="preview" dir="auto"></textarea>
  <div class="social">
-  <a class="action" id="wa" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+  <a class="action" id="wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
   <button class="action" id="copy">Copy message</button>
   <button class="action" id="native" hidden>More options</button>
  </div>
@@ -482,6 +879,19 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     ['Telepathic Twins', 'You send each other the same reel at exactly the same time.'],
     ['Legendary Duo', 'A perfect score! Every story you tell starts with “Remember when…”']
   ];
+  const prompts = [
+    "What did you think of me the first time we met?",
+    "Where would we go for chai if we had an hour to spare?",
+    "What’s one thing we’ll never agree on?",
+    "Which reel have we sent each other at least twice?",
+    "What would you order for me without asking?",
+    "Which single word would make us both laugh in a quiet room?",
+    "Which of our last-minute plans worked out best?",
+    "What’s the longest call we’ve ever had?",
+    "What habit have you picked up from me?",
+    "What am I about to send you right now?",
+    "Which day of our friendship would you live all over again?"
+];
   // Stable, order-independent, non-scientific score for a pair of names.
   function calculate(names) {
     const key = JSON.stringify(names.map(s => s.toLowerCase().normalize('NFC')).sort());
@@ -490,7 +900,10 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     n ^= n >>> 16;
     const score = (n >>> 0) % 101;
     const [title, message] = duos[Math.floor(score / 10)];
-    return {names, score, title, message};
+    return {names, score, title, message, question:prompts[Math.floor(score / 10)]};
+  }
+  function cleanName(text) {
+    return text.replace(/[\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,'').trim().replace(/\s+/gu, ' ').normalize('NFC');
   }
   function clearError(field) {
     field.removeAttribute('aria-invalid');
@@ -505,7 +918,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const names = fields.map(input => input.value.replace(/[\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim().replace(/\s+/gu, ' ').normalize('NFC'));
+    const names = fields.map(input => cleanName(input.value));
     fields.forEach((input, i) => {
       clearError(input);
       if (!/\p{L}/u.test(names[i])) {
@@ -516,6 +929,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     const invalid = fields.find(field => field.hasAttribute('aria-invalid'));
     if (invalid) return invalid.focus();
     current = calculate(names);
+    byId('hero-lead').textContent = 'Your friendship score and a question for you both.';
     const labels = names.map(name => {
       const label = document.createElement('bdi');
       label.textContent = name;
@@ -524,6 +938,8 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     byId('pair').replaceChildren(labels[0], ' & ', labels[1]);
     byId('duo').textContent = current.title;
     byId('message').textContent = current.message;
+    byId('promptText').textContent = current.question;
+    document.querySelectorAll('.bands tbody tr').forEach((tr,i) => tr.classList.toggle('active',i === Math.floor(current.score/10)));
     byId('score').textContent = current.score + '%';
     form.hidden = true;
     result.hidden = false;
@@ -546,8 +962,10 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
       setTimeout(() => dot.remove(), 1200);
     }
   }
-  byId('reset').onclick = () => {
-    form.reset();
+  function showForm(reset) {
+    if (reset) form.reset();
+    byId('hero-lead').textContent = 'Enter two names to see your friendship percentage.';
+    document.querySelectorAll('.bands tbody tr').forEach(tr=>tr.classList.remove('active'));
     result.hidden = true;
     form.hidden = false;
     current = null;
@@ -555,13 +973,140 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     byId('cardError').textContent = '';
     result.querySelectorAll('.confetti').forEach(el => el.remove());
     fields[0].focus();
+    if (!reset) fields[0].select();
+  }
+  byId('reset').onclick = () => showForm(true);
+  byId('edit').onclick = () => showForm(false);
+  document.querySelector('.skip').onclick = () => { if (form.hidden) showForm(false); };
+
+  // Toggle navigation only at phone/tablet widths.
+  const menu = byId('menu');
+  function shutMenu() { menu.setAttribute('aria-expanded','false'); }
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) shutMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      shutMenu();
+      menu.focus();
+    }
+  });
+  byId('main-nav').addEventListener('focusout', e => {
+    if (e.relatedTarget && !byId('main-nav').contains(e.relatedTarget)) shutMenu();
+  });
+  function revealPrivacy() {
+    if (location.hash === '#privacy') byId('privacy').open = true;
+  }
+  window.addEventListener('hashchange',revealPrivacy);
+  document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener('click',()=> { byId('privacy').open=true; }));
+  revealPrivacy();
+
+  // The spelling example always uses the same rule as the main calculator.
+  const sampleButtons = document.querySelectorAll('.toggle button');
+  sampleButtons.forEach(button => button.addEventListener('click', () => {
+    sampleButtons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    const sample = calculate([button.textContent,'Zoya']);
+    byId('sampleNames').textContent = sample.names.join(' & ');
+    byId('sampleScore').textContent = sample.score + '%';
+    byId('sampleDuo').textContent = sample.title;
+    byId('sampleLine').textContent = sample.message;
+  }));
+
+  // Independent paper game. Match each written letter at most once.
+  const paperForm = byId('paper-form');
+  const paperFields = [byId('paperFirst'),byId('paperSecond')];
+  const letterSplitter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, {granularity:'grapheme'}) : null;
+  function letters(name) {
+    const text = name.normalize('NFC');
+    const parts = letterSplitter
+      ? Array.from(letterSplitter.segment(text), group => group.segment)
+      : text.match(/\p{L}\p{M}*/gu) || [];
+    return parts.filter(s => /\p{L}/u.test(s));
+  }
+  function renderPaper(names) {
+    const words = names.map(letters);
+    const keys = words.map(word => word.map(s => s.toLowerCase().normalize('NFC')));
+    const matched = words.map(() => new Set());
+    keys[0].forEach((letter,i) => {
+      const index = keys[1].findIndex((l,j) => letter === l && !matched[1].has(j));
+      if (index !== -1) {
+        matched[0].add(i);
+        matched[1].add(index);
+      }
+    });
+    [byId('wordA'),byId('wordB')].forEach((row,i) => {
+      row.replaceChildren();
+      row.dir = 'auto';
+      words[i].forEach((letter,j) => {
+        const el = document.createElement('span');
+        el.textContent = /^[A-Za-z]$/.test(letter) ? letter.toUpperCase() : letter;
+        if (matched[i].has(j)) el.className = 'circled';
+        row.appendChild(el);
+      });
+    });
+    const count = matched[0].size * 2;
+    const total = words[0].length + words[1].length;
+    byId('paperDescription').textContent = names.join(' and ') + '. ' + count + ' of ' + total + ' letters circled.';
+    byId('math').textContent = count + ' ÷ ' + total + ' × 100 ' + ((count*100) % total ? '≈ ' : '= ');
+    byId('percent').textContent = Math.round(count * 100 / total) + '%';
+  }
+  function paperMode(editing) {
+    byId('worksheet').hidden = editing;
+    byId('paper-actions').hidden = editing;
+    paperForm.hidden = !editing;
+    byId('paperError').textContent = '';
+    paperFields.forEach(el=>el.removeAttribute('aria-invalid'));
+  }
+  let customPair = null;
+  byId('editPaper').onclick = () => {
+    paperMode(true);
+    const inputs = customPair || (current && current.names) || ['', ''];
+    paperFields.forEach((el,i) => el.value = inputs[i]);
+    paperFields[0].focus();
+    paperFields[0].select();
   };
+  byId('cancel').onclick = () => {
+    paperForm.reset();
+    paperMode(false);
+    byId('editPaper').focus();
+  };
+  byId('paperReset').onclick = () => {
+    customPair = null;
+    paperForm.reset();
+    renderPaper(['Tara','Arya']);
+    byId('editPaper').textContent = 'Try your names';
+    byId('paperReset').hidden=true;
+    byId('editPaper').focus();
+  };
+  paperForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const names = paperFields.map(el => cleanName(el.value));
+    const bad = names.findIndex(n => !letters(n).length);
+    paperFields.forEach(el => el.removeAttribute('aria-invalid'));
+    if (bad !== -1) {
+      byId('paperError').textContent = 'Include at least one letter in each name.';
+      paperFields[bad].setAttribute('aria-invalid','true');
+      paperFields[bad].focus();
+      return;
+    }
+    customPair = names;
+    renderPaper(names);
+    paperMode(false);
+    byId('editPaper').textContent = 'Edit names';
+    byId('paperReset').hidden=false;
+    byId('worksheet').focus({preventScroll:true});
+    const bounds = byId('worksheet').getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > innerHeight)
+      byId('worksheet').scrollIntoView({block:'start'});
+  });
 
   // Only a deliberate share action passes a message to another app.
   const dialog = byId('sharing'), preview = byId('preview'), feedback = byId('feedback');
   function share(pair) {
     const text = pair
-      ? pair.names.join(' & ') + ' scored ' + pair.score + '% on the Friendship Calculator! Our duo nickname is “' + pair.title + '”.\nTry yours at ' + url
+      ? pair.names.join(' & ') + ' scored ' + pair.score + '% on the Friendship Calculator! Our duo nickname is “' + pair.title + '”.\n' + pair.question + '\nTry yours at ' + url
       : 'What’s our friendship score? Try our names and send me the result!\n' + url;
     preview.value = text;
     feedback.textContent = '';
@@ -575,7 +1120,7 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
   byId('close').onclick = () => dialog.close();
   dialog.onclose = () => {
     preview.value = '';
-    byId('wa').removeAttribute('href');
+    byId('wa').href = 'https://wa.me/';
   };
   byId('copy').onclick = async () => {
     try {
@@ -634,11 +1179,12 @@ textarea{width:100%;font-size:16px;resize:none;border:2px solid var(--ink);paddi
     line(pair.names[0],282,86);
     line('&',366,50,purple);
     line(pair.names[1],450,86);
-    line(pair.score+'%',630,236,purple);
+    line(pair.score+'%',644,224,purple);
     box(190,769,700,109,26,'#ffdc51');
     line(pair.title,825,59,ink,650);
-    c.drawImage(star,175,898,308,311);
-    c.drawImage(heart,597,898,308,311);
+    line(pair.question,945,35,ink,851);
+    c.drawImage(star,247,969,230,232);
+    c.drawImage(heart,603,969,230,232);
     line('friendshipcalculator.in',1221,34);
     const a = document.createElement('a');
     a.download='friendship-score.png';
