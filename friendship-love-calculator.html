@@ -1,0 +1,169 @@
+---
+layout: "default"
+title: "Friendship Love Calculator | Friendship or a Crush?"
+label: "Friendship love calculator"
+description: "Answer six private questions about friendship and dating. See how your choices add up, with no names, no sign-up and no answers in the share link."
+permalink: "/friendship-love-calculator.html"
+updated: "2026-12-23"
+---
+{% capture page_style %}
+.play-wrap{width:min(1100px,89%);margin:auto}
+.play-grid{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(35px,5vw,80px);padding:55px 0 84px}
+.play-grid>*{min-width:0}
+.play-grid h1{font-size:clamp(51px,5.35vw,74px);letter-spacing:-.06em;line-height:1.02;text-wrap:initial}
+.play-grid h1 span{display:table}
+.play-grid .lead-in{margin:27px 0 0;max-width:465px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.play-art{width:min(345px,84%);margin:24px 0 0}
+.board{padding:clamp(23px,2.5vw,37px);scroll-margin-top:22px;line-height:1.5;overflow-wrap:anywhere}
+.board h2{font-size:clamp(23px,2vw,30px);margin:0 0 16px}
+.board p{font-size:16px}
+.board label{display:block;font-size:17px;font-weight:700}
+.board input,.board select{display:block;min-width:0;width:100%;height:53px;margin:7px 0 19px;border:var(--line);border-radius:13px;padding:0 13px;font-size:17px;background:var(--cream);color:inherit}
+.board input[type=date]{appearance:none;line-height:1.3}
+.board .namebox{position:relative}
+.namebox svg{position:absolute;width:26px;height:26px;top:13px;left:13px}
+.namebox input{padding-left:50px}
+.board .btn{width:100%;padding:14px 9px;font-size:17px}
+.board .btn:hover{transform:translateY(-1px)}
+.board .btn:active{transform:translate(2px,2px)}
+.board .link,.linklike{display:block;font-size:15px;color:var(--link);text-decoration:underline;text-underline-offset:4px;margin:10px auto 0;padding:9px 4px}
+.board p.fine{font-size:14px;line-height:1.45;text-align:center;margin-top:15px}
+.board .warn{color:#a62247;font-weight:700;margin-bottom:13px}
+.board .warn:empty{display:none}
+.board .result{text-align:center}
+.result h2{font-size:clamp(32px,3vw,43px);color:var(--link);margin:8px 0 12px}
+.result .eyebrow{display:inline-block;line-height:1.35;font-weight:700;padding:5px 14px;transform:rotate(-2deg);border-radius:8px;background:var(--yellow);border:2px solid var(--ink);margin-bottom:7px;font-size:16px}
+.result p+p{margin-top:10px}
+.result details{margin-top:17px;text-align:left;font-size:15px}
+.result summary{color:var(--link);font-weight:700;padding-block:7px}
+.result .btn{margin-top:20px}
+.result ol{padding-left:23px}
+.result li{padding:5px 0}
+.result .pairs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.result .pairs span{border:1.5px solid;border-radius:7px;padding:1px 7px;font-weight:700}
+.result .pairs del{background:var(--lilac);color:#5d5368;padding:1px 6px;border-radius:6px;text-decoration:line-through 2px #9f3155}
+.breakdown{padding:12px 16px;border-radius:15px;background:var(--lilac);margin-top:16px;text-align:left}
+.breakdown div{padding:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}
+.breakdown div+div{border-top:1px dashed #aba2c4}
+.breakdown strong{text-align:right}
+.board progress{accent-color:var(--purple);display:block;width:100%;height:13px;margin:8px 0 20px}
+.board .choices{display:grid;gap:12px}
+.board .choices button,.board .themes button{border:2px solid var(--ink);padding:11px;border-radius:12px;text-align:left;background:var(--cream);font-size:16px;line-height:1.4}
+.board .choices button:hover,.board .themes button[aria-pressed=true]{background:var(--lilac);border-color:#6945c8;color:var(--link)}
+.board .themes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px auto}
+.board .themes button{text-align:center}
+.board .stamp{width:auto;margin:6px auto 20px;transform:none;border:2px dashed var(--ink);padding:18px 12px;border-radius:18px;text-align:center;background:var(--cream)}
+.board .stamp b{color:var(--link);font-size:35px;display:block;letter-spacing:-.04em}
+.board .stamp p{font-size:17px}
+.board button:focus-visible{outline-offset:3px}
+.board h2:focus,.board:focus{outline:0}
+.play-notes{border-block:var(--line);background:var(--lilac)}
+.play-notes>div{padding:60px 0;max-width:800px}
+.play-notes h2{font-size:clamp(28px,3vw,37px)}
+.play-notes h3{margin-top:27px;font-size:22px}
+.play-notes p,.play-notes ol{margin-top:14px}
+.play-notes ol{padding-left:24px}
+.play-notes li{padding-left:4px;margin-bottom:6px}
+.play-notes .example{border:2px solid;border-radius:16px;background:var(--cream);padding:21px 24px;margin:23px 0}
+.example strong{color:var(--ink)}
+.play-notes .example p:first-child{margin-top:0}
+.related{padding:42px 0 54px;max-width:800px}
+.related h2{font-size:26px}
+.related ul{list-style:none;padding:0;margin-top:15px}
+.related li{border-top:1px solid #c9bdd9;padding:11px 0}
+.related a{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.related a:after{content:'→';font-size:22px}
+@media(max-width:870px){
+ .play-grid{grid-template-columns:minmax(0,1fr);max-width:545px;margin:auto;gap:17px;padding:29px 0 52px}
+ .play-grid h1{font-size:clamp(38px,9.5vw,58px);text-align:center}
+ .play-grid h1 span{display:inline-block}
+ .play-grid .lead-in{font-size:17px;margin:19px auto 0;text-align:center;max-width:450px}
+ .play-art{width:190px;margin:10px auto -14px}
+ .play-notes>div{padding:43px 0}
+}
+@media(max-width:500px){
+ .play-wrap{width:90%}.board{padding:22px 18px;border-radius:19px;box-shadow:4px 5px}
+ .board .themes button{font-size:15px}.board .btn{font-size:16px}
+ .play-art{width:162px}.play-grid{padding-top:24px}.play-grid .lead-in{font-size:16px}
+ .play-notes .example{padding:17px}.breakdown{padding-inline:12px}
+}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"WebApplication",
+ "@id":"{{ page.url | absolute_url }}#game","url":"{{ page.url | absolute_url }}",
+ "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+ "name":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+ "applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true,
+ "inLanguage":"en-IN","offers":{"@type":"Offer","price":0,"priceCurrency":"INR"}
+}
+</script>
+<div class="dots" id="game"><div class="play-wrap">{% include breadcrumbs.html %}
+<section class="play-grid" aria-labelledby="gameTitle">
+<div><h1 id="gameTitle">Friendship or <span>a Crush?<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1><p class="lead-in">Wondering what you want from a friendship? This six-question game counts your own choices. Your friend’s feelings are theirs to tell you.</p><svg class="play-art" aria-hidden="true" viewBox="0 0 380 173" fill="none" stroke="#211c29" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="186" cy="155" rx="156" ry="10" fill="#211c29" opacity=".08" stroke="none"/><g transform="rotate(-7 190 93)"><rect x="95" y="44" width="190" height="108" rx="14" fill="#ffdc51"/><path d="M101 50l89 66 90-66M100 146l66-48m114 48-67-48" fill="none"/><use href="#love" fill="#ff91bc" x="149" y="7" width="86" height="86" stroke="none"/></g><g stroke="none"><use href="#smile" fill="#ffdc51" x="18" y="70" width="93" height="93" transform="rotate(-12 65 115)"/><use href="#love" fill="#ff91bc" x="258" y="68" width="102" height="102" transform="rotate(12 308 118)"/><use href="#four" fill="#ff91bc" x="38" y="15" width="31" height="36"/><use href="#four" fill="#b59aff" x="307" y="22" width="37" height="46"/></g><path d="M17 81l-10-7m20-4-6-12m332 38 14-7m-8 20 14-2"/></svg></div>
+<div id="playboard" class="board panel"><h2>What would you choose?</h2><p>Think of one person. Pick the line you’d actually say, even if you’d never send it. There’s a “not sure” option on every question.</p><button class="btn primary" style="margin-top:24px" type="button" id="go">Start the six questions →</button><p class="fine">No names or dates. Your choices stay on this screen.</p></div>
+<noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
+</section></div></div>
+<section class="play-notes"><div class="wrap"><h2>How this friendship love calculator works</h2><p>Each question asks what you would like to happen. A friendship choice adds one to the friendship count. A dating choice adds one to the dating count. “Neither, both or not sure” gets its own column.</p>
+<div class="example"><p><strong>Three friendship choices, one dating choice and two open questions</strong> give “Keeping it friendly”. If the friendship and dating counts tie, or open questions match or exceed the highest count, you’ll see “Room to think”.</p></div>
+<h3>Why there’s no love percentage</h3><p>Choosing a date four times out of six tells you about those four choices. It cannot turn into a probability that somebody likes you back. You might enjoy the idea of a date and still want to stay friends.</p>
+<h3>Do I have to tell them?</h3><p>No. A result can stay private. If you want to ask, a simple question leaves room for an honest answer. “Would you like to get coffee as a date? It’s okay if you’d rather keep it friendly.” Respect the answer, including a decision to leave the subject there.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const id=k=>document.getElementById(k), board=id('playboard');
+ const pageURL=document.querySelector('link[rel=canonical]').href;
+ const draw=(markup,focus=true)=>{
+   board.innerHTML=markup;
+   if(focus){
+     const h=board.querySelector('h2')||board;
+     h.tabIndex=-1;h.focus({preventScroll:true});
+     const r=board.getBoundingClientRect();
+     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
+   }
+ };
+ function share(text){
+   id('shareTitle').textContent='Share with a friend';
+   id('preview').value=text;
+   id('feedback').textContent='';
+   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+   id('native').hidden=!navigator.share;
+   id('share-dialog').showModal();
+ }
+ id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
+ const text=(key,value)=>id(key).textContent=value;
+ const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
+ const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
+ const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
+ const questions=[
+  ['You’ve got a spare ticket. How would you ask them?','Want to come as friends?','Would you like to make it a date?'],
+  ['Which message would you most like to send?','I miss hanging out together.','I think I might like you as more than a friend.'],
+  ['If you could replay one moment, what would you choose?','An inside joke that made us cry laughing','A moment when I wanted to hold their hand'],
+  ['Someone asks whether you’re dating. Which response feels closer?','I’m happy saying we’re friends.','I wish I could say yes.'],
+  ['Imagine you both want the same thing. What do you hope that is?','Staying close friends','Trying a date together'],
+  ['What would you like your next conversation to be about?','Something we both enjoy','Whether we would like to go out']
+ ];
+ const choices=[];
+ let qno=0;
+ function start(){
+   const record=questions[qno];
+   draw('<p>Question '+(qno+1)+' of 6</p><progress aria-label="Questions answered" max="6" value="'+qno+'"></progress><h2>'+record[0]+'</h2><div class="choices">'+[...record.slice(1),'Neither, both or not sure'].map(x=>'<button type="button">'+x+'</button>').join('')+'</div>'+(qno?plain('Back','back'):'')+plain('Clear my answers','quit'));
+   board.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>{choices[qno++]=i;if(qno===6)done();else start();});
+   if(qno)id('back').onclick=()=>{qno--;start();};
+   id('quit').onclick=reset;
+ }
+ function reset(){choices.length=0;qno=0;draw(initial);id('go').onclick=start;}
+ function done(){
+   const [friends,dates,unsure]=[0,1,2].map(v=>choices.filter(c=>c===v).length);
+   const mode=unsure>=Math.max(friends,dates)||friends===dates?2:+(dates>friends);
+   const title=['Keeping it friendly','Curious about a date','Room to think'][mode];
+   const note=['You picked more friendship options than date options. Which part of the friendship do you most want to keep?','You picked more date options than friendship options. If you ask about a date, leave them room to say no.','Your answers don’t point to one clear preference. Give yourself time. You don’t owe anyone an answer today.'][mode];
+   draw('<div class="result"><span class="eyebrow">Your six choices</span><h2>'+title+'</h2><p>'+note+'</p><div class="breakdown"><div>Friendship<strong>'+friends+' / 6</strong></div><div>Dating<strong>'+dates+' / 6</strong></div><div>Open question<strong>'+unsure+' / 6</strong></div></div><p class="fine">Only you see these counts. The Share button sends a blank game.</p>'+again('Clear my answers')+'</div>');
+   id('again').onclick=reset;
+ }
+ const initial=board.innerHTML;
+ id('go').onclick=start;
+
+}, {once:true});
+</script>

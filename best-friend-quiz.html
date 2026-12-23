@@ -1,0 +1,179 @@
+---
+layout: "default"
+title: "Best Friend Quiz | How Well Do You Know Me?"
+label: "Best friend quiz"
+description: "Take turns on one phone. Answer ten questions, let a friend guess, then compare the answers and share just the score. No account needed."
+permalink: "/best-friend-quiz.html"
+updated: "2026-12-23"
+---
+{% capture page_style %}
+.play-wrap{width:min(1100px,89%);margin:auto}
+.play-grid{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(35px,5vw,80px);padding:55px 0 84px}
+.play-grid>*{min-width:0}
+.play-grid h1{font-size:clamp(51px,5.35vw,74px);letter-spacing:-.06em;line-height:1.02;text-wrap:initial}
+.play-grid h1 span{display:table}
+.play-grid .lead-in{margin:27px 0 0;max-width:465px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.play-art{width:min(345px,84%);margin:24px 0 0}
+.board{padding:clamp(23px,2.5vw,37px);scroll-margin-top:22px;line-height:1.5;overflow-wrap:anywhere}
+.board h2{font-size:clamp(23px,2vw,30px);margin:0 0 16px}
+.board p{font-size:16px}
+.board label{display:block;font-size:17px;font-weight:700}
+.board input,.board select{display:block;min-width:0;width:100%;height:53px;margin:7px 0 19px;border:var(--line);border-radius:13px;padding:0 13px;font-size:17px;background:var(--cream);color:inherit}
+.board input[type=date]{appearance:none;line-height:1.3}
+.board .namebox{position:relative}
+.namebox svg{position:absolute;width:26px;height:26px;top:13px;left:13px}
+.namebox input{padding-left:50px}
+.board .btn{width:100%;padding:14px 9px;font-size:17px}
+.board .btn:hover{transform:translateY(-1px)}
+.board .btn:active{transform:translate(2px,2px)}
+.board .link,.linklike{display:block;font-size:15px;color:var(--link);text-decoration:underline;text-underline-offset:4px;margin:10px auto 0;padding:9px 4px}
+.board p.fine{font-size:14px;line-height:1.45;text-align:center;margin-top:15px}
+.board .warn{color:#a62247;font-weight:700;margin-bottom:13px}
+.board .warn:empty{display:none}
+.board .result{text-align:center}
+.result h2{font-size:clamp(32px,3vw,43px);color:var(--link);margin:8px 0 12px}
+.result .eyebrow{display:inline-block;line-height:1.35;font-weight:700;padding:5px 14px;transform:rotate(-2deg);border-radius:8px;background:var(--yellow);border:2px solid var(--ink);margin-bottom:7px;font-size:16px}
+.result p+p{margin-top:10px}
+.result details{margin-top:17px;text-align:left;font-size:15px}
+.result summary{color:var(--link);font-weight:700;padding-block:7px}
+.result .btn{margin-top:20px}
+.result ol{padding-left:23px}
+.result li{padding:5px 0}
+.result .pairs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.result .pairs span{border:1.5px solid;border-radius:7px;padding:1px 7px;font-weight:700}
+.result .pairs del{background:var(--lilac);color:#5d5368;padding:1px 6px;border-radius:6px;text-decoration:line-through 2px #9f3155}
+.breakdown{padding:12px 16px;border-radius:15px;background:var(--lilac);margin-top:16px;text-align:left}
+.breakdown div{padding:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}
+.breakdown div+div{border-top:1px dashed #aba2c4}
+.breakdown strong{text-align:right}
+.board progress{accent-color:var(--purple);display:block;width:100%;height:13px;margin:8px 0 20px}
+.board .choices{display:grid;gap:12px}
+.board .choices button,.board .themes button{border:2px solid var(--ink);padding:11px;border-radius:12px;text-align:left;background:var(--cream);font-size:16px;line-height:1.4}
+.board .choices button:hover,.board .themes button[aria-pressed=true]{background:var(--lilac);border-color:#6945c8;color:var(--link)}
+.board .themes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px auto}
+.board .themes button{text-align:center}
+.board .stamp{width:auto;margin:6px auto 20px;transform:none;border:2px dashed var(--ink);padding:18px 12px;border-radius:18px;text-align:center;background:var(--cream)}
+.board .stamp b{color:var(--link);font-size:35px;display:block;letter-spacing:-.04em}
+.board .stamp p{font-size:17px}
+.board button:focus-visible{outline-offset:3px}
+.board h2:focus,.board:focus{outline:0}
+.play-notes{border-block:var(--line);background:var(--lilac)}
+.play-notes>div{padding:60px 0;max-width:800px}
+.play-notes h2{font-size:clamp(28px,3vw,37px)}
+.play-notes h3{margin-top:27px;font-size:22px}
+.play-notes p,.play-notes ol{margin-top:14px}
+.play-notes ol{padding-left:24px}
+.play-notes li{padding-left:4px;margin-bottom:6px}
+.play-notes .example{border:2px solid;border-radius:16px;background:var(--cream);padding:21px 24px;margin:23px 0}
+.example strong{color:var(--ink)}
+.play-notes .example p:first-child{margin-top:0}
+.related{padding:42px 0 54px;max-width:800px}
+.related h2{font-size:26px}
+.related ul{list-style:none;padding:0;margin-top:15px}
+.related li{border-top:1px solid #c9bdd9;padding:11px 0}
+.related a{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.related a:after{content:'→';font-size:22px}
+@media(max-width:870px){
+ .play-grid{grid-template-columns:minmax(0,1fr);max-width:545px;margin:auto;gap:17px;padding:29px 0 52px}
+ .play-grid h1{font-size:clamp(38px,9.5vw,58px);text-align:center}
+ .play-grid h1 span{display:inline-block}
+ .play-grid .lead-in{font-size:17px;margin:19px auto 0;text-align:center;max-width:450px}
+ .play-art{width:190px;margin:10px auto -14px}
+ .play-notes>div{padding:43px 0}
+}
+@media(max-width:500px){
+ .play-wrap{width:90%}.board{padding:22px 18px;border-radius:19px;box-shadow:4px 5px}
+ .board .themes button{font-size:15px}.board .btn{font-size:16px}
+ .play-art{width:162px}.play-grid{padding-top:24px}.play-grid .lead-in{font-size:16px}
+ .play-notes .example{padding:17px}.breakdown{padding-inline:12px}
+}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"WebApplication",
+ "@id":"{{ page.url | absolute_url }}#game","url":"{{ page.url | absolute_url }}",
+ "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+ "name":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+ "applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true,
+ "inLanguage":"en-IN","offers":{"@type":"Offer","price":0,"priceCurrency":"INR"}
+}
+</script>
+<div class="dots" id="game"><div class="play-wrap">{% include breadcrumbs.html %}
+<section class="play-grid" aria-labelledby="gameTitle">
+<div><h1 id="gameTitle">Best Friend <span>Quiz<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1><p class="lead-in">One phone, two players. Pick your answers, pass the phone, and see how many your friend can guess.</p><svg class="play-art" aria-hidden="true" viewBox="0 0 380 173" fill="none" stroke="#211c29" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="186" cy="155" rx="156" ry="10" fill="#211c29" opacity=".08" stroke="none"/><g transform="rotate(-8 175 89)"><path d="M100 29h133q19 0 19 19v53q0 18-19 18h-75l-34 28 5-28h-29q-19 0-19-18V48q0-19 19-19Z" fill="#c9afff"/><path d="M140 61q6-26 32-17t8 29q-19 6-19 15" stroke-width="9" fill="none"/><circle cx="161" cy="102" r="4" fill="#211c29"/></g><path d="M213 65h64q17 0 17 17v38q0 15-17 15h-8l8 23-35-23h-29q-16 0-16-15V82q0-17 16-17Z" fill="#ffe080"/><path d="M225 97l15 16 25-27" fill="none" stroke-width="8"/><g stroke="none"><use href="#smile" fill="#ffdc51" x="18" y="70" width="93" height="93" transform="rotate(-12 65 115)"/><use href="#love" fill="#ff91bc" x="258" y="68" width="102" height="102" transform="rotate(12 308 118)"/><use href="#four" fill="#ff91bc" x="38" y="15" width="31" height="36"/><use href="#four" fill="#b59aff" x="307" y="22" width="37" height="46"/></g><path d="M17 81l-10-7m20-4-6-12m332 38 14-7m-8 20 14-2"/></svg></div>
+<div id="playboard" class="board panel"><h2>Who goes first?</h2><p>Player one, pick the answer closest to you. Keep your screen to yourself until you see “Pass the phone”.</p><div class="stamp" style="margin-top:20px"><b>10 questions</b><p>One point for each right guess</p></div><button type="button" class="btn primary" id="go">I’ll answer first →</button><p class="fine">No names needed. Refreshing clears this round.</p></div>
+<noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
+</section></div></div>
+<section class="play-notes"><div class="wrap"><h2>Play both sides of the quiz</h2><p>Pick one answer per question. If two fit, choose what you’d do today. Your friend then sees the same questions on the same phone, with your choices hidden until the end.</p>
+<div class="example"><p><strong>Imagine the birthday question.</strong> You pick a small dinner. Your friend guesses a surprise party because you organised one last year. That guess earns no point, but it might save you from a forty-person party next month.</p></div>
+<h3>What does 7 out of 10 mean?</h3><p>Seven guesses matched the choices in that particular round. It tells you how well they guessed those preferences. A perfect score won’t tell you how someone would help when you’re having a hard day.</p>
+<h3>Can I send the quiz to a friend?</h3><p>The Share button sends a fresh game. Sending the score leaves out your answers. If you’re on a call, have one player read the choices aloud and write down their picks before the other player guesses. No one needs to send a private answer link.</p>
+<p>When you finish, compare one surprising answer, clear the round and switch roles. You might be better at guessing each other’s snacks than weekend plans.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">How well do you know your best friend?</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/friendship-duration-calculator.html' | relative_url }}">Friendship duration calculator</a></li></ul></aside><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const id=k=>document.getElementById(k), board=id('playboard');
+ const pageURL=document.querySelector('link[rel=canonical]').href;
+ const draw=(markup,focus=true)=>{
+   board.innerHTML=markup;
+   if(focus){
+     const h=board.querySelector('h2')||board;
+     h.tabIndex=-1;h.focus({preventScroll:true});
+     const r=board.getBoundingClientRect();
+     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
+   }
+ };
+ function share(text){
+   id('shareTitle').textContent='Share with a friend';
+   id('preview').value=text;
+   id('feedback').textContent='';
+   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+   id('native').hidden=!navigator.share;
+   id('share-dialog').showModal();
+ }
+ id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
+ const text=(key,value)=>id(key).textContent=value;
+ const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
+ const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
+ const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
+ const quiz=[
+  ['I get a free afternoon. Where am I?','At home','At a café','Out walking','At the cinema'],
+  ['My phone is on 2%. What gets the last bit?','A call','One last song','Maps','A photo'],
+  ['Which birthday plan sounds most like me?','A surprise party','A small dinner','A day trip','No fuss at all'],
+  ['What do I reach for on a long journey?','A window seat','My headphones','Something to eat','A neck pillow'],
+  ['Pick my role in a group plan.','Make the plan','Choose the food','Take the pictures','Show up late'],
+  ['Which message do I send most?','A voice note','A single emoji','A long paragraph','A reel'],
+  ['I’ve had a rough day. What helps first?','A good listener','Practical advice','A distraction','Time alone'],
+  ['What would I order for us to share?','Fries','Momos','A pizza','Dessert'],
+  ['Which would I learn in a weekend?','A dance','A recipe','A song','A new sport'],
+  ['We find an old photo of us. What do I do?','Recreate it','Print it','Send it to you','Hide it forever']
+ ];
+ let phase=0,step=0,answers=[[],[]];
+ function ask(){
+   const q=quiz[step], turn=phase?'Player two · Guess their answer':'Player one · Answer for yourself';
+   draw('<p>'+turn+' · '+(step+1)+'/10</p><progress aria-label="Questions answered this round" max="10" value="'+step+'"></progress><h2>'+q[0]+'</h2><div class="choices">'+q.slice(1).map(x=>'<button type="button">'+x+'</button>').join('')+'</div>'+(step?plain('Previous question','back'):'')+plain('End and clear','quit'));
+   board.querySelectorAll('.choices button').forEach((el,i)=>el.onclick=()=>{
+     answers[phase][step]=i+1;
+     if(++step<10)ask();else if(!phase)handoff();else finish();
+   });
+   if(step)id('back').onclick=()=>{step--;ask();};
+   id('quit').onclick=reset;
+ }
+ function reset(){phase=0;step=0;answers=[[],[]];draw(initial);id('go').onclick=ask;}
+ function handoff(){
+   draw('<div class="result"><span class="eyebrow">Halfway there</span><h2>Pass the phone</h2><p>Player two, guess what your friend picked. Your answers will be compared at the end.</p>'+btn('Start guessing')+plain('Clear and start over','quit')+'</div>');
+   id('go').onclick=()=>{phase=1;step=0;ask();};
+   id('quit').onclick=reset;
+ }
+ function finish(){
+   const [a,b]=answers, hits=a.filter((n,i)=>n===b[i]).length, miss=a.findIndex((v,i)=>v!==b[i]);
+   draw('<div class="result"><span class="eyebrow">Your guesses</span><h2>'+hits+' out of 10</h2><p>'+(miss===-1?'Ten matches! Switch roles and see if you can do it again.':'Ask your friend about question '+(miss+1)+'. What made them pick that answer?')+'</p><details><summary>Compare all ten answers</summary><ol>'+quiz.map((q,i)=>'<li><b>'+q[0]+'</b><br>Answer: '+q[a[i]]+'<br>Guess: '+q[b[i]]+' · '+(a[i]===b[i]?'Match':'Different')+'</li>').join('')+'</ol></details>'+btn('Share score only','send')+again('Clear answers and switch roles')+'</div>');
+   id('send').onclick=()=>share('I guessed '+hits+' out of 10 in the best friend quiz. Your turn!\n'+pageURL);
+   id('again').onclick=reset;
+ }
+ const initial=board.innerHTML;
+ id('go').onclick=ask;
+
+}, {once:true});
+</script>

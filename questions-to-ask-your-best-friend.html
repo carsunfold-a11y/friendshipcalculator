@@ -1,0 +1,98 @@
+---
+layout: "default"
+title: "25 questions to ask your best friend"
+label: "25 questions to ask your best friend"
+description: "Choose from 25 questions for a quiet chat, a long-distance call or your next day out. Draw one at a time and share a favourite with your best friend."
+permalink: "/questions-to-ask-your-best-friend.html"
+updated: "2026-12-23"
+---
+{% capture page_style %}
+.read,.related{max-width:748px}
+.read .crumbs svg{flex:none}
+.read h1{font-size:clamp(37px,5vw,65px);line-height:1.06;margin:16px 0 22px;overflow-wrap:anywhere}
+.read .tag{display:inline-block;background:var(--yellow);padding:3px 12px;font-weight:bold;color:var(--ink);font-size:15px;border:var(--line);border-radius:9px;transform:rotate(-2deg);margin-top:36px}
+.read .lead{font-size:clamp(19px,2vw,22px);line-height:1.48}
+.read .credit{font-size:14px;border-bottom:var(--line);padding:15px 0 24px}
+.read h2,.related h2{font-size:clamp(25px,3vw,33px);margin:36px 0 16px}
+.read :is(p,ol,ul,details){margin-top:14px}
+.read li,.related li{margin:10px 0;padding-left:4px}
+.read ol,.read ul,.related ul{padding-left:22px}
+.read li::marker,.related li::marker{font-weight:700;color:var(--link)}
+.read .pad{background:white;padding:clamp(16px,4vw,32px);border:var(--edge);border-radius:20px;box-shadow:5px 5px var(--ink);margin:28px 0 34px}
+.read .pad>:first-child{margin-top:0}
+.read .pad .btn{margin:18px 10px 4px 0}
+.read .pad .big{font-size:clamp(21px,3vw,28px);font-weight:bold;color:var(--link);line-height:1.33}
+.read table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,2vw,17px);margin:20px 0 25px}
+.read td,.read th{padding:9px 5px;border-bottom:1px solid #b9aecf}
+.read th{background:var(--lilac);line-height:1.3}
+.read summary{cursor:pointer;color:var(--link);font-weight:bold}
+.read label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;font-weight:bold}
+.read input{padding:6px;border:var(--line);border-radius:8px;width:85px}
+.read .formula{border-left:5px solid var(--purple);padding:18px;background:var(--lilac);font-weight:bold;color:var(--ink);border-radius:0 14px 14px 0;margin:24px 0}
+.related{padding:0 0 52px;margin-top:42px;border-top:var(--line)}
+@media print{.site-header,footer,.crumbs,.skip,.related,button,.read .pad .btn{display:none}.read{width:100%}.read h2{break-after:avoid}.read .pad,tr,li{break-inside:avoid}body{background:white;font-size:12pt}.read h1{font-size:26pt}}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Article",
+ "@id":"{{ page.url | absolute_url }}#article","url":"{{ page.url | absolute_url }}",
+ "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+ "headline":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+ "author":{"@type":"Organization","name":"FriendshipCalculator.in","url":"{{ '/' | absolute_url }}"},
+ "dateModified":{{ page.updated | jsonify }},"inLanguage":"en-IN"
+}
+</script>
+<article class="read wrap">
+{% include breadcrumbs.html %}
+<p class="tag">Conversation cards</p>
+<h1>{{ page.label | escape }}</h1>
+<p class="lead">Send one question and answer it yourself too. If your friend says “the old bus stop”, ask what they remember about it. The story is usually better than the next question on the list.</p>
+<p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>
+<div class="pad"><h2>Pick a question</h2><p class="big" id="card" aria-live="polite">Which song do you always finish, even when you’ve reached your stop?</p><button class="btn primary" type="button" id="pick">Another question</button><button class="btn" type="button" id="send">Share question</button><p id="remain">24 more in this round</p></div><h2>For a chat that’s gone quiet</h2><ol start="1"><li class="prompt">If I arrived at your door with ₹100 and an hour to spare, where would we go?</li><li class="prompt">Which song do you always finish, even when you’ve reached your stop?</li><li class="prompt">What’s the last thing you saw in a shop that made you think of me?</li><li class="prompt">If our last five messages became a film, what would you call it?</li><li class="prompt">What food do you defend even though everyone else complains about it?</li></ol>
+<h2>For friends who remember things differently</h2><ol start="6"><li class="prompt">When did we first hang out without the person who introduced us?</li><li class="prompt">What do you remember about the first place we sat together?</li><li class="prompt">Which of our plans sounded terrible and turned out to be brilliant?</li><li class="prompt">What’s the oldest photo of us you could describe without looking?</li><li class="prompt">Which of our jokes needs the longest explanation?</li></ol>
+<h2>For a long-distance call</h2><ol start="11"><li class="prompt">Which corner of your neighbourhood would you show me first on a video call?</li><li class="prompt">What everyday sound would tell me you’re home?</li><li class="prompt">Which snack should I bring next time that you can’t get there?</li><li class="prompt">What small part of your routine would surprise me now?</li><li class="prompt">What could we both try this week and compare on Sunday?</li></ol>
+<h2>For a day when one of you is tired</h2><ol start="16"><li class="prompt">How can I tell when you want company but don’t feel like talking?</li><li class="prompt">Which chore would you happily swap with me for a day?</li><li class="prompt">When plans change, would you like me to suggest another date or wait for you to ask?</li><li class="prompt">What’s a small win from this week that nobody asked you about?</li><li class="prompt">When you send “what a day”, what reply would feel good to get?</li></ol>
+<h2>For making an actual plan</h2><ol start="21"><li class="prompt">Which place have we recommended to other people without ever going together?</li><li class="prompt">What would you teach me if we only had half an hour?</li><li class="prompt">Which photo should we recreate the next time we meet?</li><li class="prompt">If we started a monthly tradition that costs nothing, what would it be?</li><li class="prompt">What would you like to be doing together on our next friendship anniversary?</li></ol>
+<h2>Give the question a second turn</h2><p>Take the ₹100 question. I might say “two cups of chai by the college gate”. You might say “bus tickets to the lake”. Now there’s a real choice to make. Is it the tea we miss, the walk, or the hour we used to have between classes?</p>
+<p>If a question feels a bit close to home, draw another. For a round where you guess each other’s answers first, try the <a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">pencil-and-paper guessing game</a>.</p>
+</article>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li><li><a href="{{ '/friendship-duration-calculator.html' | relative_url }}">Friendship duration calculator</a></li><li><a href="{{ '/friendship-calculator-prank.html' | relative_url }}">Friendship calculator prank</a></li></ul></aside><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const id=k=>document.getElementById(k), board=id('playboard');
+ const pageURL=document.querySelector('link[rel=canonical]').href;
+ const draw=(markup,focus=true)=>{
+   board.innerHTML=markup;
+   if(focus){
+     const h=board.querySelector('h2')||board;
+     h.tabIndex=-1;h.focus({preventScroll:true});
+     const r=board.getBoundingClientRect();
+     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
+   }
+ };
+ function share(text){
+   id('shareTitle').textContent='Share with a friend';
+   id('preview').value=text;
+   id('feedback').textContent='';
+   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+   id('native').hidden=!navigator.share;
+   id('share-dialog').showModal();
+ }
+ id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
+ const text=(key,value)=>id(key).textContent=value;
+ const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
+ const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
+ const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
+const deck=Array.from(document.querySelectorAll('.prompt'),el=>el.textContent);
+let now=1,bag=deck.map((_,i)=>i).filter(i=>i!==now);
+id('pick').onclick=()=>{
+ if(!bag.length){bag=deck.map((_,i)=>i);[bag[now],bag[24]]=[bag[24],bag[now]];}
+ const n=bag.length;
+ now=bag.splice(Math.floor(Math.random()*(n===25?24:n)),1)[0];
+ text('card',deck[now]);text('remain',bag.length?bag.length+' more in this round':'All 25 drawn. Pick again to start a new round.');
+};
+id('send').onclick=()=>share(deck[now]+'\n'+pageURL);
+}, {once:true});
+</script>

@@ -1,17 +1,15 @@
-# The main links appear in the header on every page.
 main:
-  - label: Calculator
+  - label: By name
     url: "/"
-  - label: How to play
-    url: "/#how"
-  - label: Score guide
-    url: "/#score-guide"
-  - label: Paper game
-    url: "/#paper"
-  - label: FAQs
-    url: "/#faq"
+  - label: By birthday
+    url: "/friendship-calculator-by-date-of-birth.html"
+  - label: FLAMES
+    url: "/flames-calculator.html"
+  - label: All games
+    url: "/#all-games"
+  - label: Guides
+    url: "/#guides"
 
-# These links appear in the footer and in the mobile menu.
 footer:
   - label: About Us
     url: "/about-us.html"
@@ -19,3 +17,7 @@ footer:
     url: "/contact-us.html"
   - label: Privacy Policy
     url: "/privacy-policy.html"
+  - label: Terms & Conditions
+    url: "/terms.html"
+  - label: Disclaimer
+    url: "/disclaimer.html"

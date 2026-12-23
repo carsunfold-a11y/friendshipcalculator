@@ -1,0 +1,109 @@
+---
+layout: "default"
+title: "How to calculate friendship percentage on paper"
+label: "How to calculate friendship percentage on paper"
+description: "Circle matching letters in two names, count each pair once and check your percentage with a worksheet. See examples for repeated letters, ties and rounding."
+permalink: "/how-to-calculate-friendship-percentage-on-paper.html"
+updated: "2026-12-23"
+---
+{% capture page_style %}
+.read,.related{max-width:748px}
+.read .crumbs svg{flex:none}
+.read h1{font-size:clamp(37px,5vw,65px);line-height:1.06;margin:16px 0 22px;overflow-wrap:anywhere}
+.read .tag{display:inline-block;background:var(--yellow);padding:3px 12px;font-weight:bold;color:var(--ink);font-size:15px;border:var(--line);border-radius:9px;transform:rotate(-2deg);margin-top:36px}
+.read .lead{font-size:clamp(19px,2vw,22px);line-height:1.48}
+.read .credit{font-size:14px;border-bottom:var(--line);padding:15px 0 24px}
+.read h2,.related h2{font-size:clamp(25px,3vw,33px);margin:36px 0 16px}
+.read :is(p,ol,ul,details){margin-top:14px}
+.read li,.related li{margin:10px 0;padding-left:4px}
+.read ol,.read ul,.related ul{padding-left:22px}
+.read li::marker,.related li::marker{font-weight:700;color:var(--link)}
+.read .pad{background:white;padding:clamp(16px,4vw,32px);border:var(--edge);border-radius:20px;box-shadow:5px 5px var(--ink);margin:28px 0 34px}
+.read .pad>:first-child{margin-top:0}
+.read .pad .btn{margin:18px 10px 4px 0}
+.read .pad .big{font-size:clamp(21px,3vw,28px);font-weight:bold;color:var(--link);line-height:1.33}
+.read table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,2vw,17px);margin:20px 0 25px}
+.read td,.read th{padding:9px 5px;border-bottom:1px solid #b9aecf}
+.read th{background:var(--lilac);line-height:1.3}
+.read summary{cursor:pointer;color:var(--link);font-weight:bold}
+.read label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;font-weight:bold}
+.read input{padding:6px;border:var(--line);border-radius:8px;width:85px}
+.read .formula{border-left:5px solid var(--purple);padding:18px;background:var(--lilac);font-weight:bold;color:var(--ink);border-radius:0 14px 14px 0;margin:24px 0}
+.related{padding:0 0 52px;margin-top:42px;border-top:var(--line)}
+@media print{.site-header,footer,.crumbs,.skip,.related,button,.read .pad .btn{display:none}.read{width:100%}.read h2{break-after:avoid}.read .pad,tr,li{break-inside:avoid}body{background:white;font-size:12pt}.read h1{font-size:26pt}}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Article",
+ "@id":"{{ page.url | absolute_url }}#article","url":"{{ page.url | absolute_url }}",
+ "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+ "headline":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+ "author":{"@type":"Organization","name":"FriendshipCalculator.in","url":"{{ '/' | absolute_url }}"},
+ "dateModified":{{ page.updated | jsonify }},"inLanguage":"en-IN"
+}
+</script>
+<article class="read wrap">
+{% include breadcrumbs.html %}
+<p class="tag">Notebook games</p>
+<h1>{{ page.label | escape }}</h1>
+<p class="lead">Circle matching letters in both names. Divide the number of circled letters by the total number of letters, then multiply by 100. The easy bit to miss is that one pair earns <strong>two circles</strong>.</p>
+<p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>
+<h2>Try it with Mira and Riya</h2>
+<ol><li>Write the names on two lines. Ignore capital letters, spaces and punctuation.</li>
+<li>Look for the M from Mira in Riya. There isn’t one. Leave the M alone and move to I.</li>
+<li>Circle both I’s. Do the same for R and A. A circle always needs a partner on the other line.</li></ol>
+<div class="pad"><p class="big">M <mark>I</mark> <mark>R</mark> <mark>A</mark><br><mark>R</mark> <mark>I</mark> Y <mark>A</mark></p>
+<p>The highlights are your circles. Only M and Y are left out. Three pairs give six circles across eight letters.</p>
+<p class="big">6 ÷ 8 × 100 = 75%</p></div>
+<h2>What if a letter appears twice?</h2>
+<p>Take Anna and Anu. You can match the first A with the A in Anu, and one N with the N in Anu. The other N and A in Anna have no partners. You get four circles out of seven, or 57% after rounding.</p>
+<p>If the shorter name has three letters, you can never have more than three pairs. If you counted an odd number of circles, go back and look for the missing partner.</p>
+<div class="pad"><h2>Check your notebook</h2><p>Enter just the counts. Each letter can belong to one pair.</p>
+<form id="checkPairs"><label>Letters in the first name <input type="number" min="1" max="999" required id="lenA" value="4"></label><label>Letters in the second name <input type="number" min="1" max="999" required id="lenB" value="3"></label><label>Pairs you circled <input type="number" min="0" max="999" required id="paired" value="2"></label><button class="btn primary" type="submit">Check my answer</button></form><p class="big" role="status" id="unit">4 ÷ 7 × 100 ≈ 57%</p></div>
+<h2>Three pairs of names to practise on</h2>
+<table><thead><tr><th>Names</th><th>Pairs</th><th>Circles</th><th>Score</th></tr></thead><tbody>
+<tr><td>Kabir &amp; Joy</td><td>0</td><td>0 of 8</td><td>0%</td></tr>
+<tr><td>Asha &amp; Anil</td><td>1</td><td>2 of 8</td><td>25%</td></tr>
+<tr><td>Meera &amp; Reema</td><td>5</td><td>10 of 10</td><td>100%</td></tr></tbody></table>
+<p>Meera and Reema are anagrams. Even though the letters appear in a different order, each has a partner. Try rearranging your own name and see if you can keep the full score.</p>
+<h2>Why does the online score look different?</h2>
+<p>The <a href="{{ '/' | relative_url }}">name calculator</a> uses the whole spelling, including letter order. To compare your notebook with the same rule, use the <a href="{{ '/' | relative_url }}#paper">interactive paper game</a> lower on the homepage. It marks each pair for you.</p>
+</article>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-does-a-friendship-calculator-work.html' | relative_url }}">How does a friendship calculator work?</a></li><li><a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">How to play FLAMES on paper</a></li><li><a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a></li></ul></aside><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const id=k=>document.getElementById(k), board=id('playboard');
+ const pageURL=document.querySelector('link[rel=canonical]').href;
+ const draw=(markup,focus=true)=>{
+   board.innerHTML=markup;
+   if(focus){
+     const h=board.querySelector('h2')||board;
+     h.tabIndex=-1;h.focus({preventScroll:true});
+     const r=board.getBoundingClientRect();
+     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
+   }
+ };
+ function share(text){
+   id('shareTitle').textContent='Share with a friend';
+   id('preview').value=text;
+   id('feedback').textContent='';
+   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+   id('native').hidden=!navigator.share;
+   id('share-dialog').showModal();
+ }
+ id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
+ const text=(key,value)=>id(key).textContent=value;
+ const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
+ const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
+ const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
+id('checkPairs').oninput=()=>text('unit','');
+id('checkPairs').onsubmit=e=>{
+ e.preventDefault();
+ const [a,b,p]=['lenA','lenB','paired'].map(k=>id(k).valueAsNumber);
+ if(p>Math.min(a,b)){text('unit','At most '+Math.min(a,b)+' pairs can fit. Count each letter once.');return;}
+ text('unit',2*p+' ÷ '+(a+b)+' × 100 '+((200*p)%(a+b)?'≈':'=')+' '+Math.round(200*p/(a+b))+'%');
+};
+}, {once:true});
+</script>

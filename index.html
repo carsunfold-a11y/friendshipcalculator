@@ -7,6 +7,26 @@ social_description: "Try our names to get a friendship percentage, a nickname an
 script: "calculator.js"
 permalink: "/"
 ---
+{% capture page_style %}
+.extras{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.extras a,.copy .learn a{color:var(--link);font-weight:bold;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.directory{width:min(1070px,88%);margin:auto;padding:56px 0 15px}
+.directory h2{margin-bottom:26px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.shelf a{border:var(--edge);border-radius:18px;background:#fff;box-shadow:4px 5px var(--ink);padding:22px 22px 24px;display:block}
+.shelf a:hover,.shelf a:focus-visible{background:var(--lilac)}
+.shelf strong{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.13;margin:15px 0 10px}
+.shelf b{border:var(--line);padding:3px 11px;background:var(--yellow);display:inline-block;border-radius:12px;font-size:14px;color:var(--ink);transform:rotate(-2deg)}
+.shelf a:nth-child(3n+2) b{background:var(--pink);transform:rotate(2deg)}
+.shelf a:nth-child(3n) b{background:var(--lilac)}
+.shelf span{display:block;color:var(--muted);font-size:16px}
+#guides a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
+#guides a:after{content:"→";color:var(--purple);font-size:23px}
+@media(max-width:930px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.shelf{grid-template-columns:1fr;gap:20px}.directory{padding-top:42px}.shelf a{padding:18px}.shelf strong{margin:12px 0 7px}}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <section class="hero" aria-labelledby="title">
   <div class="doodles" aria-hidden="true">
    <svg class="loop" viewBox="0 0 180 110" fill="none" stroke="#211c29" stroke-width="3.2" stroke-linecap="round"><path d="M3 95C54 103 102 28 68 26C34 24 43 94 150 22" stroke-dasharray="7 8"/><path d="M121 26L155 17L143 49" stroke-width="4"/></svg>
@@ -136,6 +156,7 @@ permalink: "/"
     </section>
    </div>
    <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 15v2"/></svg>Just for fun. We don’t save your names.</p>
+   <div class="extras"><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Try birthdays</a><a href="{{ '/flames-calculator.html' | relative_url }}">Play FLAMES</a><a href="#all-games">More games</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 24Q88 -12 178 24T358 24T538 24T718 24T898 24T1078 24T1258 24T1438 24L1442 23V52H-2Z" fill="#eee7ff" stroke="#211c29" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
  </section>
@@ -223,6 +244,7 @@ permalink: "/"
      <li id="count">Count all the circled letters in both names. Divide by the total number of letters, multiply by 100 and round to the nearest whole number.</li>
     </ol>
     <p>In <strong>Tara</strong> and <strong>Arya</strong>, you can pair up two A’s and one R. That’s six circled letters out of eight, or <strong>75%</strong>.</p>
+    <p class="learn"><a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">Check your own answer on the worksheet</a></p>
    </div>
    <figure class="exercise">
     <div class="sheet">
@@ -257,12 +279,27 @@ permalink: "/"
   </div>
  </section>
 
- <section class="faq" id="faq" aria-labelledby="faq-title">
+ <section class="directory" id="all-games"><h2>More games for friends</h2><div class="shelf">
+<a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}"><b>Two dates</b><strong>Friendship calculator by date of birth</strong><span>Compare your birthdays, see your age gap and find out whose birthday comes next.</span></a>
+<a href="{{ '/flames-calculator.html' | relative_url }}"><b>Two names</b><strong>FLAMES calculator</strong><span>Cross out matching letters and follow every round until one letter is left.</span></a>
+<a href="{{ '/best-friend-quiz.html' | relative_url }}"><b>Two players</b><strong>Best friend quiz</strong><span>Answer ten questions, then pass the phone. Can your friend predict your choices?</span></a>
+<a href="{{ '/friendship-duration-calculator.html' | relative_url }}"><b>Calendar</b><strong>Friendship duration calculator</strong><span>Count the days since you met and find the date of your next milestone.</span></a>
+<a href="{{ '/friendship-calculator-prank.html' | relative_url }}"><b>Joke cards</b><strong>Friendship calculator prank</strong><span>Choose a joke about stolen fries, late arrivals or a two-hour chai break.</span></a>
+<a href="{{ '/friendship-love-calculator.html' | relative_url }}"><b>Solo</b><strong>Friendship love calculator</strong><span>Would you like to go on a date or keep things as they are? Sort through six situations in private.</span></a>
+</div></section>
+<section class="directory" id="guides"><h2>Friendship guides</h2>
+<a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">How to calculate friendship percentage on paper</a>
+<a href="{{ '/how-does-a-friendship-calculator-work.html' | relative_url }}">How does a friendship calculator work?</a>
+<a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">How to play FLAMES on paper</a>
+<a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a>
+<a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">How well do you know your best friend?</a>
+</section>
+<section class="faq" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Frequently asked questions</h2>
   <details><summary>Can a calculator tell how close two friends are?</summary><p>No. Your result depends entirely on what you type. A friend who scores 12% might still be the one who picks up your call at 2 a.m. Treat the percentage as a game, especially when you’re comparing results in a group.</p></details>
   <details><summary>Should I use full names or nicknames?</summary><p>Either works. If you and your friend want to compare scores, agree on the spelling first. For a second round, try the names you’ve saved each other as in your contacts.</p></details>
   <details><summary>Can I enter names in Hindi?</summary><p>Yes. Try <span lang="hi">आरव</span> and <span lang="hi">सिया</span>. You can also mix scripts. Typing Aarav instead of <span lang="hi">आरव</span> changes the characters, so the percentage can change too.</p></details>
-  <details><summary>Do we need to enter our dates of birth?</summary><p>No. Two names are enough. The calculator doesn’t use birthdays, zodiac signs or information from your contacts.</p></details>
+  <details><summary>Do we need to enter our dates of birth?</summary><p>No. Two names are enough for this game. To compare birthdays and see your age gap, try the <a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">friendship calculator by date of birth</a>.</p></details>
   <details><summary>What if we both have the same name?</summary><p>Enter it twice. Identical names follow the same rule as any pair, so they won’t automatically score 100%. In the <a href="#paper">paper game</a>, every letter will match and you’ll get 100%.</p></details>
   <details><summary>How do I share the game without sharing our names?</summary><p>Use the Share button in the header. It includes the homepage link and an invitation. <strong>Share result</strong> includes both names, the score and a question for your friend. You can read the message before you send it.</p></details>
   <details><summary>Can I save my score for later?</summary><p>Choose <strong>Save card</strong> to download a PNG with both names, your score and your nickname. The calculator keeps no results history. If you lose the card, use the same spellings to make it again.</p></details>

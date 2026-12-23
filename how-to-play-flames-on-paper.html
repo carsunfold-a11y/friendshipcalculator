@@ -1,0 +1,101 @@
+---
+layout: "default"
+title: "How to play FLAMES on paper"
+label: "How to play FLAMES on paper"
+description: "Play FLAMES with pen and paper. Follow Tara and Arjun through all five rounds, learn where to restart and try a second example with an answer key."
+permalink: "/how-to-play-flames-on-paper.html"
+updated: "2026-12-23"
+---
+{% capture page_style %}
+.read,.related{max-width:748px}
+.read .crumbs svg{flex:none}
+.read h1{font-size:clamp(37px,5vw,65px);line-height:1.06;margin:16px 0 22px;overflow-wrap:anywhere}
+.read .tag{display:inline-block;background:var(--yellow);padding:3px 12px;font-weight:bold;color:var(--ink);font-size:15px;border:var(--line);border-radius:9px;transform:rotate(-2deg);margin-top:36px}
+.read .lead{font-size:clamp(19px,2vw,22px);line-height:1.48}
+.read .credit{font-size:14px;border-bottom:var(--line);padding:15px 0 24px}
+.read h2,.related h2{font-size:clamp(25px,3vw,33px);margin:36px 0 16px}
+.read :is(p,ol,ul,details){margin-top:14px}
+.read li,.related li{margin:10px 0;padding-left:4px}
+.read ol,.read ul,.related ul{padding-left:22px}
+.read li::marker,.related li::marker{font-weight:700;color:var(--link)}
+.read .pad{background:white;padding:clamp(16px,4vw,32px);border:var(--edge);border-radius:20px;box-shadow:5px 5px var(--ink);margin:28px 0 34px}
+.read .pad>:first-child{margin-top:0}
+.read .pad .btn{margin:18px 10px 4px 0}
+.read .pad .big{font-size:clamp(21px,3vw,28px);font-weight:bold;color:var(--link);line-height:1.33}
+.read table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,2vw,17px);margin:20px 0 25px}
+.read td,.read th{padding:9px 5px;border-bottom:1px solid #b9aecf}
+.read th{background:var(--lilac);line-height:1.3}
+.read summary{cursor:pointer;color:var(--link);font-weight:bold}
+.read label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;font-weight:bold}
+.read input{padding:6px;border:var(--line);border-radius:8px;width:85px}
+.read .formula{border-left:5px solid var(--purple);padding:18px;background:var(--lilac);font-weight:bold;color:var(--ink);border-radius:0 14px 14px 0;margin:24px 0}
+.related{padding:0 0 52px;margin-top:42px;border-top:var(--line)}
+@media print{.site-header,footer,.crumbs,.skip,.related,button,.read .pad .btn{display:none}.read{width:100%}.read h2{break-after:avoid}.read .pad,tr,li{break-inside:avoid}body{background:white;font-size:12pt}.read h1{font-size:26pt}}
+
+{% endcapture %}
+<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"Article",
+ "@id":"{{ page.url | absolute_url }}#article","url":"{{ page.url | absolute_url }}",
+ "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+ "headline":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+ "author":{"@type":"Organization","name":"FriendshipCalculator.in","url":"{{ '/' | absolute_url }}"},
+ "dateModified":{{ page.updated | jsonify }},"inLanguage":"en-IN"
+}
+</script>
+<article class="read wrap">
+{% include breadcrumbs.html %}
+<p class="tag">Notebook games</p>
+<h1>{{ page.label | escape }}</h1>
+<p class="lead">Cross out matching letters in two names. Count what’s left, then use that count to remove one letter at a time from FLAMES. The trick is where you start the next round.</p>
+<p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>
+<h2>What the six letters mean</h2>
+<p>In this version, <strong>F</strong> means Friends, <strong>L</strong> Love, <strong>A</strong> Affection, <strong>M</strong> Marriage, <strong>E</strong> Enemies and <strong>S</strong> Siblings. Agree on the meanings before you start. Some players use Sister for S.</p>
+<h2>First, find your count</h2>
+<p>Write Tara and Arjun on separate lines. Cross out an A in each name. Cross out an R in each name. Tara’s second A stays because Arjun has only one.</p>
+<div class="pad"><p class="big">T <del>A</del> <del>R</del> A<br><del>A</del> <del>R</del> J U N</p><p>Two letters on top and three below make <strong>five</strong>. Keep that count for every round.</p></div>
+<h2>Now count around FLAMES</h2>
+<p>Start with F as one. Count L as two, A as three, M as four and E as five. Cross out E. The letter just after E is S, so S becomes one for the next round. Wrap around to the beginning whenever you reach the end.</p>
+<table><thead><tr><th>Round</th><th>Count to five</th><th>Letters left</th></tr></thead><tbody>
+<tr><td>1</td><td>F L A M <del>E</del></td><td>F L A M S</td></tr>
+<tr><td>2</td><td>S F L A <del>M</del></td><td>F L A S</td></tr>
+<tr><td>3</td><td>S F L A <del>S</del></td><td>F L A</td></tr>
+<tr><td>4</td><td>F L A F <del>L</del></td><td>F A</td></tr>
+<tr><td>5</td><td>A F A F <del>A</del></td><td>F</td></tr></tbody></table>
+<p><strong>Tara and Arjun finish on F for Friends.</strong> In round three you visit S twice. That’s allowed. Skip crossed-out letters and keep going until you reach five.</p>
+<h2>Your turn with Ravi and Riya</h2><p>Before you open the answer, write down the two letters that survive the pairing step and the first FLAMES letter you cross out.</p>
+<details><summary>Check the answer</summary><p>R, A and I pair up. V and Y remain, giving a count of two. Remove L, M, S, A and F in that order. E remains. “Enemies” is just a label in a spelling game. Swap in a nickname for a rematch.</p></details>
+<h2>What if everything cancels?</h2><p>Use Neha and Hena. You’ll find a partner for every letter. There’s no zeroth letter to cross out, so we stop here. If you want a final letter, play again with a different spelling.</p>
+<p>To compare your working, open the <a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a> and choose “Show all five rounds” after entering a pair with at least one unmatched letter.</p>
+</article>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a></li><li><a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">How to calculate friendship percentage on paper</a></li><li><a href="{{ '/friendship-calculator-prank.html' | relative_url }}">Friendship calculator prank</a></li></ul></aside><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const id=k=>document.getElementById(k), board=id('playboard');
+ const pageURL=document.querySelector('link[rel=canonical]').href;
+ const draw=(markup,focus=true)=>{
+   board.innerHTML=markup;
+   if(focus){
+     const h=board.querySelector('h2')||board;
+     h.tabIndex=-1;h.focus({preventScroll:true});
+     const r=board.getBoundingClientRect();
+     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
+   }
+ };
+ function share(text){
+   id('shareTitle').textContent='Share with a friend';
+   id('preview').value=text;
+   id('feedback').textContent='';
+   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+   id('native').hidden=!navigator.share;
+   id('share-dialog').showModal();
+ }
+ id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
+ const text=(key,value)=>id(key).textContent=value;
+ const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
+ const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
+ const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
+
+}, {once:true});
+</script>
