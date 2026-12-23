@@ -159,7 +159,6 @@ document.addEventListener('DOMContentLoaded',()=>{
    id('shareTitle').textContent='Share with a friend';
    id('preview').value=text;
    id('feedback').textContent='';
-   id('wa').href='https://wa.me/?text='+encodeURIComponent(text);
    id('native').hidden=!navigator.share;
    id('share-dialog').showModal();
  }

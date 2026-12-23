@@ -536,7 +536,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('preview').value=preview;
     $('feedback').textContent='';
     $('shareTitle').textContent=includeScore?'Share your score':'Share the birthday game';
-    $('wa').href='https://wa.me/?text='+encodeURIComponent(preview);
     $('native').hidden=!navigator.share;
     $('share-dialog').showModal();
   }

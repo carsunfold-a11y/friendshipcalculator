@@ -33,7 +33,6 @@
     preview.value = text;
     feedback.textContent = '';
     byId('shareTitle').textContent = pair ? 'Share your result' : 'Share with friends';
-    byId('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     byId('native').hidden = !navigator.share;
     dialog.showModal();
   }
@@ -42,7 +41,10 @@
   byId('close').onclick = () => dialog.close();
   dialog.onclose = () => {
     preview.value = '';
-    byId('wa').href = 'https://wa.me/';
+  };
+  // Keep the message out of link URLs collected by outbound click analytics.
+  byId('wa').onclick = () => {
+    window.open('https://wa.me/?text=' + encodeURIComponent(preview.value), '_blank', 'noopener,noreferrer');
   };
   byId('copyMessage').onclick = async () => {
     try {
