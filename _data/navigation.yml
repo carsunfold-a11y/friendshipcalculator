@@ -1,6 +1,8 @@
 main:
-  - label: By name
+  - label: Home
     url: "/"
+  - label: By name
+    url: "/#name-game"
   - label: By birthday
     url: "/friendship-calculator-by-date-of-birth.html"
   - label: FLAMES

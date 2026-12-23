@@ -106,10 +106,42 @@ updated: "2026-12-23"
 <div id="playboard" class="board panel"><h2>What would you choose?</h2><p>Think of one person. Pick the line you’d actually say, even if you’d never send it. There’s a “not sure” option on every question.</p><button class="btn primary" style="margin-top:24px" type="button" id="go">Start the six questions →</button><p class="fine">No names or dates. Your choices stay on this screen.</p></div>
 <noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
 </section></div></div>
-<section class="play-notes"><div class="wrap"><h2>How this friendship love calculator works</h2><p>Each question asks what you would like to happen. A friendship choice adds one to the friendship count. A dating choice adds one to the dating count. “Neither, both or not sure” gets its own column.</p>
-<div class="example"><p><strong>Three friendship choices, one dating choice and two open questions</strong> give “Keeping it friendly”. If the friendship and dating counts tie, or open questions match or exceed the highest count, you’ll see “Room to think”.</p></div>
-<h3>Why there’s no love percentage</h3><p>Choosing a date four times out of six tells you about those four choices. It cannot turn into a probability that somebody likes you back. You might enjoy the idea of a date and still want to stay friends.</p>
-<h3>Do I have to tell them?</h3><p>No. A result can stay private. If you want to ask, a simple question leaves room for an honest answer. “Would you like to get coffee as a date? It’s okay if you’d rather keep it friendly.” Respect the answer, including a decision to leave the subject there.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
+<section class="play-notes" aria-labelledby="instructions">
+<div class="wrap">
+<h2 id="instructions">Friendship or a crush? Start with the spare ticket</h2>
+<p>You have two tickets to a show. You know exactly who you’d invite. The harder question is what you’d like to say when you offer them the ticket.</p>
+<div class="example">
+  <p><strong>“I’ve got a spare ticket. Want to come as friends?”</strong></p>
+  <p><strong>“I’d love to go with you. Would you like to make it a date?”</strong></p>
+  <p>If both invitations feel right, choose <strong>Neither, both or not sure</strong>. You can be certain about wanting their company and still be unsure about the word “date”.</p>
+</div>
+
+<h2>How the friendship love calculator counts your choices</h2>
+<p>Each of the six questions gives one point to the choice you pick. The three counts always add up to six. A clear lead for friendship or dating gives you that result. If those two tie, or the unsure count ties for first or wins, you get “Room to think”.</p>
+<table>
+  <caption>Four sample rounds of six answers</caption>
+  <thead><tr><th scope="col">Friends</th><th scope="col">Dating</th><th scope="col">Unsure</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>3</td><td>1</td><td>2</td><td>Keeping it friendly</td></tr>
+    <tr><td>1</td><td>4</td><td>1</td><td>Curious about a date</td></tr>
+    <tr><td>3</td><td>3</td><td>0</td><td>Room to think</td></tr>
+    <tr><td>1</td><td>2</td><td>3</td><td>Room to think</td></tr>
+  </tbody>
+</table>
+
+<h3>Why can two different rounds end the same way?</h3>
+<p>Look at the last two rows. In the tied round, you had a definite answer every time. You may like the idea of a date and also feel happy calling each other friends. In the last row, half the questions were hard to answer. The same result leaves room for two very different conversations.</p>
+<p>Try finishing this sentence in your own words. “If we went to the show and nothing changed between us afterwards, I’d feel…” The part you write after that pause may tell you more than the total.</p>
+
+<h3>Can the result tell me if they like me back?</h3>
+<p>Only you answered the questions. Four dating choices out of six can’t give you the odds of someone else saying yes. Even if you both take the quiz, you might have different ideas of what a date means.</p>
+
+<h3>Do I need to show them my result?</h3>
+<p>No. You can leave it there. If you decide to ask, a short invitation gives them room to answer. “Would you like to get coffee as a date? It’s fine if you’d rather keep it friendly.” If they say no, take them at their word.</p>
+<p>On a shared phone, use <strong>Clear my answers</strong> before handing it back. The Share button sends a fresh game. Your counts stay off the invitation.</p>
+</div>
+</section>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const id=k=>document.getElementById(k), board=id('playboard');

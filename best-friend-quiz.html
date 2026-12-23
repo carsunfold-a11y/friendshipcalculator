@@ -106,11 +106,45 @@ updated: "2026-12-23"
 <div id="playboard" class="board panel"><h2>Who goes first?</h2><p>Player one, pick the answer closest to you. Keep your screen to yourself until you see “Pass the phone”.</p><div class="stamp" style="margin-top:20px"><b>10 questions</b><p>One point for each right guess</p></div><button type="button" class="btn primary" id="go">I’ll answer first →</button><p class="fine">No names needed. Refreshing clears this round.</p></div>
 <noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
 </section></div></div>
-<section class="play-notes"><div class="wrap"><h2>Play both sides of the quiz</h2><p>Pick one answer per question. If two fit, choose what you’d do today. Your friend then sees the same questions on the same phone, with your choices hidden until the end.</p>
-<div class="example"><p><strong>Imagine the birthday question.</strong> You pick a small dinner. Your friend guesses a surprise party because you organised one last year. That guess earns no point, but it might save you from a forty-person party next month.</p></div>
-<h3>What does 7 out of 10 mean?</h3><p>Seven guesses matched the choices in that particular round. It tells you how well they guessed those preferences. A perfect score won’t tell you how someone would help when you’re having a hard day.</p>
-<h3>Can I send the quiz to a friend?</h3><p>The Share button sends a fresh game. Sending the score leaves out your answers. If you’re on a call, have one player read the choices aloud and write down their picks before the other player guesses. No one needs to send a private answer link.</p>
-<p>When you finish, compare one surprising answer, clear the round and switch roles. You might be better at guessing each other’s snacks than weekend plans.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">How well do you know your best friend?</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/friendship-duration-calculator.html' | relative_url }}">Friendship duration calculator</a></li></ul></aside><script>
+<section class="play-notes" aria-labelledby="instructions">
+<div class="wrap">
+<h2 id="instructions">How to play the best friend quiz</h2>
+<p>One of you gets a free afternoon. The other has to guess where you’ll spend it. Would they still pick the café you went to every week last year, even though you’ve started taking long walks instead?</p>
+<ol>
+  <li><strong>Answer for yourself.</strong> Pick the closest of four choices for each of the ten questions. If two fit, choose what you’d do today. Keep your screen to yourself.</li>
+  <li><strong>Pass the phone.</strong> Wait until the game asks you to switch. Your friend gets the same questions with your choices hidden. Their job is to guess your answers.</li>
+  <li><strong>Compare your picks.</strong> At the end, open <strong>Compare all ten answers</strong>. Each exact match earns one point. A different answer earns zero, with no penalty.</li>
+</ol>
+
+<h2>What does 7 out of 10 mean?</h2>
+<p>Your friend predicted seven of your choices. You can often learn more from the three they missed. Here’s how one round might start.</p>
+<table>
+  <caption>The first three guesses in a sample round</caption>
+  <thead><tr><th scope="col">Question</th><th scope="col">Your pick</th><th scope="col">Their guess</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Free afternoon</th><td>Out walking</td><td>At a café</td></tr>
+    <tr><th scope="row">Phone on 2%</th><td>Maps</td><td>Maps</td></tr>
+    <tr><th scope="row">Birthday plan</th><td>A small dinner</td><td>A surprise party</td></tr>
+  </tbody>
+</table>
+<p>Only “Maps” matches, so that’s one point so far. Six more matches in the remaining seven questions would bring the score to seven. Picking the wrong birthday plan might be the most useful part of the round. You’ve just saved your friend the trouble of inviting forty people.</p>
+
+<h3>Ask about one answer you got wrong</h3>
+<div class="example">
+  <p><strong>“I picked practical advice. You said a good listener. What would help next time?”</strong></p>
+  <p>“Let me complain about the bus for five minutes. Then help me figure out which one to take tomorrow.”</p>
+</div>
+<p>Both friends knew what would help. The question asked what would help <em>first</em>. For the next round, swap roles and see which of your own answers surprises them.</p>
+
+<h3>Can we play from different phones?</h3>
+<p>The link opens a fresh quiz. To play on a call, have the first player finish their round and read out the four choices on each guessing screen. The second player says their guess aloud and the first taps it. Read the results together at the end.</p>
+
+<h3>What gets shared?</h3>
+<p><strong>Share score only</strong> includes the total and a link. Both players can still see the answer breakdown on the phone. Use <strong>Clear answers and switch roles</strong> before passing it to anyone else. Refreshing also clears the round.</p>
+<p>For a rematch without multiple choice, try the <a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">eight-question paper game</a>. It gives you a point for close guesses too.</p>
+</div>
+</section>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">How well do you know your best friend?</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/friendship-duration-calculator.html' | relative_url }}">Friendship duration calculator</a></li></ul></aside><script>
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const id=k=>document.getElementById(k), board=id('playboard');

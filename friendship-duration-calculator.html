@@ -106,11 +106,42 @@ updated: "2026-12-23"
 <div id="playboard" class="board panel"><form id="dates" autocomplete="off" novalidate><label for="met">When did you meet?</label><input type="date" required id="met" aria-describedby="error"><label for="until">Count up to</label><input type="date" required id="until" aria-describedby="error"><p class="warn" role="alert" id="error"></p><button type="submit" class="btn primary">Count our days →</button><button type="button" class="link" id="today">Use today as the end date</button><button type="button" class="link" id="sample">Try a leap day example</button></form></div>
 <noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
 </section></div></div>
-<section class="play-notes"><div class="wrap"><h2>Which day counts as the start?</h2><p>Maybe you sat next to each other in July but only started talking in September. Try both dates. The difference is how long you spent being almost friends. An old group photo, first message or saved ticket can help you find the day.</p>
-<h3>Do you count the first day?</h3><p>We count elapsed days. Meet on Monday and check on Tuesday, and one full calendar day has passed. If you call Monday “day one” in your scrapbook, add one to the total for that label. The anniversary date stays the same.</p>
-<div class="example"><p><strong>29 February 2020 to 28 February 2023</strong></p><p>That is three calendar years, or 1,095 days. The next anniversary falls on 29 February 2024. Your 1,100-day mark arrives much sooner, on 5 March 2023.</p></div>
-<h3>What happens when a month is shorter?</h3><p>We count full months from the original day, using the last day of a shorter month when needed. From 31 January to 28 February 2025 is one month. The next full month ends on 31 March. A leap-day anniversary falls on 28 February in an ordinary year.</p>
-<p>The default end date comes from your device when the game opens. Set a future end date to plan a celebration. When you share, the message includes the day count. Someone who knows the end date could work out when you met.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Friendship calculator by date of birth</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
+<section class="play-notes" aria-labelledby="instructions">
+<div class="wrap">
+<h2 id="instructions">When did your friendship start?</h2>
+<p>You sat next to each other in July, but the first time either of you saved the other a seat was in September. Which date goes in the calculator? Ask your friend to pick a date before you tell them yours. You might get two different stories worth keeping.</p>
+<p>Put the earlier date in <strong>When did you meet?</strong> and the later one in <strong>Count up to</strong> to see how long you spent being almost friends. To count from either date to today, choose <strong>Use today as the end date</strong>.</p>
+
+<h3>What if you only remember the month?</h3>
+<p>Look for a dated photo, a message about meeting up or an old ticket. If all you know is July 2024, try 1 July and then 31 July with the same end date. Those two answers give you a range. If you’d like to celebrate together, you can pick a day you both remember instead of guessing the exact one.</p>
+
+<h2>Your 100th day and 100 days together</h2>
+<p>Say you met on 1 January 2024. You might call that day one in a scrapbook. The calculator shows zero because no days have passed yet. That small difference matters when you’re planning a surprise.</p>
+<table>
+  <caption>Friends since 1 January 2024</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Days passed</th><th scope="col">Occasion</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">9 Apr 2024</th><td>99</td><td>100th day</td></tr>
+    <tr><th scope="row">10 Apr 2024</th><td>100</td><td>100 days together</td></tr>
+    <tr><th scope="row">1 Jan 2025</th><td>366</td><td>First anniversary</td></tr>
+    <tr><th scope="row">27 Sep 2026</th><td>1,000</td><td>1,000 days together</td></tr>
+  </tbody>
+</table>
+<p>To check the April result by hand, count 31 days from 1 January to 1 February, then 29 to 1 March and 31 to 1 April. That makes 91 days. Nine more take you to 10 April.</p>
+
+<h3>How do I find the next milestone?</h3>
+<p>The result shows the next multiple of 100 after your chosen end date. If you enter 10 April 2024 as the end date in the example above, you’ve already reached 100 days. The next milestone will be 200 days on 19 July. The anniversary follows the calendar, so it stays on 1 January.</p>
+<div class="example">
+  <p><strong>Try a leap day example</strong></p>
+  <p>From 29 February 2020 to 28 February 2023, three calendar years have passed. That’s 1,095 days, or 156 weeks and 3 days. Five more days take you to 1,100 on 5 March 2023. The next anniversary falls on 29 February 2024.</p>
+</div>
+
+<h3>Where does the 31st go in a shorter month?</h3>
+<p>The calculator uses the last available day. From 31 January to 28 February 2025 counts as one month. The second full month ends on 31 March because March has a 31st. A leap day anniversary falls on 28 February in an ordinary year.</p>
+<p>Sharing includes the day count. A friend who knows the end date could work out when you met. If you’d prefer to keep that private, send the game link using the header instead.</p>
+</div>
+</section>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Friendship calculator by date of birth</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const id=k=>document.getElementById(k), board=id('playboard');

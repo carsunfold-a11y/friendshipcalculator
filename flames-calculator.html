@@ -107,11 +107,50 @@ updated: "2026-12-23"
 <button class="link" type="button" id="sample">Try Tara and Arjun</button><p class="fine">Names stay on this screen. The letters decide the game.</p></form></div>
 <noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
 </section></div></div>
-<section class="play-notes"><div class="wrap"><h2>What does FLAMES stand for?</h2><p>In this version, <strong>F</strong> stands for Friends, <strong>L</strong> for Love, <strong>A</strong> for Affection, <strong>M</strong> for Marriage, <strong>E</strong> for Enemies and <strong>S</strong> for Siblings. The labels are the six possible endings of a playground game. Take them as seriously as a coin toss.</p>
-<h3>How two names become one letter</h3><ol><li>Remove spaces, punctuation and numbers. Match each letter with one copy in the other name. Uppercase and lowercase count alike.</li><li>Count all the letters left in both names. Keep that number for every round.</li><li>Count along FLAMES, starting with F as one. Wrap back to the start as needed. Remove the letter you land on. Resume at the next surviving letter.</li></ol>
-<div class="example"><p><strong>Tara + Arjun</strong></p><p>Remove one A and one R from each name. Tara has T and A left. Arjun has J, U and N. Count by fives. E goes first, then M, S, L and A. That leaves F for Friends.</p></div>
-<h3>Why did my friend get a different letter?</h3><p>Check whether you used the same spelling and restarted in the right place. If you always go back to F after crossing out a letter, you’re playing another version. With identical letters, even in a different order, the count is zero and our game stops.</p>
-<p>For Hindi names, enter both in the same script. On modern browsers the game groups written characters together, so a vowel mark stays with its letter. आरव and Aarav use different scripts.</p></div></section><aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">How to play FLAMES on paper</a></li><li><a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">How to calculate friendship percentage on paper</a></li><li><a href="{{ '/' | relative_url }}">Friendship calculator by names</a></li></ul></aside><script>
+<section class="play-notes" aria-labelledby="instructions">
+<div class="wrap">
+<h2 id="instructions">What does FLAMES stand for?</h2>
+<p>We use the school notebook version of FLAMES. The six possible endings are <strong>F</strong> for Friends, <strong>L</strong> for Love, <strong>A</strong> for Affection, <strong>M</strong> for Marriage, <strong>E</strong> for Enemies and <strong>S</strong> for Siblings. If your class used “Sister” for S, you can keep that rule. The counting works the same way.</p>
+
+<h3>How to check the result with a pencil</h3>
+<ol>
+  <li>Write the names on separate lines. Ignore spaces, punctuation, numbers and capitalisation.</li>
+  <li>Cross out one letter in the first name and one matching letter in the second. Each letter gets just one turn.</li>
+  <li>Count the letters still visible on both lines. Keep that number for all five rounds.</li>
+  <li>Write FLAMES. Start with F as one and cross out the letter where your count ends. Start the next round on the following letter, looping back to the beginning when you need to.</li>
+</ol>
+<div class="example">
+  <p><strong>Try Tara and Arjun</strong></p>
+  <p>Cross out one A and one R from each name. Tara has T and A left. Arjun has J, U and N. That gives you five.</p>
+  <p>Count F, L, A, M, E. Cross out E. Now begin with S. Counting S, F, L, A, M removes M. Open <strong>Show all five rounds</strong> in your result to check the rest. The last letter is F for Friends.</p>
+</div>
+
+<h2>Can one extra letter change the answer?</h2>
+<p>Keep Mira in the first box and try the three spellings below in the second. Watch the Y in Riya and the extra A in Riaa.</p>
+<table>
+  <caption>Mira paired with three spellings</caption>
+  <thead><tr><th scope="col">Second name</th><th scope="col">Letters left</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Ria</th><td>M</td><td>Siblings</td></tr>
+    <tr><th scope="row">Riya</th><td>M, Y</td><td>Enemies</td></tr>
+    <tr><th scope="row">Riaa</th><td>M, A</td><td>Enemies</td></tr>
+  </tbody>
+</table>
+<p>Riya and Riaa leave different letters, yet both give a count of two. Once the count is set, the spelling has done its job. Swapping the two names also leaves the count unchanged.</p>
+
+<h3>Try one without the calculator</h3>
+<p>Anna and Anu have seven letters between them. How many are left after you cross out the pairs?</p>
+<details>
+  <summary>Check your count and the final letter</summary>
+  <p>One A and one N pair up. You’ve crossed out four letters. Anna still has N and A, and Anu has U. Count by threes to remove A, S, M, L and E. That leaves F.</p>
+</details>
+
+<h3>Why did the game stop at zero?</h3>
+<p>Neha and Hena use the same letters in a different order. Every letter has a partner, so there’s no count to run. Try a nickname for another round. If you’re entering Hindi names, use the same script for both. आरव and Aarav sound alike but use different characters.</p>
+<p>Even a single Y can turn “Siblings” into “Enemies”. Take the label as a joke. For a game based on things you remember about each other, try the <a href="{{ '/best-friend-quiz.html' | relative_url }}">best friend quiz</a>.</p>
+</div>
+</section>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">How to play FLAMES on paper</a></li><li><a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">How to calculate friendship percentage on paper</a></li><li><a href="{{ '/' | relative_url }}">Friendship calculator by names</a></li></ul></aside><script>
 document.addEventListener('DOMContentLoaded',()=>{
  'use strict';
  const id=k=>document.getElementById(k), board=id('playboard');
