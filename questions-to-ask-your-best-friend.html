@@ -1,5 +1,9 @@
 ---
 layout: "default"
+guide: true
+topic: "Conversation cards"
+cover: chat
+on_home: true
 title: "25 questions to ask your best friend"
 label: "25 questions to ask your best friend"
 description: "Choose from 25 questions for a quiet chat, a long-distance call or your next day out. Draw one at a time and share a favourite with your best friend."
@@ -46,7 +50,7 @@ updated: "2026-12-23"
 </script>
 <article class="read wrap">
 {% include breadcrumbs.html %}
-<p class="tag">Conversation cards</p>
+<p class="tag">{{ page.topic | escape }}</p>
 <h1>{{ page.label | escape }}</h1>
 <p class="lead">Send one question and answer it yourself too. If your friend says “the old bus stop”, ask what they remember about it. The story is usually better than the next question on the list.</p>
 <p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>

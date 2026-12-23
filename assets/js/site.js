@@ -29,7 +29,7 @@
   function share(pair) {
     const text = pair
       ? pair.names.join(' & ') + ' scored ' + pair.score + '% on the Friendship Calculator! Our duo nickname is “' + pair.title + '”.\n' + pair.question + '\nTry yours at ' + url
-      : 'What’s our friendship score? Try our names and send me the result!\n' + url;
+      : (dialog.dataset.invitation || 'What’s our friendship score? Try our names and send me the result!') + '\n' + url;
     preview.value = text;
     feedback.textContent = '';
     byId('shareTitle').textContent = pair ? 'Share your result' : 'Share with friends';

@@ -20,8 +20,10 @@ permalink: "/"
 .shelf a:nth-child(3n+2) b{background:var(--pink);transform:rotate(2deg)}
 .shelf a:nth-child(3n) b{background:var(--lilac)}
 .shelf span{display:block;color:var(--muted);font-size:16px}
-#guides a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
-#guides a:after{content:"→";color:var(--purple);font-size:23px}
+#guides .guide-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
+#guides .more-guides{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
+#guides .more-guides:hover{background:#ffce29}
+#guides .guide-link:after{content:"→";color:var(--purple);font-size:23px}
 @media(max-width:930px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.shelf{grid-template-columns:1fr;gap:20px}.directory{padding-top:42px}.shelf a{padding:18px}.shelf strong{margin:12px 0 7px}}
 
@@ -287,12 +289,13 @@ permalink: "/"
 <a href="{{ '/friendship-calculator-prank.html' | relative_url }}"><b>Joke cards</b><strong>Friendship calculator prank</strong><span>Choose a joke about stolen fries, late arrivals or a two-hour chai break.</span></a>
 <a href="{{ '/friendship-love-calculator.html' | relative_url }}"><b>Solo</b><strong>Friendship love calculator</strong><span>Would you like to go on a date or keep things as they are? Sort through six situations in private.</span></a>
 </div></section>
-<section class="directory" id="guides"><h2>Friendship guides</h2>
-<a href="{{ '/how-to-calculate-friendship-percentage-on-paper.html' | relative_url }}">How to calculate friendship percentage on paper</a>
-<a href="{{ '/how-does-a-friendship-calculator-work.html' | relative_url }}">How does a friendship calculator work?</a>
-<a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">How to play FLAMES on paper</a>
-<a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a>
-<a href="{{ '/how-well-do-you-know-your-best-friend.html' | relative_url }}">How well do you know your best friend?</a>
+<section class="directory" id="guides" aria-labelledby="guides-title">
+  <h2 id="guides-title">Friendship guides</h2>
+  {% assign picks = site.pages | where: "guide", true | where: "on_home", true | sort: "updated" | reverse %}
+  {% for post in picks limit:3 %}
+    <a class="guide-link" href="{{ post.url | relative_url }}">{{ post.label | default: post.title | escape }}</a>
+  {% endfor %}
+  <a class="action more-guides" href="{{ '/guides/' | relative_url }}">Read more guides <span aria-hidden="true">→</span></a>
 </section>
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Frequently asked questions</h2>

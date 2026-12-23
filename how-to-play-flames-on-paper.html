@@ -1,5 +1,9 @@
 ---
 layout: "default"
+guide: true
+topic: "Notebook games"
+cover: flames
+on_home: true
 title: "How to play FLAMES on paper"
 label: "How to play FLAMES on paper"
 description: "Play FLAMES with pen and paper. Follow Tara and Arjun through all five rounds, learn where to restart and try a second example with an answer key."
@@ -46,7 +50,7 @@ updated: "2026-12-23"
 </script>
 <article class="read wrap">
 {% include breadcrumbs.html %}
-<p class="tag">Notebook games</p>
+<p class="tag">{{ page.topic | escape }}</p>
 <h1>{{ page.label | escape }}</h1>
 <p class="lead">Cross out matching letters in two names. Count what’s left, then use that count to remove one letter at a time from FLAMES. The trick is where you start the next round.</p>
 <p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>

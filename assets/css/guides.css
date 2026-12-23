@@ -1,0 +1,38 @@
+.guide-hub{padding-bottom:clamp(56px,7vw,92px)}
+.hub-intro{padding:36px 0 44px;text-align:center}
+.hub-intro h1{font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-.06em}
+.hub-intro p{max-width:660px;margin:23px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;text-wrap:balance}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.story{display:flex;flex-direction:column;overflow:hidden;isolation:isolate;transition:box-shadow .18s,transform .18s}
+.story:focus-within{outline:3px solid var(--link);outline-offset:6px}
+.story:hover{transform:translateY(-3px);box-shadow:6px 9px var(--ink)}
+.cover{display:grid;place-items:center;border-bottom:var(--edge);background-color:#eee7ff;background-image:radial-gradient(#211c2917 1px,transparent 1.5px);background-size:18px 18px;padding:14px}
+.cover svg{width:min(100%,260px);height:auto}
+.cover-chat{background-color:#e1d5ff}
+.cover-duo{background-color:#ffdfeb}
+.cover-paper{background-color:#ffea98}
+.cover-math{background-color:#cef3e6}
+.story-copy{padding:clamp(21px,2.6vw,32px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.story-copy .topic{font-size:14px;font-weight:700;color:var(--link);margin:0 0 9px}
+.story h2{font-size:clamp(25px,2.3vw,32px);margin-bottom:12px;line-height:1.13}
+.story h2 a{text-decoration:none;color:inherit}
+.story h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.story:hover h2,.story:focus-within h2{color:var(--link)}
+.story-copy h2+p{line-height:1.55;margin-bottom:20px}
+.read-story{display:flex;align-items:center;gap:10px;color:var(--link);font-weight:700;margin-top:auto;font-size:16px}
+.read-story span{font-size:23px;line-height:1}
+@media(min-width:761px){
+ .story:first-child{grid-column:1/-1;display:grid;grid-template-columns:41% 1fr}
+ .story:first-child .cover{border-bottom:0;border-right:var(--edge)}
+ .story:first-child svg{width:min(100%,350px)}
+ .story:first-child .story-copy{padding:clamp(28px,3.3vw,44px)}
+ .story:first-child h2{font-size:clamp(32px,3vw,42px)}
+ .story:first-child .read-story{color:var(--ink);background:var(--yellow);border:var(--line);box-shadow:3px 3px var(--ink);padding:10px 18px;border-radius:13px}
+}
+@media(max-width:760px){
+ .guide-grid{grid-template-columns:1fr;gap:26px}
+ .guide-hub .wrap{max-width:525px}
+ .hub-intro{padding:28px 0 32px}
+ .cover svg{width:min(100%,222px)}
+ .story-copy h2+p{font-size:16px;margin-bottom:15px}
+}

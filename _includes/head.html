@@ -6,7 +6,7 @@
 <link rel="canonical" href="{{ canonical | escape }}">
 <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
 <meta name="theme-color" content="#fffbf0">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.guide %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{{ page.social_title | default: page.title | escape }}">
@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="{{ '/assets/css/calculator.css' | relative_url }}">
 {% else %}
 <link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}">
+{% endif %}
+{% if page.url == '/guides/' %}
+<link rel="stylesheet" href="{{ '/assets/css/guides.css' | relative_url }}">
 {% endif %}
 {% include schema.html %}
 <noscript>

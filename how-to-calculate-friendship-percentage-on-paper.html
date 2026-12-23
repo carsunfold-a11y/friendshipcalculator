@@ -1,5 +1,9 @@
 ---
 layout: "default"
+guide: true
+topic: "Notebook games"
+cover: paper
+on_home: true
 title: "How to calculate friendship percentage on paper"
 label: "How to calculate friendship percentage on paper"
 description: "Circle matching letters in two names, count each pair once and check your percentage with a worksheet. See examples for repeated letters, ties and rounding."
@@ -46,7 +50,7 @@ updated: "2026-12-23"
 </script>
 <article class="read wrap">
 {% include breadcrumbs.html %}
-<p class="tag">Notebook games</p>
+<p class="tag">{{ page.topic | escape }}</p>
 <h1>{{ page.label | escape }}</h1>
 <p class="lead">Circle matching letters in both names. Divide the number of circled letters by the total number of letters, then multiply by 100. The easy bit to miss is that one pair earns <strong>two circles</strong>.</p>
 <p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>

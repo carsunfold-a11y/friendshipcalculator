@@ -1,5 +1,8 @@
 ---
 layout: "default"
+guide: true
+topic: "Behind the score"
+cover: math
 title: "How does a friendship calculator work?"
 label: "How does a friendship calculator work?"
 description: "See how the name calculator turns two spellings into a score, why Mira and Zoya get 96% and how the paper and birthday games use different rules."
@@ -46,7 +49,7 @@ updated: "2026-12-23"
 </script>
 <article class="read wrap">
 {% include breadcrumbs.html %}
-<p class="tag">Behind the score</p>
+<p class="tag">{{ page.topic | escape }}</p>
 <h1>{{ page.label | escape }}</h1>
 <p class="lead">Try Mira and Zoya on the homepage. You’ll get 96%. Circle their shared letters on paper and you’ll get 25%. Both answers are repeatable. Each game asks a different question.</p>
 <p class="credit">By <a href="{{ '/about-us.html' | relative_url }}">FriendshipCalculator.in</a> · Updated <time datetime="{{ page.updated }}">23 December 2026</time></p>

@@ -1,0 +1,48 @@
+---
+layout: default
+permalink: /guides/
+title: "Friendship Guides | Paper Games, Quizzes & Questions"
+label: "Guides"
+description: "Learn to play FLAMES on paper, check a friendship score step by step or pick a question to ask your best friend. Try the worksheets and two-player games."
+schema_type: CollectionPage
+---
+{% assign guides = site.pages | where: "guide", true | sort: "updated" | reverse %}
+<div class="dots guide-hub">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <div class="hub-intro">
+      <h1>Friendship <span>guides<svg class="swoop" viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q113 -6 274 8Q282 12 272 17Q149 9 6 20Q-1 20 4 13" fill="#ffdc51"/></svg></span></h1>
+      <p>Grab a notebook for a round of FLAMES, check the maths behind your score or find a question worth sending to a friend.</p>
+    </div>
+    <div class="guide-grid">
+      {% for post in guides %}
+      <article class="story panel">
+        <div class="cover cover-{{ post.cover | default: 'duo' | escape }}">
+          {% include guide-art.html design=post.cover %}
+        </div>
+        <div class="story-copy">
+          <p class="topic">{{ post.topic | default: 'Friendship' | escape }}</p>
+          <h2><a href="{{ post.url | relative_url }}">{{ post.label | default: post.title | escape }}</a></h2>
+          <p>{{ post.description | escape }}</p>
+          <span class="read-story" aria-hidden="true">Read guide <span>→</span></span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "{{ page.url | absolute_url }}#guides",
+  "mainEntityOfPage": {"@id": "{{ page.url | absolute_url }}#webpage"},
+  "name": "Friendship guides",
+  "numberOfItems": {{ guides.size }},
+  "itemListElement": [
+    {% for post in guides %}
+    {"@type":"ListItem","position":{{ forloop.index }},"name":{{ post.label | default: post.title | jsonify }},"url":{{ post.url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

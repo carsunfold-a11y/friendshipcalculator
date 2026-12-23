@@ -40,6 +40,10 @@ Menu file mein `main` wale links desktop aur mobile header mein dikhte hain. `fo
 4. Commit karne par naya default-layout page sitemap mein bhi aa jayega. Kisi page ko sitemap se bahar rakhna ho toh uske front matter mein `sitemap: false` likho. Isse sirf sitemap listing badalti hai.
 5. Ads ya analytics enable karte waqt Privacy Policy ka cookies section aur updated date actual setup ke hisaab se badalna.
 
+## Guides
+
+Naye guide ke front matter mein `guide: true`, `topic: "Notebook games"` aur `updated: "YYYY-MM-DD"` (actual date) add karo. Title, label aur description usi article ke liye likho. Guide automatically /guides/ mein dikhegi. Optional `cover` values paper, chat, duo, math aur flames hain. Homepage par select karne ke liye `on_home: true` use karo. Homepage latest updated teen picks dikhata hai.
+
 ## Official guides
 
 - [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

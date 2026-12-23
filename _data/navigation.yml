@@ -8,7 +8,7 @@ main:
   - label: All games
     url: "/#all-games"
   - label: Guides
-    url: "/#guides"
+    url: "/guides/"
 
 footer:
   - label: About Us
