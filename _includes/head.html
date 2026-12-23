@@ -22,6 +22,8 @@
 {% endif %}
 {% if page.url == '/guides/' %}
 <link rel="stylesheet" href="{{ '/assets/css/guides.css' | relative_url }}">
+{% elsif page.url == '/games/' %}
+<link rel="stylesheet" href="{{ '/assets/css/games.css' | relative_url }}">
 {% endif %}
 {% include schema.html %}
 <noscript>

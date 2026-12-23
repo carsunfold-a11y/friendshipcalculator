@@ -34,10 +34,10 @@
       "@id": {{ current | append: '#breadcrumb' | jsonify }},
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ home | jsonify }} },
-        {% if page.guide %}
-        { "@type": "ListItem", "position": 2, "name": "Guides", "item": {{ '/guides/' | absolute_url | jsonify }} },
+        {% if parent_path %}
+        { "@type": "ListItem", "position": 2, "name": {{ parent_name | jsonify }}, "item": {{ parent_path | absolute_url | jsonify }} },
         {% endif %}
-        { "@type": "ListItem", "position": {% if page.guide %}3{% else %}2{% endif %}, "name": {{ page.label | default: page.title | jsonify }}, "item": {{ current | jsonify }} }
+        { "@type": "ListItem", "position": {% if parent_path %}3{% else %}2{% endif %}, "name": {{ page.label | default: page.title | jsonify }}, "item": {{ current | jsonify }} }
       ]
     }
       {% endif %}

@@ -5,8 +5,11 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% assign pages_by_path = site.pages | sort: 'url' -%}
 {% for entry in pages_by_path -%}
-  {% if entry.layout == 'default' and entry.sitemap != false -%}
-  <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
-  {% endif -%}
+  {% if entry.layout == 'default' and entry.sitemap != false and entry.noindex != true %}
+  <url>
+    <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
+    {% if entry.updated %}<lastmod>{{ entry.updated | date: '%Y-%m-%d' }}</lastmod>{% endif %}
+  </url>
+{% endif -%}
 {% endfor -%}
 </urlset>

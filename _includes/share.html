@@ -1,4 +1,4 @@
-<dialog id="share-dialog" data-game-url="{% if page.url == '/guides/' %}{{ page.url | absolute_url }}{% else %}{{ '/' | absolute_url }}{% endif %}"{% if page.url == '/guides/' %} data-invitation="Pick a friendship guide to try together!"{% endif %} aria-labelledby="shareTitle">
+<dialog id="share-dialog" data-game-url="{% if page.invitation %}{{ page.url | absolute_url }}{% else %}{{ '/' | absolute_url }}{% endif %}"{% if page.invitation %} data-invitation="{{ page.invitation | escape }}"{% endif %} aria-labelledby="shareTitle">
  <button type="button" class="close" aria-label="Close" id="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
  <h2 id="shareTitle">Share with friends</h2>
  <textarea readonly aria-label="Message to share" id="preview" dir="auto"></textarea>

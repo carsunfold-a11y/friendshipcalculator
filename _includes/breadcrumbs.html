@@ -1,8 +1,9 @@
+{%- include section-parent.html -%}
 <nav class="crumbs" aria-label="Breadcrumb">
   <a href="{{ '/' | relative_url }}">Home</a>
   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-  {% if page.guide %}
-  <a href="{{ '/guides/' | relative_url }}">Guides</a>
+  {% if parent_path %}
+  <a href="{{ parent_path | relative_url }}">{{ parent_name | escape }}</a>
   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
   {% endif %}
   <span aria-current="page">{{ page.label | default: page.title | escape }}</span>

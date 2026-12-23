@@ -1,0 +1,79 @@
+---
+layout: default
+permalink: /games/
+label: "All games"
+title: "Friendship Games & Quizzes to Play With Friends"
+description: "Choose a friendship game by what you have handy. Try two names, compare birthdays, take turns in a quiz or send a joke card. Free to play without an account."
+updated: "2026-12-23"
+schema_type: CollectionPage
+script: games.js
+invitation: "Which friendship game should we play first?"
+---
+<div class="dots game-library">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <div class="library-title">
+      <h1>Friendship <span>games<svg class="swoop" viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q113 -6 274 8Q282 12 272 17Q149 9 6 20Q-1 20 4 13" fill="#ffdc51"/></svg></span></h1>
+      <p>Compare names, pass the phone for a quiz or send a friend a little surprise. Pick a game to play for free.</p>
+    </div>
+
+    <div class="pickers" id="pickers" hidden>
+      <div class="categories" role="group" aria-label="Filter games by what you need">
+        <button type="button" data-filter="all" aria-pressed="true">All games</button>
+        <button type="button" data-filter="names" aria-pressed="false">Names</button>
+        <button type="button" data-filter="dates" aria-pressed="false">Dates</button>
+        <button type="button" data-filter="free" aria-pressed="false">No names or dates</button>
+      </div>
+      <button class="lottery" id="pick-one" type="button">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+          <g transform="rotate(-13 16 16)"><rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2.5" fill="white"/>
+          <path d="M10 10h.1M22 10h.1M16 16h.1M10 22h.1M22 22h.1" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></g>
+        </svg>Pick for me
+      </button>
+    </div>
+    <p class="sr" id="game-count" role="status"></p>
+    <div id="suggestion" role="status" aria-live="polite"></div>
+
+    <div class="choices-grid" id="game-list">
+      {% for game in site.data.games %}
+      <article class="pick-card panel" data-group="{{ game.group | escape }}">
+        <div class="art-block art-{{ game.icon | escape }}">{% include game-icon.html icon=game.icon %}</div>
+        <div class="game-copy">
+          <span>{{ game.label | escape }}</span>
+          <h2><a href="{{ game.url | relative_url }}">{{ game.title | escape }}</a></h2>
+          <p>{{ game.description | escape }}</p>
+        </div>
+        <svg class="go-arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<section class="play-choice">
+  <div class="wrap">
+    <h2>Which game should we try?</h2>
+    <h3>We got different scores with the same names. Why?</h3>
+    <p>Try Mira and Riya. The <a href="{{ '/' | relative_url }}#name-game">name calculator</a> uses the full spellings and gives them 23%. In <a href="{{ '/' | relative_url }}#paper">Letter Match</a>, they share I, R and A. That gives six circled letters out of eight, or 75%. <a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES</a> uses the two letters left over, M and Y. Counting by twos leaves E for Enemies. It’s a dramatic ending for two missing letters.</p>
+    <h3>We’re in different cities. Can we still play?</h3>
+    <p>Send a <a href="{{ '/friendship-calculator-prank.html' | relative_url }}">joke card</a> if you’re texting. On a call, try the <a href="{{ '/best-friend-quiz.html' | relative_url }}">best friend quiz</a>. One person answers first, then reads the choices aloud and taps the other person’s guesses. If you’re both tired of guessing, draw a <a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">conversation card</a> and take turns answering it.</p>
+    <h3>We only remember the day we met. Is that enough?</h3>
+    <p>Yes. Choose the <a href="{{ '/friendship-duration-calculator.html' | relative_url }}">duration calculator</a> to find your next milestone. The <a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">birthday game</a> is for comparing birth dates. You can try its sample dates if you’d rather keep yours private.</p>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "{{ page.url | absolute_url }}#game-list",
+  "mainEntityOfPage": {"@id": "{{ page.url | absolute_url }}#webpage"},
+  "name": "Friendship games",
+  "numberOfItems": {{ site.data.games.size }},
+  "itemListElement": [
+    {% for game in site.data.games %}
+    {"@type":"ListItem","position":{{ forloop.index }},"name":{{ game.title | jsonify }},"url":{{ game.url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

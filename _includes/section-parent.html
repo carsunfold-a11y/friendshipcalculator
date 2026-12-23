@@ -1,0 +1,8 @@
+{%- assign listed_game = site.data.games | where: 'url', page.url | first -%}
+{%- if page.guide -%}
+  {%- assign parent_path = '/guides/' -%}
+  {%- assign parent_name = 'Guides' -%}
+{%- elsif listed_game -%}
+  {%- assign parent_path = '/games/' -%}
+  {%- assign parent_name = 'All games' -%}
+{%- endif -%}

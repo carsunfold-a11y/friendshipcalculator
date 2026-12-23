@@ -1,0 +1,55 @@
+<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+  <g stroke="#211c29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    {% case include.icon %}
+    {% when 'names' %}
+      <use href="#smile" fill="#ffdc51" width="57" height="57" x="4" y="14" transform="rotate(-12 33 43)"/>
+      <use href="#love" fill="#ff91bc" width="55" height="55" x="40" y="33" transform="rotate(13 67 60)"/>
+      <path d="m63 20 2-7m5 13 6-4"/>
+    {% when 'quiz' %}
+      <g transform="rotate(-8 46 44)">
+        <path d="M23 15h44q11 0 11 11v29q0 12-11 12H44L24 81l3-14h-4q-11 0-11-12V26q0-11 11-11Z" fill="#fff"/>
+        <path d="M35 35c1-14 23-14 22 0-1 9-11 5-11 14" stroke-width="5"/>
+        <circle cx="46" cy="57" r="1.6" fill="#211c29"/>
+      </g>
+      <use href="#smile" fill="#ffdc51" width="38" height="38" x="54" y="50" transform="rotate(14 73 69)"/>
+    {% when 'birthday' %}
+      <path d="M17 76h66v-26H17Z" fill="#ffc95a"/>
+      <path d="M17 64h66"/>
+      <path d="M16 46q0-9 9-9h50q9 0 9 9v8q-8 10-17 0-9 10-17 0-9 10-17 0-9 10-17 0Z" fill="#ff91bc"/>
+      <path d="M46 37V23h8v14M10 77h80" fill="#fff"/>
+      <path d="M50 21Q40 18 50 6q10 12 0 15Z" fill="#ffdc51"/>
+      <path d="M25 27l-6-6m55 6 6-6M34 22l-2-7m34 7 2-7"/>
+    {% when 'flames' %}
+      <path d="M51 90C9 89 11 48 25 34q1 11 10 12C32 22 51 23 51 6q21 13 17 42 9-1 11-12C92 62 81 89 51 90Z" fill="#ff925f"/>
+      <path d="M50 89C27 87 33 68 40 60l4 6q8-6 7-20c20 15 23 40-1 43Z" fill="#ffdf50"/>
+      <path d="M45 73v2m11-2v2m-9 5q4 4 8 0" stroke-width="2.4"/>
+    {% when 'calendar' %}
+      <g transform="rotate(7 50 50)">
+        <rect x="14" y="19" width="72" height="65" rx="10" fill="#fff"/>
+        <path d="M14 40V29q0-10 10-10h52q10 0 10 10v11Z" fill="#bda2ff"/>
+        <path d="M32 12v14m36-14v14M26 52h7m10 0h7M26 64h7m10 0h7"/>
+        <use href="#love" x="54" y="48" width="29" height="29" fill="#ff91bc"/>
+      </g>
+    {% when 'prank' %}
+      <g transform="rotate(-9 50 51)">
+        <path d="M50 32Q12 25 26 12q11-10 24 20Q62 2 74 12q14 13-24 20Z" fill="#ff91bc"/>
+        <rect x="18" y="40" width="64" height="44" rx="5" fill="#ffc4d9"/>
+        <rect x="13" y="30" width="74" height="17" rx="4" fill="#ff91bc"/>
+        <path d="M43 30h14v54H43Z" fill="#ffdc51"/>
+      </g>
+    {% when 'paper' %}
+      <g transform="rotate(-10 50 50)">
+        <rect x="20" y="15" width="59" height="73" rx="6" fill="white"/>
+        <path d="M33 9v12m17-12v12m17-12v12M30 36h26m-26 13h17M30 62h12" />
+        <path d="M45 76l3-14 34-31 10 11-34 31Z" fill="#ffdc51"/>
+        <path d="m48 62 10 11m17-35 10 11"/>
+      </g>
+    {% else %}
+      <g transform="rotate(-6 50 55)">
+        <rect x="12" y="28" width="76" height="54" rx="6" fill="#fff"/>
+        <path d="m14 79 30-25m42 25L56 54M14 31l36 29 36-29" />
+        <use href="#love" x="30" y="32" width="40" height="40" fill="#ff91bc"/>
+      </g>
+    {% endcase %}
+  </g>
+</svg>

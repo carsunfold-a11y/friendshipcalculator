@@ -8,7 +8,7 @@ main:
   - label: FLAMES
     url: "/flames-calculator.html"
   - label: All games
-    url: "/#all-games"
+    url: "/games/"
   - label: Guides
     url: "/guides/"
 

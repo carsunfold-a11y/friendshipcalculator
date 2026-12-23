@@ -5,6 +5,7 @@ description: "Enter two names to get a friendship score, a duo nickname and a qu
 social_title: "Friendship Calculator – What’s our score?"
 social_description: "Try our names to get a friendship percentage, a nickname and a question for us both."
 script: "calculator.js"
+updated: "2026-12-23"
 permalink: "/"
 ---
 {% capture page_style %}
@@ -21,10 +22,10 @@ permalink: "/"
 .shelf a:nth-child(3n) b{background:var(--lilac)}
 .shelf span{display:block;color:var(--muted);font-size:16px}
 #guides .guide-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
-#guides .more-guides{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
-#guides .more-guides:hover{background:#ffce29}
+.directory .more-guides,.directory .more-games{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
+.directory .more-guides:hover,.directory .more-games:hover{background:#ffce29}
 #guides .guide-link:after{content:"→";color:var(--purple);font-size:23px}
-@media(max-width:930px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.shelf{grid-template-columns:1fr;gap:20px}.shelf strong{margin:10px 0 6px}}
 @media(max-width:580px){.shelf{grid-template-columns:1fr;gap:20px}.directory{padding-top:42px}.shelf a{padding:18px}.shelf strong{margin:12px 0 7px}}
 
 {% endcapture %}
@@ -158,7 +159,7 @@ permalink: "/"
     </section>
    </div>
    <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 15v2"/></svg>Just for fun. We don’t save your names.</p>
-   <div class="extras"><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Try birthdays</a><a href="{{ '/flames-calculator.html' | relative_url }}">Play FLAMES</a><a href="#all-games">More games</a></div>
+   <div class="extras"><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Try birthdays</a><a href="{{ '/flames-calculator.html' | relative_url }}">Play FLAMES</a><a href="{{ '/games/' | relative_url }}">All games</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 24Q88 -12 178 24T358 24T538 24T718 24T898 24T1078 24T1258 24T1438 24L1442 23V52H-2Z" fill="#eee7ff" stroke="#211c29" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
  </section>
@@ -281,14 +282,16 @@ permalink: "/"
   </div>
  </section>
 
- <section class="directory" id="all-games"><h2>More games for friends</h2><div class="shelf">
-<a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}"><b>Two dates</b><strong>Friendship calculator by date of birth</strong><span>Compare your birthdays, see your age gap and find out whose birthday comes next.</span></a>
-<a href="{{ '/flames-calculator.html' | relative_url }}"><b>Two names</b><strong>FLAMES calculator</strong><span>Cross out matching letters and follow every round until one letter is left.</span></a>
-<a href="{{ '/best-friend-quiz.html' | relative_url }}"><b>Two players</b><strong>Best friend quiz</strong><span>Answer ten questions, then pass the phone. Can your friend predict your choices?</span></a>
-<a href="{{ '/friendship-duration-calculator.html' | relative_url }}"><b>Calendar</b><strong>Friendship duration calculator</strong><span>Count the days since you met and find the date of your next milestone.</span></a>
-<a href="{{ '/friendship-calculator-prank.html' | relative_url }}"><b>Joke cards</b><strong>Friendship calculator prank</strong><span>Choose a joke about stolen fries, late arrivals or a two-hour chai break.</span></a>
-<a href="{{ '/friendship-love-calculator.html' | relative_url }}"><b>Solo</b><strong>Friendship love calculator</strong><span>Would you like to go on a date or keep things as they are? Sort through six situations in private.</span></a>
-</div></section>
+<section class="directory" id="all-games" aria-labelledby="more-games-title">
+  <h2 id="more-games-title">More games for friends</h2>
+  <div class="shelf">
+    {% assign features = site.data.games | where: "featured", true %}
+    {% for game in features limit:3 %}
+    <a href="{{ game.url | relative_url }}"><b>{{ game.label | escape }}</b><strong>{{ game.title | escape }}</strong><span>{{ game.description | escape }}</span></a>
+    {% endfor %}
+  </div>
+  <a class="action more-games" href="{{ '/games/' | relative_url }}">View all games <span aria-hidden="true">→</span></a>
+</section>
 <section class="directory" id="guides" aria-labelledby="guides-title">
   <h2 id="guides-title">Friendship guides</h2>
   {% assign picks = site.pages | where: "guide", true | where: "on_home", true | sort: "updated" | reverse %}

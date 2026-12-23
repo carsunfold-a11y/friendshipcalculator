@@ -1,0 +1,64 @@
+.game-library{padding-bottom:clamp(50px,6vw,82px)}
+.library-title{padding:35px 0 32px;text-align:center}
+.library-title h1{font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-.06em}
+.library-title p{max-width:625px;margin:23px auto 0;line-height:1.55;font-size:clamp(17px,1.5vw,20px);text-wrap:balance}
+.pickers,.categories,.lottery,.pickers button,.pick-card{display:flex;align-items:center}
+.pickers{justify-content:space-between;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+.categories{flex-wrap:wrap;gap:10px}
+.pickers button{background:#fff;border:var(--line);border-radius:30px;min-height:44px;font-size:16px;line-height:1.2;justify-content:center;padding:10px 18px;gap:9px}
+.pickers button:hover{background:var(--lilac)}
+.pickers [aria-pressed=true]{color:#fff;background:var(--purple)}
+.pickers .lottery{background:var(--yellow);box-shadow:3px 3px var(--ink);padding:9px 19px}
+.pickers .lottery:hover{background:#ffcb29}
+.pickers .lottery:active{box-shadow:1px 1px var(--ink);transform:translate(2px,2px)}
+#suggestion:not(:empty){padding:17px 20px;margin-bottom:25px;background:var(--lilac);border:var(--line);border-radius:15px}
+#suggestion a{display:inline-block}
+.choices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.pick-card{isolation:isolate;gap:clamp(16px,1.6vw,23px);padding:clamp(20px,2vw,27px);box-shadow:4px 5px var(--ink);transition:transform .16s,box-shadow .16s}
+.pick-card:hover{transform:translateY(-2px);box-shadow:5px 7px var(--ink)}
+.pick-card:focus-within{outline:3px solid var(--link);outline-offset:5px}
+.art-block{border:var(--line);border-radius:22px;flex:0 0 23%;transform:rotate(-4deg);background:#e5dcff}
+.pick-card:nth-child(even) .art-block{transform:rotate(4deg)}
+.art-quiz,.art-prank{background:#fff0a7}
+.art-birthday,.art-heart{background:#ffdaea}
+.art-flames,.art-calendar{background:#ceefdf}
+.art-block svg{width:100%;height:auto}
+.game-copy{flex:1}
+.game-copy>span{font-size:14px;color:var(--link);font-weight:bold;display:block}
+.pick-card h2{margin:5px 0 9px;font-size:clamp(23px,2vw,28px);line-height:1.1}
+.pick-card h2 a{color:inherit;text-decoration:none;overflow-wrap:normal}
+.pick-card h2 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:22px}
+.pick-card:hover h2,.pick-card:focus-within h2{color:var(--link)}
+.pick-card p{font-size:16px;line-height:1.48}
+.pick-card .go-arrow{color:var(--link);align-self:flex-start;pointer-events:none}
+.play-choice{background:var(--lilac);border-top:var(--line)}
+.play-choice .wrap{max-width:800px;padding:52px 0 65px}
+.play-choice h3{margin:30px 0 12px;font-size:23px}
+@media(max-width:1060px){
+ .pick-card .go-arrow{display:none}
+ .art-block{flex-basis:21%}
+ .pickers button{font-size:15px;padding-inline:14px}
+}
+@media(max-width:870px){
+ .choices-grid{grid-template-columns:1fr;gap:21px}
+ .game-library .wrap{max-width:645px}
+ .art-block{flex-basis:86px}
+ .pickers,.categories{justify-content:center}
+ .pick-card .go-arrow{display:block}
+}
+@media(max-width:580px){
+ .library-title{padding:25px 0}
+ .pickers{gap:16px;margin-bottom:25px}
+ .categories{display:grid;grid-template-columns:auto auto auto;gap:8px}
+ .pickers button{font-size:14px;padding-inline:11px}
+ .categories button:last-child{grid-column:1/-1}
+ .pickers .lottery{padding-inline:18px}
+ .pick-card{display:grid;grid-template-columns:56px 1fr;gap:13px 15px;padding:19px}
+ .pick-card .go-arrow{display:none}
+ .art-block{border-radius:14px;grid-column:1;grid-row:1/3}
+ .game-copy{display:contents}
+ .game-copy>span{grid-column:2;align-self:end}
+ .game-copy h2{margin:-9px 0 0;grid-column:2;font-size:clamp(20px,5.6vw,24px);align-self:start}
+ .game-copy p{grid-column:1/-1}
+ .play-choice .wrap{padding:40px 0 45px}
+}

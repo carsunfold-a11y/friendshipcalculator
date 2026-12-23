@@ -1,0 +1,58 @@
+- title: Friendship calculator by names
+  url: "/#name-game"
+  icon: names
+  group: names
+  label: Two names
+  description: Get a score, a nickname for your duo and a question to send with your result card.
+
+- title: Best friend quiz
+  url: "/best-friend-quiz.html"
+  icon: quiz
+  group: free
+  label: Two players
+  featured: true
+  description: Make ten choices, then pass the phone. How many of your answers can your friend predict?
+
+- title: Friendship calculator by date of birth
+  url: "/friendship-calculator-by-date-of-birth.html"
+  icon: birthday
+  group: dates
+  label: Two birthdays
+  featured: true
+  description: Compare your birth weekdays, check your age gap and count down to the next birthday.
+
+- title: FLAMES calculator
+  url: "/flames-calculator.html"
+  icon: flames
+  group: names
+  label: Two names
+  featured: true
+  description: Cross out matching letters and follow all five rounds to see which letter survives.
+
+- title: Friendship duration calculator
+  url: "/friendship-duration-calculator.html"
+  icon: calendar
+  group: dates
+  label: Date you met
+  description: Count your days as friends and find the next anniversary or 100-day milestone.
+
+- title: Friendship calculator prank
+  url: "/friendship-calculator-prank.html"
+  icon: prank
+  group: free
+  label: Joke cards
+  description: Pick an inside joke and send the punchline. Your friend opens the card without filling in a form.
+
+- title: Letter Match
+  url: "/#paper"
+  icon: paper
+  group: names
+  label: Paper game
+  description: Circle the letters your names share. Check each pair on screen or work it out in a notebook.
+
+- title: Friendship love calculator
+  url: "/friendship-love-calculator.html"
+  icon: heart
+  group: free
+  label: Solo
+  description: Think through six situations in private. Would you like to ask for a date or keep things friendly?
