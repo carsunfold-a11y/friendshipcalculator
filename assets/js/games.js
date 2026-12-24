@@ -9,7 +9,7 @@
       const group = button.dataset.filter;
       filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
       cards.forEach(card => {
-        card.hidden = group !== 'all' && card.dataset.group !== group;
+        card.hidden = group !== 'all' && !card.dataset.group.split(' ').includes(group);
       });
       const size = cards.filter(card => !card.hidden).length;
       count.textContent = size === 1 ? '1 game shown' : size + ' games shown';

@@ -57,6 +57,13 @@
   label: Paper game
   description: Circle the letters your names share. Check each pair on screen or work it out in a notebook.
 
+- title: Love or arranged marriage calculator
+  url: "/love-or-arranged-marriage-calculator.html"
+  icon: rings
+  group: dates free
+  label: Birth date or quiz
+  description: Play a birthday number game or answer eight questions about introductions and family. Compare your results.
+
 - title: Friendship love calculator
   url: "/friendship-love-calculator.html"
   icon: heart

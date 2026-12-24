@@ -33,7 +33,9 @@
 {% elsif page.url == '/games/' %}
 <link rel="stylesheet" href="{{ '/assets/css/games.css' | relative_url }}">
 {% endif %}
-{% if page.url == '/love-calculator.html' %}
+{% if page.url == '/love-or-arranged-marriage-calculator.html' %}
+<link rel="stylesheet" href="{{ '/assets/css/marriage.css' | relative_url }}">
+{% elsif page.url == '/love-calculator.html' %}
 <link rel="stylesheet" href="{{ '/assets/css/love.css' | relative_url }}">
 {% endif %}
 {% include schema.html %}

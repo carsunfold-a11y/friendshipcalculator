@@ -1,0 +1,169 @@
+---
+layout: default
+permalink: /love-or-arranged-marriage-calculator.html
+title: "Love or Arranged Marriage Calculator by Date of Birth & Quiz"
+label: "Marriage calculator"
+description: "Try a birth date number game or answer eight questions about how you’d like to meet a partner. Compare the two results and see how each was calculated."
+script: marriage.js
+updated: "2026-12-24"
+invitation: "How would you like to meet a partner? Try the eight questions or play the birthday game."
+---
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "@id":"{{ page.url | absolute_url }}#marriage-game",
+  "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+  "url":"{{ page.url | absolute_url }}",
+  "name":"Love or Arranged Marriage Calculator",
+  "description":{{ page.description | jsonify }},
+  "inLanguage":"en-IN",
+  "applicationCategory":"EntertainmentApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"JavaScript enabled",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":0,"priceCurrency":"INR"}
+}
+</script>
+<div class="dots marriage">
+ <div class="wrap">
+  {% include breadcrumbs.html %}
+  <div class="marriage-grid">
+   <div class="marriage-intro">
+    <h1>Love or Arranged <span>Marriage<svg class="swoop" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q127 -9 296 9Q302 13 296 18Q173 8 8 22Q-2 22 3 15" fill="#ffdc51"/></svg></span> Calculator</h1>
+    <p>Try the birthday game or take a quiz about the role you’d like family to play.</p>
+    <svg class="ring-art" viewBox="0 0 400 190" fill="none" aria-hidden="true">
+     <ellipse cx="202" cy="171" rx="125" ry="9" fill="#e8decd"/>
+     <g stroke="#211c29" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-16 160 110)">
+       <circle cx="153" cy="108" r="59" fill="#ffb454"/>
+       <circle cx="153" cy="103" r="57" fill="#ffdc51"/>
+       <circle cx="153" cy="103" r="35" fill="#fffbf0"/>
+       <path d="M113 86Q121 66 145 60" stroke="#fff7bb" stroke-width="7"/>
+       <path d="m128 28 12-14h26l13 14-25 30Z" fill="#aadffb"/>
+       <path d="M128 28h51m-25 30-10-30 9-14 10 14-9 30" stroke-width="3"/>
+      </g>
+      <g transform="rotate(14 246 108)">
+       <circle cx="243" cy="108" r="59" fill="#ffb454"/>
+       <circle cx="243" cy="103" r="57" fill="#ffdc51"/>
+       <circle cx="243" cy="103" r="35" fill="#fffbf0"/>
+       <path d="M278 78Q288 91 286 107" stroke="#fff8b2" stroke-width="7"/>
+       <use href="#love" fill="#ff91bc" x="207" y="1" width="72" height="72" stroke="none"/>
+      </g>
+      <path d="M174 150Q202 139 208 112" stroke-width="26"/>
+      <path d="M173 149Q202 138 208 111" stroke="#ffdc51" stroke-width="17"/>
+      <path d="m81 37-8-13m-5 28-15-6M318 53l13-14m-6 29 18-4"/>
+      <path d="M12 118C34 149 71 120 54 110S32 138 82 127M316 133Q352 147 368 110" stroke-width="3" stroke-dasharray="5 9"/>
+     </g>
+     <use href="#four" x="64" y="72" width="24" height="28" fill="#c4aaff"/>
+     <use href="#four" x="326" y="90" width="25" height="31" fill="#ff91bc"/>
+     <use href="#four" x="192" y="18" width="19" height="22" fill="#ffdc51"/>
+     <use href="#love" x="357" y="81" width="36" height="36" fill="#ff91bc" transform="rotate(19 375 99)"/>
+    </svg>
+   </div>
+   <div class="panel marriage-box" id="marriage-game">
+    <div class="mode-pick" role="group" aria-label="Choose how to play">
+     <button type="button" id="dob-mode" aria-pressed="true" aria-controls="dob-play">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h1m5 0h1"/></svg>Birth date
+     </button>
+     <button type="button" id="quiz-mode" aria-pressed="false" aria-controls="quiz-play">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14q2 0 2 2v11q0 2-2 2h-8l-6 4v-4q-2 0-2-2V5q0-2 2-2Z"/><path d="M9.5 8a2.5 2.5 0 1 1 4 2q-1.5 1-1.5 2m0 2.5v.1"/></svg>8-question quiz
+     </button>
+    </div>
+    <noscript><p>Enable JavaScript to play or use the <a href="#example">paper example</a> below.</p></noscript>
+    <div id="dob-play">
+     <form id="dob-form" autocomplete="off" novalidate>
+      <h2>Enter your birth date</h2>
+      <p class="quiet">Use your own date or try the example.</p>
+      <div class="date-fields">
+       <label>Day<input type="text" inputmode="numeric" placeholder="DD" maxlength="2" id="m-day" required aria-describedby="m-error"></label>
+       <label>Month<select id="m-month" required aria-describedby="m-error"><option value="">Month</option>
+        {% assign months = "January February March April May June July August September October November December" | split: ' ' %}
+        {% for m in months %}<option value="{{ forloop.index }}">{{ m }}</option>{% endfor %}
+       </select></label>
+       <label>Year<input type="text" inputmode="numeric" placeholder="YYYY" maxlength="4" id="m-year" required aria-describedby="m-error"></label>
+      </div>
+      <details id="extras">
+       <summary>Name and gender <small>(optional)</small></summary>
+       <div class="personal">
+        <label>First name<input type="text" id="m-name" maxlength="32" placeholder="Nickname" dir="auto"></label>
+        <label>Gender<select id="m-gender"><option value="">Skip</option><option>Male</option><option>Female</option></select></label>
+       </div>
+       <p class="quiet">These labels only appear on this screen.</p>
+      </details>
+      <p id="m-error" role="alert"></p>
+      <button type="submit" class="action primary m-go" disabled>Show my result <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" class="m-text" id="demo" hidden>Try 14 February 1998</button>
+     </form>
+    </div>
+    <section id="quiz-play" aria-labelledby="q-title" hidden>
+     <p id="progress"></p><div class="q-track" aria-hidden="true"></div>
+     <h2 id="q-title" tabindex="-1"></h2>
+     <div id="options" role="group" aria-labelledby="q-title"></div>
+     <div class="q-buttons"><button type="button" id="prev" class="m-text">Back</button><button type="button" class="action primary" id="next" disabled>Next</button></div>
+    </section>
+    <section id="m-result" hidden aria-labelledby="m-title">
+     <p id="m-caption"></p>
+     <h2 id="m-title" tabindex="-1"></h2>
+     <p id="m-desc"></p>
+     <div id="m-stats"></div>
+     <details id="m-review"><summary>See the calculation</summary><div id="m-work"></div></details>
+     <div id="m-compare" hidden></div>
+     <button type="button" class="action primary m-go" id="other-mode"></button>
+     <div class="m-actions"><button type="button" class="btn" id="m-share"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share</button><button type="button" class="btn" id="m-save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save card</button></div>
+     <p id="m-note" class="quiet" role="status"></p>
+     <button type="button" class="m-text" id="m-edit"></button>
+    </section>
+    <button type="button" id="m-clear" class="m-text" hidden>Clear both games</button>
+    <p class="m-disclaimer">For fun and reflection only. Neither game predicts your future.</p>
+   </div>
+  </div>
+ </div>
+</div>
+<section class="lavender" id="example">
+ <div class="wrap m-example">
+  <div>
+   <h2>How the birth date game works</h2>
+   <p>Write down your date of birth and add all the digits. If you get two digits, add them together again. Keep going until you have one number.</p>
+   <p>For 14 February 1998, the first sum is 34. Add 3 and 4 to get <strong>7</strong>. Look for 7 on the card and you’ll find love marriage.</p>
+   <p>This is a numerology-style game. We chose the groups on the card for this calculator. Anyone with the same final digit gets the same label, even if they have very different plans for their wedding.</p>
+  </div>
+  <figure class="panel m-paper">
+   <figcaption>14 February 1998</figcaption><span class="tape" aria-hidden="true"></span>
+   <p>1 + 4 + 0 + 2 + 1 + 9 + 9 + 8 = <strong>34</strong></p>
+   <p>3 + 4 = <mark>7</mark></p>
+   <dl><dt>1, 4, <mark>7</mark></dt><dd>Love marriage</dd><dt>2, 5, 8</dt><dd>Love-cum-arranged</dd><dt>3, 6, 9</dt><dd>Arranged marriage</dd></dl>
+  </figure>
+ </div>
+</section>
+<div class="wrap m-reading">
+ <section>
+  <h2>Who makes the introduction?</h2>
+  <p>Imagine a cousin introduces you to someone at a wedding. You exchange numbers, spend a few months getting to know each other, then ask your families to meet. Would you call that love or arranged marriage?</p>
+  <p>Your cousin might say she arranged the match. You might say you fell in love. Both descriptions can fit the same story. That’s why the quiz asks about several moments, from the first introduction to when you’d want your family involved.</p>
+  <h3>What the three results mean here</h3>
+  <p><strong>Love marriage.</strong> You’d prefer to meet someone independently and decide as a couple when to tell others.</p>
+  <p><strong>Love-cum-arranged marriage.</strong> You like a mix. You might welcome introductions and advice while taking time to build a relationship privately.</p>
+  <p><strong>Arranged marriage.</strong> You’d like family or trusted people to take a more active role in finding a match and arranging meetings.</p>
+  <p>Every path still needs a freely chosen yes from both people. Either person can take more time or decline.</p>
+ </section>
+ <section>
+  <h2>Reading your quiz percentages</h2>
+  <p>Each answer adds one point to one of the three paths. Each point is worth 12.5% of your eight answers. Suppose you choose four family-led answers, three mixed answers and one independent answer. Your bars will show 50%, 37.5% and 12.5% respectively.</p>
+  <p>That 50% means four of your choices welcomed family help. It says nothing about the odds of an arranged marriage. If two paths tie, the quiz shows both. Open <strong>Review my answers</strong> to find the choices behind each bar.</p>
+  <h3>What if the two results disagree?</h3>
+  <p>Try changing just the sample year from 1998 to 1999. The final number moves from 7 to 8. Your preferences could stay exactly the same. For a conversation with someone you trust, start with one specific choice from the quiz.</p>
+  <blockquote>“I’d be happy for you to introduce us. Can we agree that I’ll call you after we’ve had time to talk, before anyone makes plans?”</blockquote>
+ </section>
+ <section class="m-faq">
+  <h2>Common questions</h2>
+  <details><summary>Can my date of birth tell me who I’ll marry?</summary><p>No. The number game gives a playful label based on the digits you enter. It can’t identify a future partner, predict a wedding date or say how a relationship will turn out.</p></details>
+  <details><summary>Can I take the quiz without a name or birth date?</summary><p>Yes. Choose <strong>8-question quiz</strong> and pick the closest answer for each situation. You can go back and change a choice. You don’t need a partner’s details either.</p></details>
+  <details><summary>Does gender change the calculation?</summary><p>No. Name and gender are optional labels in the birth date game. Only the date enters the sum. In the quiz, only your eight choices count.</p></details>
+  <details><summary>What can someone see if I share?</summary><p>Share opens a preview with the game, result and page link. The saved card shows the game and result. Both leave out your name, gender, birth date and individual answers. To remove both results from this page, choose <strong>Clear both games</strong>. Read more about <a href="{{ '/privacy-policy.html#sharing' | relative_url }}">sharing and privacy</a>.</p></details>
+ </section>
+ <aside aria-label="Related games">
+  <h2>More relationship games</h2>
+  <p>For a lighthearted score with two names, try the <a href="{{ '/love-calculator.html' | relative_url }}">love calculator</a>. If you’re still deciding how you feel, start with <a href="{{ '/friendship-love-calculator.html' | relative_url }}">Friendship or a Crush?</a> or pick a <a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">conversation question</a>.</p>
+ </aside>
+</div>

@@ -14,7 +14,7 @@
   {% include share.html %}
   <script defer src="{{ '/assets/js/site.js' | relative_url }}?v=2"></script>
   {% if page.script %}
-  <script defer src="{{ '/assets/js/' | append: page.script | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/' | append: page.script | relative_url }}{% if page.script == 'games.js' %}?v=2{% endif %}"></script>
   {% endif %}
 </body>
 </html>

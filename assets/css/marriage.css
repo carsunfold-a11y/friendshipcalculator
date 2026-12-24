@@ -1,0 +1,140 @@
+.marriage .wrap{width:min(1120px,90%)}
+.marriage-grid,.m-example{display:grid;grid-template-columns:1fr 1.04fr;gap:6%;align-items:center;padding:50px 0 82px}
+.marriage-intro h1{font-size:clamp(45px,5.3vw,66px);line-height:1.04;letter-spacing:-.06em;text-wrap:initial}
+.marriage-intro h1 span{display:table;margin:2px 0 9px}
+.marriage-intro p{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin:22px 0 0;max-width:460px}
+.ring-art{width:min(340px,86%);margin:18px 0 0 4%}
+.marriage-box{padding:clamp(21px,2.4vw,33px);line-height:1.42;text-align:center;min-width:0}
+.marriage-box h2{font-size:clamp(24px,2.2vw,30px);text-wrap:initial}
+.mode-pick,.mode-pick button,.m-actions,.q-buttons,.m-actions button{display:flex;align-items:center;justify-content:center}
+.mode-pick{padding:5px;background:var(--lilac);border:var(--line);border-radius:18px;margin-bottom:26px}
+.mode-pick button{font-size:16px;flex:1;gap:7px;border:2px solid transparent;min-height:46px;border-radius:12px;line-height:1.2}
+.mode-pick [aria-pressed=true]{background:var(--yellow);border-color:var(--ink);box-shadow:1px 2px var(--ink)}
+.mode-pick button:hover{border-color:var(--ink)}
+#dob-form,#quiz-play{text-align:left}
+.marriage .quiet,.m-disclaimer{font-size:15px;line-height:1.45;margin-top:8px}
+.date-fields,.personal{display:grid;gap:12px;margin-top:22px;grid-template-columns:1fr 1.9fr 1.3fr}
+.personal{grid-template-columns:1.3fr 1fr;margin-top:8px}
+.marriage-box label{min-width:0;font-size:16px;font-weight:bold}
+.marriage-box input,.marriage-box select{display:block;min-width:0;width:100%;margin-top:7px;border:var(--line);color:var(--ink);border-radius:12px;background:var(--cream);font-size:17px;font-weight:400;height:51px;padding:0 11px}
+.marriage-box select{padding:0 6px;cursor:pointer}
+.marriage-box [aria-invalid=true]{border-color:#a21a47}
+.marriage-box input::placeholder{opacity:1;color:#686371}
+.marriage-box summary{font-size:16px;font-weight:700;color:var(--link);padding:12px 0}
+.marriage-box small{font-size:14px;font-weight:400}
+#extras{margin:7px 0 12px}
+#m-error:not(:empty){color:#a21a47;font-size:15px;margin:12px 0}
+.m-go{width:100%;min-height:55px;font-size:18px}
+.m-text{color:var(--link);font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:11px 0;min-height:44px}
+#demo{display:block;margin:9px auto 0}
+.m-disclaimer{border-top:1px solid #d8d1e1;padding-top:16px;text-wrap:balance;font-size:14px}
+#m-clear{display:block;margin:0 auto}
+
+
+#progress,#m-caption{font-size:15px;color:var(--link);font-weight:700}
+.q-track{display:flex;gap:5px;margin:9px 0 20px}
+.q-track span{flex:1;height:7px;border-radius:9px;background:#e2d9f7}
+.q-track .filled{background:var(--purple)}
+#q-title,#m-title{outline:none}
+#q-title{font-size:clamp(21px,2vw,25px);line-height:1.2}
+#options{display:grid;gap:11px;margin:20px 0}
+#options button{display:flex;align-items:center;gap:11px;border:var(--line);border-radius:14px;text-align:left;font-size:16px;line-height:1.36;font-weight:400;padding:13px;background:white}
+#options button:before{content:"";flex:none;border:var(--line);width:14px;height:14px;background:white;border-radius:50%}
+#options [aria-pressed=true]{background:var(--lilac);box-shadow:2px 2px var(--ink);font-weight:700}
+#options [aria-pressed=true]:before{background:var(--purple);box-shadow:inset 0 0 0 2px white}
+#options button:hover{border-color:var(--link)}
+.q-buttons{justify-content:space-between;gap:12px}
+#next{margin-left:auto;padding:12px 26px;min-width:42%}
+#next:disabled{cursor:default;background:#e5deef;color:#514a5d;opacity:1;box-shadow:none}
+#m-result{overflow-wrap:anywhere}
+#m-result h2{margin:8px 0 12px;font-size:clamp(27px,2.6vw,35px)}
+#m-desc{font-size:16px;line-height:1.5;text-wrap:pretty}
+#m-stats{margin:20px auto 6px}
+#m-stats .digit{display:inline-flex;justify-content:center;align-items:center;font-size:32px;background:var(--pink);border:var(--edge);border-radius:17px;width:58px;height:58px;transform:rotate(-5deg);box-shadow:3px 3px var(--ink);vertical-align:middle;margin-left:15px;animation:pop-in .45s ease-out}
+@keyframes pop-in{from{transform:scale(.5) rotate(-20deg)}}
+.m-bar{margin-top:12px;font-size:15px}
+.m-bar>div{display:flex;gap:8px;justify-content:space-between;align-items:center;text-align:left}
+.m-bar>div strong{white-space:nowrap}
+.m-bar>span{display:block;background:#f0eaf7;border:var(--line);height:15px;border-radius:10px;margin-top:3px;overflow:hidden}
+.m-bar i{display:block;height:100%;transform-origin:left;animation:fill-bar .6s ease-out;background:var(--pink)}
+.m-bar:nth-child(2) i{background:var(--yellow)}.m-bar:nth-child(3) i{background:#a389f5}
+@keyframes fill-bar{from{transform:scaleX(0)}}
+#m-review{margin:9px 0 13px}
+#m-work,#m-compare{font-size:15px;line-height:1.5;border-radius:14px;padding:15px;background:var(--cream)}
+#m-work ol{padding-left:22px;text-align:left}
+#m-work li+li{margin-top:12px}
+#m-work li strong{display:block;color:var(--link)}
+#m-compare{margin-bottom:19px;background:var(--lilac);text-align:left}
+#m-compare p{margin-top:8px}
+.m-actions{margin:16px auto;gap:13px}
+.m-actions .btn{flex:1;min-height:48px;padding:9px 5px;gap:6px}
+.m-actions .btn:last-child{background:var(--yellow)}
+.m-example{grid-template-columns:1.3fr 1fr;padding:66px 0;gap:8%}
+.m-example p,.m-reading p{margin-top:16px}
+.m-paper{padding:34px 24px 24px;transform:rotate(1.6deg);text-align:center}
+.m-paper figcaption{font-weight:bold;font-size:23px;letter-spacing:-.03em}
+.m-paper p{margin-top:12px}
+.m-paper mark{background:var(--yellow);color:var(--ink);border-radius:5px;font-weight:bold;padding:1px 4px}
+.m-paper dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;text-align:left;margin:19px 0 0;padding:17px 0 0;border-top:2px dashed #c8bed9}
+.m-paper dt{font-weight:bold}.m-paper dd{margin:0}
+.m-reading{max-width:775px;margin:65px auto}
+.m-reading section{margin-bottom:46px}
+.m-reading h3{margin:26px 0 12px}
+.m-reading blockquote{background:var(--lilac);border-left:5px solid var(--purple);padding:18px 23px;margin:23px 0 0;font-size:18px}
+.m-faq h2{margin-bottom:13px}
+.m-faq details{border-bottom:1px solid #c5b6e4}
+.m-faq summary{position:relative;list-style:none;line-height:1.38;font-size:19px;font-weight:bold;padding:18px 30px 18px 0}
+.m-faq summary::-webkit-details-marker{display:none}
+.m-faq summary:after{content:"+";position:absolute;top:10px;right:4px;font-size:27px;color:var(--link)}
+.m-faq [open] summary:after{content:"−"}
+.m-faq details p{margin:0 0 18px}
+@media(max-width:1030px){
+ .marriage-grid{grid-template-columns:1fr 1.14fr;gap:4%}
+ .marriage-intro h1{font-size:4.85vw}
+ .mode-pick button{font-size:15px}
+ .date-fields{gap:8px}
+ .m-example{gap:5%}
+}
+@media(max-width:880px){
+ .marriage-grid{display:block;max-width:550px;margin:auto;padding:24px 0 48px}
+ .marriage-intro{text-align:center;margin:0 auto 22px;display:grid;grid-template-columns:1fr 32%;align-items:center;row-gap:17px}
+ .marriage-intro h1{grid-column:1/-1;font-size:clamp(29px,8.6vw,52px);text-wrap:balance}
+ .marriage-intro h1 span{display:inline-block;margin:0}
+ .marriage-intro p{margin:0;text-align:left;line-height:1.4;font-size:clamp(15px,3.8vw,18px)}
+ .ring-art{width:100%;margin:0}
+ .marriage-box{padding:24px}
+ .m-example{max-width:620px;display:block;padding:45px 0 53px}
+ .m-paper{margin:40px auto 0;max-width:410px}
+ .m-reading{margin:45px auto}
+}
+@media(max-width:540px){
+ .marriage .crumbs{flex-wrap:wrap;gap:6px;font-size:13px}
+ .marriage-box{padding:18px 16px;box-shadow:4px 5px var(--ink)}
+ .marriage-box h2{font-size:22px}
+ .marriage-box input{padding:0 8px}
+ .marriage-box input,.marriage-box select{height:47px;font-size:16px}
+ .mode-pick{margin-bottom:21px;padding:4px;border-radius:15px}
+ .mode-pick .icon{width:18px;height:18px}
+ .mode-pick button{font-size:14px;gap:4px}
+ .marriage-intro p{max-width:340px}
+ .m-paper{font-size:15px;padding:30px 12px 21px}
+ .m-paper dl{gap:8px}
+ .m-faq summary{font-size:18px}
+ .m-bar{font-size:14px}
+ .m-bar>div{flex-wrap:wrap}
+ .m-go{font-size:16px}
+ #m-clear{margin:0 auto}
+ .marriage-box summary{font-size:15px}
+ .m-actions .btn{font-size:15px}
+}
+@media(max-width:410px){
+ .mode-pick .icon{display:none}
+ .mode-pick button{font-size:13px}
+ .date-fields{grid-template-columns:1fr 2.1fr 1.3fr;gap:6px}
+ .marriage-box select{padding:0 3px}
+ .marriage-box label,.marriage-box .quiet{font-size:14px}
+ .marriage-box input{padding:0 5px}
+ .marriage-box .m-text{font-size:14px}
+ .marriage-box summary{font-size:14px}.marriage-box small{font-size:13px}
+ .marriage .crumbs{font-size:12px;gap:4px}
+}
