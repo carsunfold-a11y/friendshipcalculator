@@ -1,0 +1,149 @@
+---
+layout: default
+title: "Love Calculator by Name – Check Your Love Percentage"
+label: "Love calculator"
+description: "Enter two names to check your love percentage, see the maths behind your score and make a couple nickname. Play in English or Hindi and save a free card."
+permalink: /love-calculator.html
+updated: "2026-12-24"
+script: love.js
+invitation: "What would our couple nickname be? Try our names on the Love Calculator."
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "{{ page.url | absolute_url }}#love-game",
+  "mainEntityOfPage": {"@id": "{{ page.url | absolute_url }}#webpage"},
+  "url": "{{ page.url | absolute_url }}",
+  "name": "Love Calculator by Name",
+  "description": {{ page.description | jsonify }},
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript enabled",
+  "inLanguage": "en-IN",
+  "isAccessibleForFree": true,
+  "offers": {"@type":"Offer","price":0,"priceCurrency":"INR"}
+}
+</script>
+<div class="dots love-hero">
+ <div class="wrap">
+  {% include breadcrumbs.html %}
+  <div class="love-title">
+   <svg class="postmark" viewBox="0 0 174 112" fill="none" aria-hidden="true">
+    <g stroke="#211c29" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+     <path d="M4 96C50 115 71 57 42 65C18 73 65 110 102 57" stroke-dasharray="5 8"/>
+     <g transform="rotate(-15 109 40)">
+      <path d="M102 32Q93 19 61 12Q58 23 68 30Q60 36 77 43Q77 54 103 50M125 32Q137 19 162 14Q165 25 157 30Q165 38 149 44Q150 53 130 53" fill="white"/>
+      <path d="m68 30 10 4m-1 9 7 1m73-14-10 4m2 10-7 1"/>
+      <use href="#love" x="84" y="12" width="58" height="58" fill="#ff91bc"/>
+     </g>
+     <use href="#four" x="123" y="67" width="24" height="27" fill="#ffdc51"/>
+    </g>
+   </svg>
+   <h1>Love <span>Calculator<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1>
+   <svg class="envelope" viewBox="0 0 151 115" fill="none" aria-hidden="true">
+    <g stroke="#211c29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <g transform="rotate(14 79 58)">
+      <path d="M38 46 75 14Q81 9 87 14L124 46V98H38Z" fill="#ffb566"/>
+      <rect x="49" y="26" width="64" height="55" rx="5" fill="white"/>
+      <path d="M81 55C51 39 74 26 81 39C89 26 110 40 81 55Z" fill="#ff91bc"/>
+      <path d="M38 46 81 74 124 46V94Q124 99 119 99H43Q38 99 38 94Z" fill="#ffdc51"/>
+      <path d="M40 97 76 69Q81 65 86 69L122 97" fill="#ffea86"/>
+     </g>
+     <path d="m120 23 8-12m2 23 13-5M34 29l-12-7m9 19-15 2"/>
+     <use href="#four" x="4" y="60" width="23" height="27" fill="#b598ff"/>
+    </g>
+   </svg>
+   <p>Enter two names to get your love percentage and a couple nickname.</p>
+  </div>
+  <div class="panel love-box" id="love-game">
+   <form id="love-form" autocomplete="off" novalidate>
+    <div class="love-pair">
+     {% for side in (1..2) %}
+     {% if side == 1 %}{% assign person = 'Your name' %}{% assign whose = 'Your gender' %}
+     {% else %}{% assign person = 'Partner’s name' %}{% assign whose = 'Partner’s gender' %}{% endif %}
+     <div class="love-field">
+      <label for="person-{{ side }}">{{ person }}</label>
+      <input id="person-{{ side }}" type="text" placeholder="{% if side == 1 %}Enter your name{% else %}Enter partner’s name{% endif %}" maxlength="64" spellcheck="false" autocapitalize="words" required aria-describedby="hint-{{ side }}" dir="auto">
+      <p id="hint-{{ side }}" class="bad-input"></p>
+      <fieldset>
+       <legend class="sr">{{ whose }}</legend>
+       {% for option in (1..2) %}
+       <label><input type="radio" name="choice-{{ side }}" value="{% if option == 1 %}Male{% else %}Female{% endif %}"{% if side == option %} checked{% endif %}><span>{% if option == 1 %}Male{% else %}Female{% endif %}</span></label>
+       {% endfor %}
+      </fieldset>
+     </div>
+     {% if side == 1 %}
+     <div class="heart-join" aria-hidden="true">
+      <svg viewBox="0 0 100 84">
+       <use href="#love" x="6" y="8" width="57" height="57" fill="#ffdc51" transform="rotate(-14 34 36)"/>
+       <use href="#love" x="37" y="22" width="58" height="58" fill="#ff91bc" transform="rotate(13 66 51)"/>
+       <path d="M59 14 62 5M70 19 78 12M28 64l-7 6" fill="none" stroke="#211c29" stroke-width="3.4" stroke-linecap="round"/>
+      </svg>
+     </div>
+     {% endif %}
+     {% endfor %}
+    </div>
+    <button class="action primary calculate-love" type="submit" disabled>Calculate love percentage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <button type="button" class="sample-love" hidden>Try Aarav and Mira</button>
+    <noscript><p>Turn on JavaScript to play, or use the worked example below to calculate a score on paper.</p></noscript>
+   </form>
+   <section id="love-result" aria-labelledby="score-heading" hidden>
+    <div class="result-names"><div><bdi id="name-a"></bdi><small id="choice-a"></small></div><span aria-hidden="true">&amp;</span><div><bdi id="name-b"></bdi><small id="choice-b"></small></div></div>
+    <h2 id="score-heading" tabindex="-1"><span class="sr">Your love percentage is </span><span id="love-score"></span></h2>
+    <div class="love-meter" aria-hidden="true"><div><svg viewBox="0 0 36 36"><use href="#love" fill="#ff91bc"/></svg></div></div>
+    <p class="nickname">Your couple nickname <bdi id="blend"></bdi></p>
+    <p id="date-idea"></p>
+    <details id="breakdown"><summary>How did we get this score?</summary><div id="maths"></div></details>
+    <div class="love-actions">
+     <button type="button" class="action primary" id="share-love"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share score</button>
+     <button type="button" class="action" id="save-love"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save card</button>
+    </div>
+    <p id="save-note" role="status">The card includes your names. The share message leaves them out.</p>
+    <div class="edit-love"><button type="button" id="edit-love">Edit names</button><button type="button" id="swap-love">Swap names</button><button type="button" id="clear-love">Start over</button></div>
+   </section>
+  </div>
+  <p class="love-note">Just for fun. Only the spelling counts. Your gender choices stay on this screen.</p>
+ </div>
+</div>
+<section class="lavender love-guide" aria-labelledby="love-how">
+ <div class="wrap love-steps">
+  <div>
+   <h2 id="love-how">How to calculate love percentage by name</h2>
+   <p>Take a pen and write <strong>Aarav</strong> on one line and <strong>Mira</strong> on the next. You can check their score before pressing the button.</p>
+   <ol>
+    <li><strong>Add the letters.</strong> Use A = 1, B = 2 and so on up to Z = 26. Count every occurrence, including all three A’s in Aarav.</li>
+    <li><strong>Pair up matching letters.</strong> A letter can only be used once. Mira has one A, so just one of Aarav’s A’s gets a partner. The two R’s make a second pair.</li>
+    <li><strong>Add five points per pair.</strong> If the total is above 100, subtract 101 until the number is between 0 and 100. That’s the percentage for your names.</li>
+   </ol>
+  </div>
+  <figure class="panel love-sheet">
+   <figcaption>Aarav &amp; Mira</figcaption>
+   <span aria-hidden="true" class="tape"></span>
+   <div class="love-letters"><mark>A</mark><span>A</span><mark>R</mark><span>A</span><span>V</span></div>
+   <p>1 + 1 + 18 + 1 + 22 = <strong>43</strong></p>
+   <div class="love-letters"><span>M</span><span>I</span><mark>R</mark><mark>A</mark></div>
+   <p>13 + 9 + 18 + 1 = <strong>41</strong></p>
+   <p class="love-sum">2 pairs × 5 points = 10</p>
+   <strong>43 + 41 + 10 = <em>94%</em></strong>
+  </figure>
+ </div>
+</section>
+<div class="wrap love-read">
+ <section>
+  <h2>What changes your love score?</h2>
+  <p>Try the same game with Ravi and Riya. Their names add up to 50 and 53. R, I and A give them 15 extra points. The total is 118, so the meter goes past 100, back to zero and lands on <strong>17%</strong>.</p>
+  <p>Now shorten Riya to Ria. Removing the Y takes away 25 points. All three pairs still match, but the total is now 93. The score jumps from 17% to <strong>93%</strong> because of one letter. That’s a good reason to take even a very high score lightly.</p>
+  <p>For a different game with the same names, try the <a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a>. In FLAMES, the letters you cross out disappear. Here, those same letters earn extra points.</p>
+ </section>
+ <section>
+  <h2>Love calculator questions</h2>
+  <details><summary>Can two names get 100%?</summary><p>Yes. Try Ravi and Tara. Their names are worth 50 and 40 points. They share an R and one A, so the bonus is 10. That makes 100% exactly. You can also score 100% with a total of 201 after one trip around the meter.</p></details>
+  <details><summary>Can I enter names in Hindi?</summary><p>Yes. Try आरव and मीरा. For letters outside A–Z, the game takes the letter’s Unicode number, divides it by 26 and adds one to the remainder. A vowel sign stays with its letter for matching. Writing a name in another script can change the score. Spaces, punctuation and capitalisation don’t count.</p></details>
+  <details><summary>Does it matter who goes first?</summary><p>The percentage stays the same. The nickname takes the first part of the first name and the last part of the second. Aarav and Mira become <strong>Aara</strong>. Reverse them and you’ll see <strong>Miav</strong>. Choose Swap names to try both.</p></details>
+  <details><summary>Do the Male and Female options affect the result?</summary><p>They label the names on your result screen. You can choose either option on each side. Switching a selection leaves the percentage and nickname unchanged.</p></details>
+  <details><summary>Does a high score mean my crush likes me?</summary><p>A name game can’t tell you how someone feels. If you’re deciding what you want, the <a href="{{ '/friendship-love-calculator.html' | relative_url }}">Friendship or a Crush quiz</a> gives you six situations to think through. For a lighter way to start a chat, pick a <a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">question to ask a friend</a>.</p></details>
+  <details><summary>What gets saved or shared?</summary><p>The game calculates on your device. Save card creates a PNG with both names, your score and nickname. Share score opens a preview with the percentage, a question and a link to this game. Check the preview before sharing. See our <a href="{{ '/privacy-policy.html#sharing' | relative_url }}">sharing policy</a> for details.</p></details>
+ </section>
+ <p>Playing with a friend? Compare the same names in the <a href="{{ '/' | relative_url }}#name-game">friendship calculator</a> or browse <a href="{{ '/games/' | relative_url }}">all games</a>.</p>
+</div>

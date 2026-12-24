@@ -5,6 +5,13 @@
   label: Two names
   description: Get a score, a nickname for your duo and a question to send with your result card.
 
+- title: Love calculator by name
+  url: "/love-calculator.html"
+  icon: cupid
+  group: names
+  label: Two names
+  description: Find your love percentage, see which letters earned a bonus and take home a couple nickname.
+
 - title: Best friend quiz
   url: "/best-friend-quiz.html"
   icon: quiz
