@@ -1,0 +1,87 @@
+---
+layout: default
+guide: true
+workshop: true
+topic: "Letter writing"
+cover: envelope
+title: "Friendship Anniversary Wishes | 12 Messages for a Best Friend"
+label: "12 friendship anniversary wishes you can make your own"
+permalink: /friendship-anniversary-wishes.html
+description: "Write a note for a first anniversary, a long-distance friend or 1,000 days together. Pick a message, replace a detail and copy your own version."
+intro: "Think of something you could write on a card and leave unsigned. Would your friend know it was from you? Start with the one thing that gives you away."
+invitation: "Here are a few ways to mark our friendship anniversary."
+published_on: "2026-12-25"
+updated: "2026-12-25"
+---
+{% capture story %}
+<h2>For your first year as friends</h2>
+<ol>
+  <li>One year ago I asked if this seat was taken. By Friday you were saving it for me. Happy first friendiversary.</li>
+  <li>A year ago I had to ask how to spell your name. Now I can tell which mood you’re in from the number of extra letters in “okay”.</li>
+  <li>Happy one year to us. Same tea stall after class today? I’ll bring the exact change this time.</li>
+</ol>
+<div class="panel" id="draft" hidden>
+  <h2>Make one sound like you</h2>
+  <label for="source-note">Start with a message</label>
+  <select id="source-note"><option value="">Write my own</option></select>
+  <div class="controls"><button type="button" class="plain" id="load-note">Use this message</button></div>
+  <label for="your-note">Your draft</label>
+  <textarea id="your-note" dir="auto" rows="5" autocomplete="off" placeholder="I still have the…"></textarea>
+  <p class="small">Swap in a place, a phrase or a plan you both know. Editing happens in your browser. Copying puts the text on your clipboard.</p>
+  <div class="controls"><button type="button" class="btn primary" id="copy-note">Copy my message</button><button id="clear-note" class="plain" type="button">Clear draft</button></div>
+  <p role="status" id="note-status"></p>
+</div>
+<h2>For a best friend who hates sentimental messages</h2>
+<ol start="4">
+  <li>I checked. We’ve been saying “we should do this more often” for six years. Saturday at five?</li>
+  <li>Another year of splitting the bill exactly in half even though you had two cold coffees. Happy anniversary. I’ve kept the receipts.</li>
+  <li>Still my favourite person to leave a party early with. Shall we make an appearance somewhere tonight?</li>
+</ol>
+<h2>When you live in different cities</h2>
+<ol start="7">
+  <li>I walked past the old cinema today. They’ve changed the sign again. I took a photo for you, just like I promised I would.</li>
+  <li>Happy friendship anniversary. I miss the ten minutes walking home with you more than any of the big trips. Call me on your walk tonight?</li>
+  <li>It’s been a busy year for both of us. I’m glad we still send each other pictures of very small dogs. Here’s one from this morning.</li>
+</ol>
+<p>Only send the last one if you have a photo ready. If it’s late where your friend lives, try a voice note they can open in the morning. For a slow conversation across time zones, send the first round of <a href="{{ '/games-to-play-over-text.html' | relative_url }}#receipt">The Mystery Receipt</a>.</p>
+<h2>For a milestone you counted in days</h2>
+<ol start="10">
+  <li>100 days since you lent me a pen. I’ve got you a new one. I’m keeping the original.</li>
+  <li>500 days of friendship and I finally remembered your order. Two masala dosas, one extra chutney. Lunch is on me.</li>
+  <li>1,000 days ago we took the wrong bus together. I’d happily miss that stop again. Happy 1,000 days, my friend.</li>
+</ol>
+<p>If you’re writing “1,000 days ago”, use the date marked <strong>1,000 days complete</strong> in the <a href="{{ '/friendship-duration-calculator.html' | relative_url }}">friendship duration calculator</a>. Counting the day you met as day one makes the 1,000th day a day earlier.</p>
+<h2>How to turn a thank-you into a memory</h2>
+<p>“Thanks for always being there” might be exactly what you mean. Give it a second sentence. What did your friend actually do the last time you needed them?</p>
+<blockquote><p>Thanks for always being there. I still remember you staying on the call while I practised my introduction for the seventh time.</p></blockquote>
+<p>Read it aloud once. Would you really say “practised my introduction”? If you’d say “did my whole ‘good morning, everyone’ thing”, put that in. A private joke can carry the whole message.</p>
+<h3>What if you don’t know the date you met?</h3>
+<p>Pick a memory you can place, like the oldest photo you have together. Say “We took this three years ago today” and send the photo. There’s no need to guess when the friendship officially started.</p>
+{% endcapture %}
+{% include workshop.html body=story %}
+<script>
+(() => {
+  const el=id=>document.getElementById(id);
+  const source=el('source-note'), note=el('your-note'), status=el('note-status');
+  const messages=Array.from(document.querySelectorAll('.workshop ol li'),li=>li.textContent);
+  messages.forEach((line,i)=>source.add(new Option((i+1)+'. '+line.slice(0,36)+'…',line)));
+  let previous='';
+  function replace(next){
+    if(note.value.trim() && note.value!==previous && !confirm('Replace your edited draft?'))return;
+    previous=note.value=next;
+    status.textContent='';
+    note.focus();
+  }
+  source.selectedIndex=1;
+  previous=note.value=source.value;
+  el('load-note').onclick=()=>replace(source.value);
+  el('clear-note').onclick=()=>{note.value=previous='';status.textContent='';source.selectedIndex=0;note.focus();};
+  note.oninput=()=>{status.textContent='';};
+  el('copy-note').onclick=async()=>{
+    if(!note.value.trim()){status.textContent='Write something first.';note.focus();return;}
+    try{await navigator.clipboard.writeText(note.value);status.textContent='Copied. Paste it into your chat when you’re ready.';}
+    catch{note.focus();note.select();status.textContent='Use Copy on the selected message.';}
+  };
+  el('draft').hidden=false;
+})();
+</script>

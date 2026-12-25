@@ -1,0 +1,104 @@
+---
+layout: default
+guide: true
+workshop: true
+on_home: true
+topic: "Two players"
+cover: messages
+title: "5 Games to Play Over Text With a Friend | Copy the First Move"
+label: "5 games to play over text with a friend"
+permalink: /games-to-play-over-text.html
+description: "Start a two-player game in WhatsApp or any chat. Copy an opening message, see a sample reply and learn how to finish each round."
+intro: "You send “Two bus tickets, a safety pin and a mango.” Your friend replies “The wedding where my sandal broke?” That’s a whole round of The Mystery Receipt. Here are five games you can start in the chat you already have open."
+invitation: "Pick a game and send me the first move."
+published_on: "2026-12-25"
+updated: "2026-12-25"
+---
+{% capture story %}
+<nav aria-label="Choose a texting game" class="note">
+  <strong>How much time do you have?</strong>
+  <ul>
+    <li>One reply between classes — <a href="#receipt">The Mystery Receipt</a></li>
+    <li>Two minutes at a bus stop — <a href="#word">One Word Off</a></li>
+    <li>A whole evening, a message at a time — <a href="#reviews">Bad Reviews</a></li>
+    <li>Just met someone — <a href="#shop">The Ridiculous Shop</a></li>
+    <li>Waiting for a train together — <a href="#story">Five Words Each</a></li>
+  </ul>
+</nav>
+<section id="receipt">
+  <h2>1. The Mystery Receipt</h2>
+  <p>Pick a day you both remember. List three objects from it as if they appeared on a receipt. Your friend gets two guesses. After the first miss, add one sound from that day.</p>
+  <blockquote><p>Guess which day I’m thinking of. Three clues. Two bus tickets, a safety pin and a mango. You get two guesses.</p></blockquote>
+  <blockquote class="reply"><p>The wedding where my sandal broke?</p></blockquote>
+  <p>One point for naming the occasion. Give a bonus point if your friend can tell you what happened to one of the objects. In this case, who actually ate the mango?</p>
+  <p>Swap in your own three objects before sending. If your friend remembers the event differently, let them write the receipt for the same day. See which items appeared on both lists.</p>
+</section>
+<section id="word">
+  <h2>2. One Word Off</h2>
+  <p>Change one word in a familiar saying. The replacement should sound almost reasonable. Your friend has one reply to put the original word back.</p>
+  <blockquote><p>Fix the one wrong word, then send me one to fix. A watched kettle never boils.</p></blockquote>
+  <blockquote class="reply"><p>Pot! Your turn. Too many cooks spoil the soup.</p></blockquote>
+  <p>We had “broth” in mind. If two versions are common where you live, accept either and move on. Play three rounds each. You can use the lines your teachers kept repeating if you went to the same school.</p>
+</section>
+<section id="reviews">
+  <h2>3. Bad Reviews</h2>
+  <p>Write a one-star review of an everyday object. Describe a real feature as if it were a terrible design decision. Leave out the name of the object.</p>
+  <blockquote><p>Guess the object from my one-star review. Every time I finally fall asleep on the bus, this thing taps my wrist and tells me to stand up.</p></blockquote>
+  <blockquote class="reply"><p>Your fitness tracker? Mine told me to go for a walk in the middle of a film.</p></blockquote>
+  <p>Your friend takes over as the unhappy customer. For a harder round, ban the words you’d use to search for the object online.</p>
+  <blockquote class="reply"><p>One star. I paid for all twelve numbers. Makes me look at two tiny sticks to find out which one matters.</p></blockquote>
+  <p>Answer in a single guess, then write the next review. A wall clock and a watch with hands both fit the last clue. Agree on a point for either.</p>
+</section>
+<section id="shop">
+  <h2>4. The Ridiculous Shop</h2>
+  <p>One player runs a shop with just three things for sale. The other player has a problem. They have to buy two items and explain how they’ll solve it.</p>
+  <blockquote><p>My shop sells a spoon, a bedsheet and a bicycle bell. You need to entertain a bored six-year-old. Pick two items and tell me your plan.</p></blockquote>
+  <blockquote class="reply"><p>Bedsheet and bell. I’m a ghost who delivers parcels. Ring once for a delivery, twice for a haunting.</p></blockquote>
+  <p>The shopkeeper gets one objection, such as “The bell is broken.” One reply to rescue the plan wins the round. Switch roles and keep the unsold item in the shop.</p>
+</section>
+<section id="story">
+  <h2>5. Five Words Each</h2>
+  <p>Write a story in six messages. Each player sends exactly five words at a time. The last message has to bring back something from the first.</p>
+  <blockquote><p>Let’s write six lines, five words each. Bring back something from line one at the end. I’ll start.<br><br>My suitcase started ringing again.</p></blockquote>
+  <blockquote class="reply"><p>Grandma answered before I could.</p></blockquote>
+  <p>Here’s how the next four turns might go.</p>
+  <ol start="3">
+    <li>“Wrong number,” she whispered, smiling.</li>
+    <li>Then every locker started buzzing.</li>
+    <li>We picked up our bags.</li>
+    <li>My suitcase had thirty voicemails.</li>
+  </ol>
+  <p>Count words separated by spaces. “Don’t” is one word. If somebody sends six, the other person gets to delete one. You win together if the ending still makes sense.</p>
+</section>
+<h2>For a chat where replies come hours apart</h2>
+<p>Send one self-contained clue from Bad Reviews and leave the answer in your notes. Avoid a timer. When your friend replies tomorrow, you’ll still remember what you meant.</p>
+<p>Want to hear the story behind a guess? Pick one of these <a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a>. If you’re sitting together, try the <a href="{{ '/best-friend-quiz.html' | relative_url }}">pass-the-phone best friend quiz</a>.</p>
+{% endcapture %}
+{% include workshop.html body=story %}
+<script>
+for(const section of document.querySelectorAll('.workshop section')){
+  const box=section.querySelector('blockquote');
+  const opening=box.querySelector('p');
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='opener';
+  button.textContent='Copy first message';
+  button.setAttribute('aria-label','Copy first message for '+section.querySelector('h2').textContent.slice(3));
+  const status=document.createElement('span');
+  status.setAttribute('role','status');
+  button.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(opening.innerText);
+      status.textContent='Copied. Paste it into your chat.';
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(opening);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent='Use Copy on the selected text.';
+    }
+  };
+  box.append(button,status);
+}
+</script>

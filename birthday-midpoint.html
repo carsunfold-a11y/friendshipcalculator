@@ -1,0 +1,90 @@
+---
+layout: default
+guide: true
+workshop: true
+topic: "Birthday maths"
+cover: cake
+title: "Birthday Midpoint Calculator | Halfway Between Two Birthdays"
+label: "How to find the date halfway between two birthdays"
+permalink: /birthday-midpoint.html
+description: "Find your next shared birthday using just two days and months. See how to count across New Year, split an odd gap and handle 29 February."
+intro: "If your birthday is 28 December and your friend’s is 5 January, meet on 1 January. It’s four days from either birthday. The trick is to count the nights between the dates, even when you have to turn the calendar over."
+invitation: "When should we celebrate our birthdays together?"
+published_on: "2026-12-25"
+updated: "2026-12-25"
+---
+{% capture story %}
+<form id="midpoint" class="panel" autocomplete="off" hidden>
+  <h2>Birthday midpoint calculator</h2>
+  <p class="small">Use the day and month only. We’ll find the next midpoint on the shorter route around the calendar.</p>
+  {% assign months = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
+  {% for i in (1..2) %}
+  <fieldset>
+    <legend>{% if i == 1 %}Your birthday{% else %}Friend’s birthday{% endif %}</legend>
+    <div class="dates">
+      <label>Day<input id="day-{{ i }}" inputmode="numeric" type="text" required maxlength="2" pattern="[0-9]{1,2}" placeholder="DD"></label>
+      <label>Month<select id="month-{{ i }}" required><option value="">Month</option>
+        {% for month in months %}<option value="{{ forloop.index }}">{{ month }}</option>{% endfor %}
+      </select></label>
+    </div>
+  </fieldset>
+  {% endfor %}
+  <div class="controls"><button class="btn primary" type="submit">Find our middle date</button><button type="reset" class="plain">Clear</button></div>
+  <div class="result" id="mid-answer" aria-live="polite"></div>
+</form>
+<h2>Count it on a paper calendar</h2>
+<p>Draw a little ring around each birthday. Start at the first ring and mark one dot for every square you move forward. Stop when you reach the other ring. Leave the starting square blank.</p>
+<ol>
+  <li><strong>Check both ways.</strong> From 5 January to 28 December takes almost the whole year. From 28 December to the next 5 January takes eight nights. Use the shorter stretch for a joint party.</li>
+  <li><strong>Halve the number of nights.</strong> Eight divided by two is four.</li>
+  <li><strong>Move four squares.</strong> From 28 December you land on 29, 30, 31 and finally 1 January. Another four moves take you to 5 January. That’s your check.</li>
+</ol>
+<h2>What if the middle falls between two dates?</h2>
+<p>Say one of you was born on 9 July and the other on 14 July. That’s five nights. Counting two nights from either end lands you on two different squares.</p>
+<div class="note"><strong>11 July</strong> is two days after the first birthday and three before the second. <strong>12 July</strong> reverses those distances. Pick the evening you can both stay out later.</div>
+<p>For consecutive birthdays there’s no spare day in the middle. You’ll see the two birthdays themselves. If you already share a birthday, you’ll get just that date.</p>
+<h2>February can move the party</h2>
+<p>In 2027, 27 February and 2 March are three nights apart. Try 28 February or 1 March. In 2028, you have four nights and a single middle date, 29 February.</p>
+<p>For a friend born on 29 February, this tool uses 28 February in shorter years. If they usually celebrate on 1 March, enter that instead for the year you’re planning.</p>
+<h3>Which year does the calculator use?</h3>
+<p>For each year we compare the gap within that year with the gap from the later birthday to the earlier one in the following year. If they tie, we stay within the year. We start checking in the previous year so a January party that starts counting in December won’t get skipped. We show the first pair whose midpoint hasn’t completely passed.</p>
+<h2>How is this different from a half birthday?</h2>
+<p>A half birthday belongs to one person, about six months after their birthday. A birthday midpoint belongs to the pair. You can find it without knowing how old either of you is.</p>
+<p>For the time between your actual dates of birth, try the <a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">friendship calculator by date of birth</a>. If you want to celebrate the day you first met, use the <a href="{{ '/friendship-duration-calculator.html' | relative_url }}">friendship anniversary countdown</a>.</p>
+{% endcapture %}
+{% include workshop.html body=story %}
+<script>
+(() => {
+  'use strict';
+  {% include birthday-midpoint.js %}
+  const form=document.getElementById('midpoint'), answer=document.getElementById('mid-answer');
+  const clear=()=>{
+    answer.replaceChildren();
+    for(const field of form.querySelectorAll('input'))field.setCustomValidity('');
+  };
+  form.oninput=form.onreset=clear;
+  form.onsubmit=e=>{
+    e.preventDefault();
+    clear();
+    const dates=[];
+    for(const i of [1,2]){
+      const field=document.getElementById('day-'+i);
+      const month=+document.getElementById('month-'+i).value;
+      const last=new Date(Date.UTC(2000,month,0)).getUTCDate();
+      if(+field.value<1||+field.value>last){
+        field.setCustomValidity('Choose a day from 1 to '+last+' for this month.');
+        field.reportValidity();
+        return;
+      }
+      dates.push(new Date(Date.UTC(2000,month-1,+field.value)));
+    }
+    const now=new Date();
+    const today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    const result=birthdayMidpoint(...dates,today);
+    const heading=document.createElement('b');
+    heading.textContent=result.dates;
+    answer.append(heading,result.note);
+  };
+  form.hidden=false;
+})();
+</script>

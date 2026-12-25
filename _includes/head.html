@@ -38,6 +38,9 @@
 {% elsif page.url == '/love-calculator.html' %}
 <link rel="stylesheet" href="{{ '/assets/css/love.css' | relative_url }}">
 {% endif %}
+{% if page.workshop %}
+<link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}">
+{% endif %}
 {% include schema.html %}
 <noscript>
   <style>

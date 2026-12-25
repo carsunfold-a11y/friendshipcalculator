@@ -2,12 +2,12 @@
 layout: default
 title: "Friendship Calculator by Date of Birth | Score & Age Gap"
 label: "By date of birth"
-description: "Enter two birth dates to get a playful friendship score, your exact age gap and both birthday countdowns. See the maths and save a card without dates."
+description: "Compare two dates of birth for a friendship score, age gap and birthday countdowns. Find a date halfway between your birthdays and save a score card."
 updated: "2026-12-25"
 permalink: "/friendship-calculator-by-date-of-birth.html"
 ---
 {% comment %}The default layout supplies the site header, footer and base styles.
-Keep the birthday styles and script in this page so a single upload is enough.{% endcomment %}
+The calculator and the birthday guide share the same date rules.{% endcomment %}
 {% capture birthday_styles %}
 /* Birthday game. Colours inherit the shared Jekyll theme. */
 #birthday-game{--bd-line:#c8bfd4;--bd-shadow:#211c29;--bd-field:#fffcf5;--bd-bad:#a3214a}
@@ -66,7 +66,10 @@ Keep the birthday styles and script in this page so a single upload is enough.{%
 .bd-next{display:flex;align-items:center;gap:15px;justify-content:space-between;border-bottom:1px solid var(--bd-line);padding:9px 0;text-align:left;line-height:1.28}
 .bd-next strong{white-space:nowrap;font-size:16px}
 .bd-first strong{color:var(--link)}
-#bd-breakdown{text-align:left;margin-top:8px}
+#bd-breakdown,#bd-middle{text-align:left;margin-top:8px}
+#bd-middle strong{color:var(--link);display:block;font-size:18px}
+#bd-middle p{margin:4px 0 8px}
+@media(max-width:480px){.bd-wrap .crumbs{font-size:12px;gap:5px}.bd-wrap .crumbs a{flex:none}}
 #bd-math{margin:4px 0}
 .bd-options{gap:12px;margin-top:18px}
 .bd-options .btn{flex:1;padding:13px 4px;gap:7px}
@@ -173,7 +176,7 @@ Keep the birthday styles and script in this page so a single upload is enough.{%
   "operatingSystem": "Any",
   "browserRequirements": "JavaScript enabled",
   "offers": {"@type":"Offer","price":"0","priceCurrency":"INR"},
-  "featureList": ["Birthday match score","Age difference in years, months and days","Birthday countdowns","Downloadable score card"]
+  "featureList": ["Birthday match score","Age difference in years, months and days","Birthday countdowns","Birthday midpoint","Downloadable score card"]
 }
 </script>
 <div id="birthday-game">
@@ -183,7 +186,7 @@ Keep the birthday styles and script in this page so a single upload is enough.{%
       <div class="bd-split">
         <div class="bd-story">
           <h1 id="birthday-title">Friendship Calculator <span>by Date of Birth<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1>
-          <p>How close are your birthdays? Find your friendship score, your exact age gap and who gets cake next.</p>
+          <p>How close are your birthdays? Find your friendship score, your exact age gap and who gets cake next. You can also find a day halfway between your birthdays.</p>
           <div class="bd-art" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" class="pal star" viewBox="0 0 320 323" aria-hidden="true" fill="none" stroke="#211c29" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
   <ellipse cx="168" cy="299" rx="102" ry="9" fill="#211c29" opacity=".12" stroke="none"/>
@@ -323,6 +326,12 @@ Keep the birthday styles and script in this page so a single upload is enough.{%
             <h3 id="bd-next">Birthday countdown</h3>
             <div class="bd-next"><p><bdi id="bd-who1"></bdi><span id="bd-when1"></span></p><strong id="bd-left1"></strong></div>
             <div class="bd-next"><p><bdi id="bd-who2"></bdi><span id="bd-when2"></span></p><strong id="bd-left2"></strong></div>
+            <details id="bd-middle">
+              <summary>Halfway between our birthdays</summary>
+              <strong id="bd-date"></strong>
+              <p id="bd-reason"></p>
+              <a href="{{ '/birthday-midpoint.html' | relative_url }}">How we pick the middle date</a>
+            </details>
             <details id="bd-breakdown"><summary>See the maths</summary><p id="bd-math"></p><a href="#method">How the points work</a></details>
             <div class="bd-options">
               <button type="button" class="btn primary" id="bd-share"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share score</button>
@@ -368,6 +377,9 @@ Keep the birthday styles and script in this page so a single upload is enough.{%
     <h2>Age gap or birthday gap?</h2>
     <p>Your <strong>age gap</strong> is the time between the two birth dates, including the years. We count complete calendar months from the earlier date, then any days left over. If the target month is shorter, we use its last day. That makes 31 January to 28 February one month in a non-leap year.</p>
     <p>Your <strong>birthday gap</strong> ignores birth years. It shows how close the two celebrations fall on our game calendar. The countdown uses real dates instead, so it can differ by a day when February is involved.</p>
+    <h2>Where should we put a joint birthday on the calendar?</h2>
+    <p>If one birthday is 31 December and the other is 2 January, try New Year’s Day. Open <strong>Halfway between our birthdays</strong> in your results for the next midpoint on the shorter stretch of the calendar. An odd number of days gives you two equally close choices.</p>
+    <p>If you know the days and months but want to leave out the birth years, use the <a href="{{ '/birthday-midpoint.html' | relative_url }}">birthday midpoint guide</a>.</p>
     <h2>What if you only know their name?</h2>
     <p>Try the <a href="{{ '/' | relative_url }}">friendship calculator by names</a>. It scores the spelling of two names. Here, switching from a full name to a nickname changes only the labels on your screen. You can leave both names blank.</p>
   </section>
@@ -453,9 +465,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dob>today()) return invalid('y','Use a birth date on or before today.');
     return dob;
   }
+  {% include birthday-midpoint.js %}
   function updateCountdown() {
     if (!current) return;
     const now=today();
+    const middle=birthdayMidpoint(...current.dates,now);
+    $('bd-date').textContent=middle.dates;
+    $('bd-reason').textContent=middle.note;
     const remaining = current.dates.map((d,i)=>{
       const next=nextBirthday(d,now);
       const left=days(now,next);
@@ -487,6 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('bd-arc').textContent=arc?unit(arc,'day'):'Same birthday';
     $('bd-math').textContent='Your dates are '+unit(arc,'day')+' apart on the game calendar. (183 − '+arc+') ÷ 183 × 70 rounds to '+calendar+'. Your birth weekdays, '+weekday(a)+' and '+weekday(b)+', are '+unit(week,'day')+' apart. That adds '+unit(weekdayPoints,'point')+'. Total: '+calendar+' + '+weekdayPoints+' = '+score+'%.';
     $('bd-status').textContent='';
+    $('bd-middle').open=false;
     $('bd-breakdown').open=false;
     updateCountdown();
     form.hidden=true;
@@ -501,8 +518,9 @@ document.addEventListener('DOMContentLoaded', () => {
     current=null;
     result.hidden=true;
     form.hidden=false;
-    for (const key of ['bd-who1','bd-who2','bd-when1','bd-when2','bd-age','bd-total','bd-left1','bd-left2','bd-math','bd-arc','bd-status','bd-duo','bd-score','bd-prompt']) $(key).textContent='';
+    for (const key of ['bd-date','bd-reason','bd-who1','bd-who2','bd-when1','bd-when2','bd-age','bd-total','bd-left1','bd-left2','bd-math','bd-arc','bd-status','bd-duo','bd-score','bd-prompt']) $(key).textContent='';
     $('bd-next').textContent='Birthday countdown';
+    $('bd-middle').open=false;
     $('bd-breakdown').open=false;
     clearError(1);clearError(2);
     $('bd-save').disabled=false;

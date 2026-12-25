@@ -1,0 +1,25 @@
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"Article",
+  "@id":"{{ page.url | absolute_url }}#article","url":{{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+  "headline":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+  "author":{"@type":"Organization","name":{{ site.title | jsonify }},"url":{{ '/' | absolute_url | jsonify }}},
+  "datePublished":{{ page.published_on | jsonify }},"dateModified":{{ page.updated | jsonify }},
+  "inLanguage":{{ site.lang | jsonify }}
+}
+</script>
+<article class="workshop wrap">
+  {% include breadcrumbs.html %}
+  <header>
+    <div>
+      <p class="kicker">{{ page.topic | escape }}</p>
+      <h1>{{ page.label | escape }}</h1>
+    </div>
+    <div class="art">{% include guide-art.html design=page.cover %}</div>
+  </header>
+  <p class="intro-copy">{{ page.intro | escape }}</p>
+  <p class="byline">By <a href="{{ '/about-us.html' | relative_url }}">{{ site.title | escape }}</a> · <time datetime="{{ page.updated }}">{{ page.updated | date: "%-d %B %Y" }}</time></p>
+  {{ include.body }}
+  <aside><a href="{{ '/guides/' | relative_url }}">← All friendship guides</a></aside>
+</article>

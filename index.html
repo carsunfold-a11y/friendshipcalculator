@@ -295,7 +295,7 @@ permalink: "/"
 <section class="directory" id="guides" aria-labelledby="guides-title">
   <h2 id="guides-title">Friendship guides</h2>
   {% assign picks = site.pages | where: "guide", true | where: "on_home", true | sort: "updated" | reverse %}
-  {% for post in picks limit:3 %}
+  {% for post in picks limit:4 %}
     <a class="guide-link" href="{{ post.url | relative_url }}">{{ post.label | default: post.title | escape }}</a>
   {% endfor %}
   <a class="action more-guides" href="{{ '/guides/' | relative_url }}">Read more guides <span aria-hidden="true">→</span></a>
