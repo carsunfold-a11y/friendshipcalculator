@@ -41,7 +41,7 @@
   icon: calendar
   group: dates
   label: Date you met
-  description: Count your days as friends and find the next anniversary or 100-day milestone.
+  description: Count days as friends, plan your next anniversary and save a friendship certificate.
 
 - title: Friendship calculator prank
   url: "/friendship-calculator-prank.html"

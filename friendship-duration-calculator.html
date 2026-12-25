@@ -4,7 +4,8 @@ title: "Friendship Duration Calculator | Days & Next Anniversary"
 label: "Friendship duration calculator"
 description: "Count days, weeks and calendar months since you met. Check your next friendship anniversary and the date of your next 100-day milestone."
 permalink: "/friendship-duration-calculator.html"
-updated: "2026-12-23"
+updated: "2026-12-25"
+script: duration.js
 ---
 {% capture page_style %}
 .play-wrap{width:min(1100px,89%);margin:auto}
@@ -88,6 +89,53 @@ updated: "2026-12-23"
  .play-notes .example{padding:17px}.breakdown{padding-inline:12px}
 }
 
+.result .breakdown{margin:18px 0}
+.duration-actions,.planner-picks,.date-edits{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.duration-actions .btn{flex:1;min-width:130px;margin-top:0;font-size:16px;padding:13px 6px}
+.duration-actions #award{background:var(--yellow);color:var(--ink)}
+.date-edits button.link{margin:4px 6px 0}
+.result #planner{border-block:1px solid #cfc7dd;margin-top:14px}
+#planner summary{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:17px;padding:15px 0;list-style:none}
+#planner summary::-webkit-details-marker{display:none}
+#planner summary:after{content:"+";font-size:24px;line-height:1}
+#planner[open] summary:after{content:"−"}
+#planner .planner-picks{justify-content:stretch;gap:7px;margin:7px 0 14px}
+.planner-picks button{flex:1;min-height:44px;padding:6px 7px;background:var(--cream);border:var(--line);border-radius:13px}
+.planner-picks button[aria-pressed=true]{background:var(--yellow);box-shadow:1px 2px var(--ink)}
+#planner input{margin-bottom:12px}
+#planner label{font-size:16px}
+#timeline{margin:15px 0;padding:0;list-style:none;position:relative}
+#timeline:before{content:"";position:absolute;left:8px;top:18px;bottom:25px;border-left:2px dashed #8979b1}
+#timeline li{position:relative;padding:8px 0 8px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#timeline li:before{content:"";position:absolute;width:14px;height:14px;top:15px;left:0;border:var(--line);border-radius:50%;background:var(--pink)}
+#timeline li+li:before{background:var(--yellow)}
+#timeline b,#timeline small{display:block}
+#timeline small{font-size:14px;color:var(--muted)}
+#timeline button,.result .calendar,.result #tick{font-size:14px;color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.result .calendar,.result #tick{display:block;margin:0 auto}
+.result .breakdown div{flex-wrap:wrap;gap:2px 10px}
+.result .breakdown strong{margin-left:auto}
+#remaining{font-variant-numeric:tabular-nums}
+.result #planner .fine{margin:8px 0 15px;text-align:left}
+.result #download-info:not(:empty){margin-top:10px;font-size:14px}
+.play-notes .example+h2{margin-top:36px}
+.play-grid:has(.result){align-items:start}
+@media(max-width:870px){
+ .play-grid:has(.result) .lead-in,.play-grid:has(.result) .play-art{display:none}
+ .play-grid:has(.result) h1{font-size:clamp(28px,6.8vw,39px)}
+ .play-grid h1{font-size:clamp(30px,8vw,50px);text-wrap:balance}
+ .play-grid .play-art{width:135px;margin:6px auto -7px}
+}
+@media(max-width:420px){
+ .play-wrap .crumbs{gap:4px;font-size:12px}
+ .play-wrap .crumbs a,.play-wrap .crumbs svg{flex:none}
+ .duration-actions .btn{min-width:0;font-size:14px;padding:12px 4px}
+ #timeline li{flex-wrap:wrap;gap:0}
+ #timeline:before{bottom:86px}
+ .result .breakdown div{font-size:14px}
+ .result .breakdown strong{text-align:left;margin:0}
+ .result .breakdown div{flex-direction:column}
+}
 {% endcapture %}
 <link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <script type="application/ld+json">
@@ -97,13 +145,14 @@ updated: "2026-12-23"
  "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
  "name":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
  "applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true,
+ "featureList":["Elapsed days and calendar duration","Friendship anniversary countdown","Custom day milestones","Calendar event download","Friendship certificate"],
  "inLanguage":"en-IN","offers":{"@type":"Offer","price":0,"priceCurrency":"INR"}
 }
 </script>
 <div class="dots" id="game"><div class="play-wrap">{% include breadcrumbs.html %}
 <section class="play-grid" aria-labelledby="gameTitle">
-<div><h1 id="gameTitle">Friendship <span>Duration<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span></h1><p class="lead-in">How long have you been friends? Pick the day you met to find your next anniversary and your next 100-day milestone.</p><svg class="play-art" aria-hidden="true" viewBox="0 0 380 173" fill="none" stroke="#211c29" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="186" cy="155" rx="156" ry="10" fill="#211c29" opacity=".08" stroke="none"/><g transform="rotate(6 190 88)"><rect x="113" y="29" width="159" height="127" rx="18" fill="#fff"/><path d="M113 69V47q0-18 18-18h123q18 0 18 18v22Z" fill="#b495ff"/><path d="M149 17v26m82-26v26" stroke-width="10"/><path d="M135 91h17m14 0h17m14 0h17m-79 29h17m14 0h17m48-29h17m-17 29h17"/><circle cx="204" cy="120" r="18" stroke="#e94e88" fill="none"/></g><g stroke="none"><use href="#smile" fill="#ffdc51" x="18" y="70" width="93" height="93" transform="rotate(-12 65 115)"/><use href="#love" fill="#ff91bc" x="258" y="68" width="102" height="102" transform="rotate(12 308 118)"/><use href="#four" fill="#ff91bc" x="38" y="15" width="31" height="36"/><use href="#four" fill="#b59aff" x="307" y="22" width="37" height="46"/></g><path d="M17 81l-10-7m20-4-6-12m332 38 14-7m-8 20 14-2"/></svg></div>
-<div id="playboard" class="board panel"><form id="dates" autocomplete="off" novalidate><label for="met">When did you meet?</label><input type="date" required id="met" aria-describedby="error"><label for="until">Count up to</label><input type="date" required id="until" aria-describedby="error"><p class="warn" role="alert" id="error"></p><button type="submit" class="btn primary">Count our days →</button><button type="button" class="link" id="today">Use today as the end date</button><button type="button" class="link" id="sample">Try a leap day example</button></form></div>
+<div><h1 id="gameTitle">Friendship <span>Duration<svg class="swoop" viewBox="0 0 356 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda40" d="M3 14Q141 -10 349 9Q359 11 350 18Q185 7 9 22Q-2 22 3 14"/></svg></span> Calculator</h1><p class="lead-in">How long have we been friends? Enter the day you met to count your days, find your next anniversary and save a friendship certificate.</p><svg class="play-art" aria-hidden="true" viewBox="0 0 380 173" fill="none" stroke="#211c29" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="186" cy="155" rx="156" ry="10" fill="#211c29" opacity=".08" stroke="none"/><g transform="rotate(6 190 88)"><rect x="113" y="29" width="159" height="127" rx="18" fill="#fff"/><path d="M113 69V47q0-18 18-18h123q18 0 18 18v22Z" fill="#b495ff"/><path d="M149 17v26m82-26v26" stroke-width="10"/><path d="M135 91h17m14 0h17m14 0h17m-79 29h17m14 0h17m48-29h17m-17 29h17"/><circle cx="204" cy="120" r="18" stroke="#e94e88" fill="none"/></g><g stroke="none"><use href="#smile" fill="#ffdc51" x="18" y="70" width="93" height="93" transform="rotate(-12 65 115)"/><use href="#love" fill="#ff91bc" x="258" y="68" width="102" height="102" transform="rotate(12 308 118)"/><use href="#four" fill="#ff91bc" x="38" y="15" width="31" height="36"/><use href="#four" fill="#b59aff" x="307" y="22" width="37" height="46"/></g><path d="M17 81l-10-7m20-4-6-12m332 38 14-7m-8 20 14-2"/></svg></div>
+<div id="playboard" class="board panel"><form id="dates" autocomplete="off" novalidate><label for="met">When did you meet?</label><input type="date" required id="met" aria-describedby="error"><label for="until">Count up to</label><input type="date" required id="until" aria-describedby="error"><p class="warn" role="alert" id="error"></p><button type="submit" class="btn primary" disabled>Count our days →</button><button type="button" class="link" id="today">Use today as the end date</button><button type="button" class="link" id="sample">Try a leap day example</button></form></div>
 <noscript>Enable JavaScript to play. You can still read the instructions below.</noscript>
 </section></div></div>
 <section class="play-notes" aria-labelledby="instructions">
@@ -136,69 +185,14 @@ updated: "2026-12-23"
   <p>From 29 February 2020 to 28 February 2023, three calendar years have passed. That’s 1,095 days, or 156 weeks and 3 days. Five more days take you to 1,100 on 5 March 2023. The next anniversary falls on 29 February 2024.</p>
 </div>
 
+<h2>How to plan a friendship anniversary</h2>
+<p>Imagine you met on 1 January 2024 and want to send a voice note on your 1,000th day as friends. Open <strong>Plan a milestone</strong> and pick 1,000. The first date, 26 September 2026, is day 1,000 if you count the day you met. The next day, 27 September, marks 1,000 full days together.</p>
+<p>Choose the calendar link beside the date you want. Open the downloaded file in your calendar and pick a reminder time. Each file adds a single all-day event, so you can keep the day private or invite your friend yourself.</p>
+<h3>What should we put on a friendship certificate?</h3>
+<p>The certificate shows the day count without either date. Try adding a personal message when you send it. “1,000 days since you saved me a seat. I still owe you half a sandwich.” If you need a memory to start with, pick a <a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">question for your best friend</a> and answer it separately.</p>
 <h3>Where does the 31st go in a shorter month?</h3>
 <p>The calculator uses the last available day. From 31 January to 28 February 2025 counts as one month. The second full month ends on 31 March because March has a 31st. A leap day anniversary falls on 28 February in an ordinary year.</p>
 <p>Sharing includes the day count. A friend who knows the end date could work out when you met. If you’d prefer to keep that private, send the game link using the header instead.</p>
 </div>
 </section>
-<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Friendship calculator by date of birth</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside><script>
-document.addEventListener('DOMContentLoaded',()=>{
- 'use strict';
- const id=k=>document.getElementById(k), board=id('playboard');
- const pageURL=document.querySelector('link[rel=canonical]').href;
- const draw=(markup,focus=true)=>{
-   board.innerHTML=markup;
-   if(focus){
-     const h=board.querySelector('h2')||board;
-     h.tabIndex=-1;h.focus({preventScroll:true});
-     const r=board.getBoundingClientRect();
-     if(r.top<0||r.bottom>innerHeight)board.scrollIntoView({block:'start'});
-   }
- };
- function share(text){
-   id('shareTitle').textContent='Share with a friend';
-   id('preview').value=text;
-   id('feedback').textContent='';
-   id('native').hidden=!navigator.share;
-   id('share-dialog').showModal();
- }
- id('invite').onclick=()=>share(document.querySelector('h1').innerText.replace(/\s+/g,' ')+'\n'+pageURL);
- const text=(key,value)=>id(key).textContent=value;
- const again=(label='Play again')=>'<button type="button" id="again" class="link">'+label+'</button>';
- const btn=(label,key='go')=>'<button type="button" class="btn primary" id="'+key+'">'+label+'</button>';
- const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
- const initial=board.innerHTML;
- const days=86400000, at=(y,m,d)=>new Date(Date.UTC(y,m,d)), show=d=>d.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
- const iso=d=>d.toISOString().slice(0,10);
- const today=()=>{const t=new Date();return at(t.getFullYear(),t.getMonth(),t.getDate());};
- function init(begin='',until=''){
-   if(begin){draw(initial,false);id('met').value=begin;id('met').focus();}
-   id('until').value=until||iso(today());
-   id('today').onclick=()=>{id('until').value=iso(today());text('error','');};
-   id('sample').onclick=()=>{id('met').value='2020-02-29';id('until').value='2023-02-28';id('dates').requestSubmit();};
-   id('dates').onsubmit=e=>{
-     e.preventDefault();
-     const a=id('met').valueAsDate,b=id('until').valueAsDate;
-     if(!a||!b||a>b||a.getUTCFullYear()<1000||b.getUTCFullYear()>9998){
-       text('error','Enter two valid dates from year 1000 to 9998. The end date must be on or after the day you met.');return;
-     }
-     const y=a.getUTCFullYear(),m=a.getUTCMonth(),d=a.getUTCDate();
-     const plus=n=>at(y,m+n,Math.min(d,at(y,m+n+1,0).getUTCDate()));
-     let months=(b.getUTCFullYear()-y)*12+b.getUTCMonth()-m;
-     if(plus(months)>b) months--;
-     const elapsed=(b-a)/days, years=Math.floor(months/12);
-     const span=[years,months%12,(b-plus(months))/days].map((n,i)=>n?n+' '+['year','month','day'][i]+(n===1?'':'s'):'').filter(Boolean).join(', ')||'You met on this date';
-     const milestone=(Math.floor(elapsed/100)+1)*100;
-     const anniversary=plus(12*(years+1)), left=(anniversary-b)/days;
-     const isAnniversary=years>0 && +plus(12*years)===+b;
-     const weeks=Math.floor(elapsed/7),rest=elapsed%7;
-     draw('<div class="result"><span class="eyebrow">'+(isAnniversary?'Happy friendiversary!':'Time as friends')+'</span><h2>'+elapsed.toLocaleString('en-IN')+(elapsed===1?' day':' days')+'</h2><p><b>'+span+'</b></p><p>'+show(a)+' → '+show(b)+'</p><div class="breakdown"><div>Weeks + days<strong>'+weeks+' + '+rest+'d</strong></div><div>Next anniversary<strong>'+show(anniversary)+'</strong></div><div>Days to go<strong>'+left+'</strong></div><div>'+milestone.toLocaleString('en-IN')+' days together<strong>'+show(new Date(+a+milestone*days))+'</strong></div></div><p class="fine">Upcoming dates are shown relative to your chosen end date. Sharing includes the day count only.</p>'+btn('Share day count','send')+again('Change dates')+plain('Clear dates','clearDays')+'</div>');
-     id('send').onclick=()=>share('Friends for '+elapsed.toLocaleString('en-IN')+(elapsed===1?' day':' days')+' and counting! How long have you known your best friend?\n'+pageURL);
-     id('again').onclick=()=>init(iso(a),iso(b));
-     id('clearDays').onclick=()=>{draw(initial,false);init();id('met').focus();};
-   };
- }
- init();
-
-}, {once:true});
-</script>
+<aside class="wrap related" aria-label="More to explore"><h2>Try this next</h2><ul><li><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Friendship calculator by date of birth</a></li><li><a href="{{ '/questions-to-ask-your-best-friend.html' | relative_url }}">25 questions to ask your best friend</a></li><li><a href="{{ '/best-friend-quiz.html' | relative_url }}">Best friend quiz</a></li></ul></aside>
