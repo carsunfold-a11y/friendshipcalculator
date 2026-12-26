@@ -1,11 +1,12 @@
 ---
 layout: "default"
-title: "Friendship Calculator by Names – Check Your Percentage"
-description: "Enter two names to get a friendship score, a duo nickname and a question to ask your friend. Save your result as a card or try the matching game on paper."
+title: "Friendship Calculator by Names | Get Your Percentage"
+description: "Enter two names to get your friendship percentage, a duo nickname and a question for your friend. Compare your score with the paper game or save a card."
 social_title: "Friendship Calculator – What’s our score?"
 social_description: "Try our names to get a friendship percentage, a nickname and a question for us both."
 script: "calculator.js"
-updated: "2026-12-25"
+preview_card: "friends"
+updated: "2026-12-26"
 permalink: "/"
 ---
 {% capture page_style %}
@@ -21,6 +22,9 @@ permalink: "/"
 .shelf a:nth-child(3n+2) b{background:var(--pink);transform:rotate(2deg)}
 .shelf a:nth-child(3n) b{background:var(--lilac)}
 .shelf span{display:block;color:var(--muted);font-size:16px}
+#comparePaper{margin-top:15px;color:var(--link);font-size:16px}
+#result .form-links{margin-top:5px}
+#scoreContrast{font-size:16px;color:var(--ink);font-weight:bold;text-align:center;margin:14px 0 4px}
 #guides .guide-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
 .directory .more-guides,.directory .more-games{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
 .directory .more-guides:hover,.directory .more-games:hover{background:#ffce29}
@@ -154,6 +158,7 @@ permalink: "/"
       <button class="action primary" id="shareResult"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share result</button>
       <button class="action" id="save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 16v5h16v-5"/></svg>Save card</button>
      </div>
+     <button class="text-button" type="button" id="comparePaper">Compare these names on paper ↓</button>
      <p id="cardError" role="alert" class="error"></p>
      <div class="form-links"><button id="edit" class="text-button">Edit names</button><button class="reset" id="reset"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></svg>Try another pair</button></div>
     </section>
@@ -262,6 +267,7 @@ permalink: "/"
        <div id="wordB"><span class="circled">A</span><span class="circled">R</span><span>Y</span><span class="circled">A</span></div>
       </div>
       <p id="paperDescription" class="sr">Tara and Arya. Six of eight letters circled.</p>
+      <p id="scoreContrast" hidden></p>
       <p class="equation"><span id="math">6 ÷ 8 × 100 = </span><strong id="percent">75%</strong></p>
      </div>
      <form id="paper-form" autocomplete="off" novalidate hidden>
@@ -303,6 +309,7 @@ permalink: "/"
 <section class="faq" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Frequently asked questions</h2>
   <details><summary>Can a calculator tell how close two friends are?</summary><p>No. Your result depends entirely on what you type. A friend who scores 12% might still be the one who picks up your call at 2 a.m. Treat the percentage as a game, especially when you’re comparing results in a group.</p></details>
+  <details><summary>Can I test how well my friends know me?</summary><p>Try the <a href="{{ '/friendship-challenge-quiz.html' | relative_url }}">friendship challenge quiz</a>. You pick five answers and send a link. If you’re sharing one phone, take turns with the <a href="{{ '/best-friend-quiz.html' | relative_url }}">best friend quiz</a>.</p></details>
   <details><summary>Should I use full names or nicknames?</summary><p>Either works. If you and your friend want to compare scores, agree on the spelling first. For a second round, try the names you’ve saved each other as in your contacts.</p></details>
   <details><summary>Can I enter names in Hindi?</summary><p>Yes. Try <span lang="hi">आरव</span> and <span lang="hi">सिया</span>. You can also mix scripts. Typing Aarav instead of <span lang="hi">आरव</span> changes the characters, so the percentage can change too.</p></details>
   <details><summary>Do we need to enter our dates of birth?</summary><p>No. Two names are enough for this game. To compare birthdays and see your age gap, try the <a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">friendship calculator by date of birth</a>.</p></details>

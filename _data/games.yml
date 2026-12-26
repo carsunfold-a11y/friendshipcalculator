@@ -12,12 +12,19 @@
   label: Two names
   description: Find your love percentage, see which letters earned a bonus and take home a couple nickname.
 
+- title: Friendship challenge quiz
+  url: "/friendship-challenge-quiz.html"
+  icon: challenge
+  group: free
+  label: Share a link
+  featured: true
+  description: Pick five answers about yourself. Share a link so friends can guess on their phones and send you their scores.
+
 - title: Best friend quiz
   url: "/best-friend-quiz.html"
   icon: quiz
   group: free
-  label: Two players
-  featured: true
+  label: One phone
   description: Make ten choices, then pass the phone. How many of your answers can your friend predict?
 
 - title: Friendship calculator by date of birth

@@ -42,7 +42,7 @@ Menu file mein `main` wale links desktop aur mobile header mein dikhte hain. `fo
 
 ## Guides
 
-Naye guide ke front matter mein `guide: true`, `topic: "Notebook games"` aur `updated: "YYYY-MM-DD"` (actual date) add karo. Title, label aur description usi article ke liye likho. Guide automatically /guides/ mein dikhegi. Optional `cover` values paper, chat, duo, math aur flames hain. Homepage par select karne ke liye `on_home: true` use karo. Homepage latest updated teen picks dikhata hai.
+Naye guide ke front matter mein `guide: true`, `topic: "Notebook games"` aur `updated: "YYYY-MM-DD"` (actual date) add karo. Title, label aur description usi article ke liye likho. Guide automatically /guides/ mein dikhegi. Topic group ke liye `series: names`, `series: chat` ya `series: dates` daalo. Agar series missing hai to guide Quizzes & conversation mein dikhegi. Optional `cover` values paper, chat, duo, math aur flames hain. Homepage par select karne ke liye `on_home: true` use karo. Homepage latest updated chaar picks dikhata hai.
 
 ## Official guides
 

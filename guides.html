@@ -1,14 +1,19 @@
 ---
 layout: default
-updated: "2026-12-25"
+updated: "2026-12-26"
 permalink: /guides/
-title: "Friendship Guides | Text Games, Birthdays & Paper Games"
+title: "Friendship Guides | Name Games, Birthdays & Quizzes"
 label: "Guides"
-description: "Play a game over text, find a date between two birthdays or write a friendship anniversary message. Explore paper games, quizzes and conversation starters."
+description: "Compare FLAMES with a love percentage, try a paper game, find a shared birthday or start a game over text. Each guide has a worked example or an activity."
 schema_type: CollectionPage
+sections:
+  - {id: names, heading: "Names & paper games"}
+  - {id: chat, heading: "Quizzes & conversation"}
+  - {id: dates, heading: "Birthdays & anniversaries"}
 invitation: "Pick a friendship guide to try together!"
 ---
-{% assign guides = site.pages | where: "guide", true | sort: "updated" | reverse %}
+{% assign articles = site.pages | where: "guide", true | sort: "updated" | reverse %}
+{% assign guides = '' | split: ',' %}
 <div class="dots guide-hub">
   <div class="wrap">
     {% include breadcrumbs.html %}
@@ -16,21 +21,33 @@ invitation: "Pick a friendship guide to try together!"
       <h1>Friendship <span>guides<svg class="swoop" viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q113 -6 274 8Q282 12 272 17Q149 9 6 20Q-1 20 4 13" fill="#ffdc51"/></svg></span></h1>
       <p>Pick a game for the group chat, plan a shared birthday or find the words for a friend who still remembers your first day at school.</p>
     </div>
-    <div class="guide-grid">
-      {% for post in guides %}
+    <nav class="jump" aria-label="Guide topics">
+      {% for group in page.sections %}
+        <a href="#{{ group.id }}">{{ group.heading | escape }}</a>
+      {% endfor %}
+    </nav>
+    {% for group in page.sections %}
+      {% assign posts = articles | where: "series", group.id %}
+      {% assign guides = guides | concat: posts %}
+      <section aria-labelledby="{{ group.id }}">
+      <h2 id="{{ group.id }}">{{ group.heading | escape }}</h2>
+      <div class="guide-grid">
+      {% for post in posts %}
       <article class="story panel">
         <div class="cover cover-{{ post.cover | default: 'duo' | escape }}">
           {% include guide-art.html design=post.cover %}
         </div>
         <div class="story-copy">
           <p class="topic">{{ post.topic | default: 'Friendship' | escape }}</p>
-          <h2><a href="{{ post.url | relative_url }}">{{ post.label | default: post.title | escape }}</a></h2>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.label | default: post.title | escape }}</a></h3>
           <p>{{ post.description | escape }}</p>
           <span class="read-story" aria-hidden="true">Read guide <span>→</span></span>
         </div>
       </article>
       {% endfor %}
-    </div>
+      </div>
+      </section>
+    {% endfor %}
   </div>
 </div>
 <script type="application/ld+json">

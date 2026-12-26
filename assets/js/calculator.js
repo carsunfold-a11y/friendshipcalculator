@@ -102,7 +102,10 @@
     }
   }
   function showForm(reset) {
-    if (reset) form.reset();
+    if (reset) {
+      form.reset();
+      if (customPair && current && customPair.every((n,i)=>current.names[i]===n)) resetSheet();
+    }
     byId('hero-lead').textContent = 'Enter two names to see your friendship percentage.';
     document.querySelectorAll('.bands tbody tr').forEach(tr=>tr.classList.remove('active'));
     result.hidden = true;
@@ -165,6 +168,9 @@
     byId('paperDescription').textContent = names.join(' and ') + '. ' + count + ' of ' + total + ' letters circled.';
     byId('math').textContent = count + ' ÷ ' + total + ' × 100 ' + ((count*100) % total ? '≈ ' : '= ');
     byId('percent').textContent = Math.round(count * 100 / total) + '%';
+    const contrast=byId('scoreContrast');
+    contrast.hidden=!customPair;
+    contrast.textContent=customPair ? 'Name score '+calculate(names).score+'% · Letter Match' : '';
   }
   function paperMode(editing) {
     byId('worksheet').hidden = editing;
@@ -186,12 +192,16 @@
     paperMode(false);
     byId('editPaper').focus();
   };
-  byId('paperReset').onclick = () => {
+  function resetSheet() {
+    paperMode(false);
     customPair = null;
     paperForm.reset();
     renderPaper(['Tara','Arya']);
     byId('editPaper').textContent = 'Try your names';
     byId('paperReset').hidden=true;
+  }
+  byId('paperReset').onclick = () => {
+    resetSheet();
     byId('editPaper').focus();
   };
   paperForm.addEventListener('submit', e => {
@@ -205,6 +215,10 @@
       paperFields[bad].focus();
       return;
     }
+    compareSheet(names);
+  });
+  byId('comparePaper').onclick=()=>compareSheet(current.names);
+  function compareSheet(names) {
     customPair = names;
     renderPaper(names);
     paperMode(false);
@@ -213,8 +227,8 @@
     byId('worksheet').focus({preventScroll:true});
     const bounds = byId('worksheet').getBoundingClientRect();
     if (bounds.top < 0 || bounds.bottom > innerHeight)
-      byId('worksheet').scrollIntoView({block:'start'});
-  });
+      byId('worksheet').scrollIntoView({block:'center'});
+  }
 
   byId('shareResult').onclick = () => {
     byId('share-dialog').dispatchEvent(new CustomEvent('show-score', { detail: current }));

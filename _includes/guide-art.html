@@ -1,6 +1,20 @@
 <svg viewBox="0 0 300 174" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#211c29" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     {% case include.design %}
+    {% when 'versus' %}
+    <g transform="rotate(-9 94 80)">
+      <rect x="29" y="31" width="130" height="102" rx="16" fill="#b79afe"/>
+      <rect x="23" y="24" width="130" height="102" rx="16" fill="white"/>
+      <text x="88" y="86" fill="#5631b6" stroke="none" font-family="DM, sans-serif" font-weight="bold" text-anchor="middle" font-size="34">100%</text>
+      <path d="M51 98h66" stroke="#ff91bc" stroke-width="6"/>
+    </g>
+    <g transform="rotate(10 202 95)">
+      <rect x="160" y="40" width="111" height="110" rx="17" fill="#ffdc51"/>
+      <rect x="155" y="34" width="110" height="110" rx="17" fill="white"/>
+      <path d="M226 60h-34v56h34M192 88h26" stroke-width="9"/>
+    </g>
+    <use href="#love" fill="#ff91bc" x="110" y="84" width="72" height="72"/>
+    <use href="#four" fill="#ffdc51" x="139" y="7" width="30" height="34"/>
     {% when 'cake' %}
     <g transform="rotate(-5 150 88)">
       <ellipse cx="150" cy="137" rx="105" ry="19" fill="#b695ff"/>

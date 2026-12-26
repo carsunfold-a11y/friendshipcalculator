@@ -1,10 +1,11 @@
 ---
 layout: "default"
-title: "FLAMES Calculator by Names | See Every Round"
+title: "FLAMES Calculator by Name | Friendship, Love & All 5 Rounds"
 label: "FLAMES calculator"
-description: "Cross out shared letters and see each of the five FLAMES rounds. Try two names or follow a worked example with Tara and Arjun."
+compares_names: true
+description: "Enter two names to play FLAMES. See which letters cancel, where each round starts and how you get Friends, Love, Affection, Marriage, Enemies or Siblings."
 permalink: "/flames-calculator.html"
-updated: "2026-12-24"
+updated: "2026-12-26"
 ---
 {% capture page_style %}
 .play-wrap{width:min(1100px,89%);margin:auto}
@@ -88,6 +89,7 @@ updated: "2026-12-24"
  .play-notes .example{padding:17px}.breakdown{padding-inline:12px}
 }
 
+@media(max-width:480px){.play-wrap .crumbs{font-size:12px;gap:5px}.play-wrap .crumbs a{flex:none}}
 {% endcapture %}
 <link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <script type="application/ld+json">
@@ -138,6 +140,9 @@ updated: "2026-12-24"
 </table>
 <p>Riya and Riaa leave different letters, yet both give a count of two. Once the count is set, the spelling has done its job. Swapping the two names also leaves the count unchanged.</p>
 
+<h2>Does L in FLAMES mean 100% on a love calculator?</h2>
+<p>No. FLAMES only needs a count of the letters left over. A love percentage can change with the value of each letter. For instance, replace Y in Riya with A and keep Mira as the first name. FLAMES still ends on E, but our love score changes from 8% to 85%.</p>
+<p><a href="{{ '/love-calculator-vs-flames.html' | relative_url }}">Run both games on the same names</a> to see which letter made the difference.</p>
 <h3>Try one without the calculator</h3>
 <p>Anna and Anu have seven letters between them. How many are left after you cross out the pairs?</p>
 <details>
@@ -178,11 +183,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const plain=(label,key)=>'<button type="button" class="link" id="'+key+'">'+label+'</button>';
  const start=board.innerHTML;
  const meanings={F:['Friends','You can both claim the last samosa. Who would actually split it?'],L:['Love','A dramatic ending for a few crossed-out letters. Only a person can tell you how they feel.'],A:['Affection','Send a small thank-you for a favour you still remember.'],M:['Marriage','The notebook has skipped quite a few chapters. Who would pick the playlist?'],E:['Enemies','Perfect for a rematch. Try nicknames and see which letter survives.'],S:['Siblings','You argue over the remote and still save each other a seat.']};
- function letters(s){
-   const clean=s.normalize('NFC').toLowerCase().normalize('NFC');
-   const units=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(clean),v=>v.segment):clean.match(/\p{L}\p{M}*/gu)||[];
-   return units.filter(s=>/\p{L}/u.test(s));
- }
+ const {flameLetters:letters,flameRounds}=window.FCNames;
  function init(focus=false){
    if(focus){draw(start,false);id('word1').focus();}
    id('sample').onclick=()=>{id('word1').value='Tara';id('word2').value='Arjun';id('flameForm').requestSubmit();};
@@ -191,22 +192,9 @@ document.addEventListener('DOMContentLoaded',()=>{
      const words=[1,2].map(i=>letters(id('word'+i).value));
      const bad=words.findIndex(w=>!w.length);
      if(bad>=0){text('error','Use at least one letter in each name.');id('word'+(bad+1)).focus();return;}
-     const used=[new Set(),new Set()];
-     words[0].forEach((c,i)=>{
-       const j=words[1].findIndex((k,j)=>k===c&&!used[1].has(j));
-       if(j>=0){used[0].add(i);used[1].add(j);}
-     });
-     const count=words[0].length+words[1].length-2*used[0].size;
-     const ring=Array.from('FLAMES'), steps=[];
-     let cursor=0;
-     while(count && ring.length>1){
-       const first=ring[cursor%ring.length];
-       cursor=(cursor+count-1)%ring.length;
-       const deleted=ring.splice(cursor,1)[0];
-       steps.push('Start at '+first+'. Cross out '+deleted+'. Left: '+ring.join(' ')+'.');
-     }
-     const [answer,hint]=count?meanings[ring[0]]:['Perfect cancellation','Every letter has a partner. There is no count to run, so there’s no final FLAMES letter. Try one nickname.'];
-     draw('<div class="result"><span class="eyebrow">'+(count?'Last letter · '+ring[0]:'Zero letters left')+'</span><h2>'+answer+'</h2><p>'+hint+'</p><div class="breakdown"><p>Matching letters crossed out</p><div class="pairs" id="line0"></div><div class="pairs" id="line1"></div><p><strong>'+count+' left</strong> after removing '+used[0].size+' matching '+(used[0].size===1?'pair':'pairs')+'.</p></div>'+(count?'<details><summary>Show all five rounds</summary><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>':'')+btn('Share result','send')+again('Try another pair')+'</div>');
+     const {used,count,steps,last}=flameRounds(words);
+     const [answer,hint]=count?meanings[last]:['Perfect cancellation','Every letter has a partner. There is no count to run, so there’s no final FLAMES letter. Try one nickname.'];
+     draw('<div class="result"><span class="eyebrow">'+(count?'Last letter · '+last:'Zero letters left')+'</span><h2>'+answer+'</h2><p>'+hint+'</p><div class="breakdown"><p>Matching letters crossed out</p><div class="pairs" id="line0"></div><div class="pairs" id="line1"></div><p><strong>'+count+' left</strong> after removing '+used[0].size+' matching '+(used[0].size===1?'pair':'pairs')+'.</p></div>'+(count?'<details><summary>Show all five rounds</summary><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>':'')+btn('Share result','send')+again('Try another pair')+'</div>');
      words.forEach((w,i)=>w.forEach((ch,j)=>{
        const node=document.createElement(used[i].has(j)?'del':'span');
        node.textContent=/^[a-z]$/.test(ch)?ch.toUpperCase():ch;

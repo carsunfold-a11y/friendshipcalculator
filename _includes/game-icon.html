@@ -1,6 +1,14 @@
 <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
   <g stroke="#211c29" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
     {% case include.icon %}
+    {% when 'challenge' %}
+      <g transform="rotate(-10 41 46)">
+        <rect x="16" y="10" width="46" height="77" rx="9" fill="#ffdc51"/>
+        <rect x="22" y="18" width="34" height="55" rx="4" fill="#fff"/>
+        <path d="M36 80h6M29 43l7 7 13-15" stroke-width="4"/>
+      </g>
+      <path d="M52 34h34q9 0 9 9v19q0 8-8 8H73l-10 10 1-10H52q-8 0-8-8V43q0-9 8-9Z" fill="#ff91bc"/>
+      <path d="M58 52h.1m11 0h.1m11 0h.1" stroke-width="6"/>
     {% when 'names' %}
       <use href="#smile" fill="#ffdc51" width="57" height="57" x="4" y="14" transform="rotate(-12 33 43)"/>
       <use href="#love" fill="#ff91bc" width="55" height="55" x="40" y="33" transform="rotate(13 67 60)"/>

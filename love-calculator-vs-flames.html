@@ -1,0 +1,81 @@
+---
+layout: default
+guide: true
+series: names
+workshop: true
+compares_names: true
+preview_card: "versus"
+script: compare.js
+topic: "Name games"
+cover: versus
+title: "Love Calculator vs FLAMES | Why 100% Can Mean Enemies"
+label: "Why does the love calculator say 100% and FLAMES say Enemies?"
+permalink: /love-calculator-vs-flames.html
+description: "Try the same pair of names in both games. Trace Ravi and Tara’s 100% score, follow the five FLAMES rounds and see what one extra A does."
+intro: "Ravi and Tara get 100% in our love calculator. In a school notebook, the same two names leave E for Enemies. The difference starts with the two letters they share. One game gives them points for R and A. The other crosses them out."
+invitation: "Can you find two names that score 100% and end on L in FLAMES?"
+published_on: "2026-12-26"
+updated: "2026-12-26"
+---
+{% capture story %}
+<form class="panel" id="both-games" autocomplete="off" hidden>
+  <h2>Try the same names in both games</h2>
+  <div class="two-names">
+    <label>First name<input maxlength="48" dir="auto" type="text" id="left-name" value="Ravi" required spellcheck="false"></label>
+    <label>Second name<input maxlength="48" dir="auto" type="text" id="right-name" value="Tara" required spellcheck="false"></label>
+  </div>
+  <div class="controls">
+    <button type="submit" class="btn primary">Compare results</button>
+    <button type="reset" class="plain">Clear names</button>
+  </div>
+  <p class="small">Use nicknames if you like. Your entries stay on this page.</p>
+  <div id="compare-result" aria-live="polite" aria-atomic="true" hidden>
+    <div class="twin">
+      <div><span>Love calculator</span><strong id="percent"></strong><p id="points"></p></div>
+      <div><span>FLAMES</span><strong id="ending"></strong><p id="count"></p></div>
+    </div>
+    <details id="notes">
+      <summary>Check the working</summary>
+      <div id="explanation"></div>
+    </details>
+  </div>
+  <div class="presets" role="group" aria-label="Load an example pair">
+    <button type="button">Ravi &amp; Tara</button>
+    <button type="button">Ravi &amp; Taara</button>
+    <button type="button">Meera &amp; Reema</button>
+  </div>
+</form>
+<h2>Where do the 100 points come from?</h2>
+<p>Write the alphabet over the numbers 1 to 26. For Ravi, the four letters are worth 18, 1, 22 and 9. That’s 50. For Tara, they’re worth 20, 1, 18 and 1. That’s 40.</p>
+<p>Now pair the two R’s and one A from each name. The spare A in Tara has no partner, so you have two pairs. The <a href="{{ '/love-calculator.html' | relative_url }}">love calculator</a> awards five extra points for each pair.</p>
+<div class="note"><strong>50 + 40 + 10 = 100%</strong><br>Cover the spare A with your thumb. The pair bonus stays at ten, but the letter total goes down by one.</div>
+<h2>Why is E the last letter in FLAMES?</h2>
+<p>Cross out the same pairs with a pencil. In <del>R</del><del>A</del>VI you have V and I left. In T<del>A</del><del>R</del>A you have T and A. That’s four letters. Count to four each time, starting just after the letter you crossed out last.</p>
+<table class="rounds">
+  <caption>Ravi and Tara, counting by fours</caption>
+  <thead><tr><th scope="col">Round</th><th scope="col">Say aloud</th><th scope="col">Remove</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>F L A M</td><td>M</td></tr>
+    <tr><th scope="row">2</th><td>E S F L</td><td>L</td></tr>
+    <tr><th scope="row">3</th><td>A E S F</td><td>F</td></tr>
+    <tr><th scope="row">4</th><td>A E S A</td><td>A</td></tr>
+    <tr><th scope="row">5</th><td>E S E S</td><td>S</td></tr>
+  </tbody>
+</table>
+<p>Only E remains. If you got a different letter, check round two. After crossing out M, say E as one. Restarting at F changes the rest of the game. You can try another count with the <a href="{{ '/how-to-play-flames-on-paper.html' | relative_url }}">paper FLAMES walkthrough</a>.</p>
+<h2>Try adding just one A</h2>
+<p>Change Tara to Taara. Before you press the example button above, guess what happens to a score of 100 when you add one more point.</p>
+<details>
+  <summary>See what changes for Ravi and Taara</summary>
+  <p>Ravi still has only one A to match. The bonus stays at ten. The total becomes 50 + 41 + 10 = 101. Our meter has 101 possible results, from 0 to 100, so 101 takes you back to <strong>0%</strong>.</p>
+  <p>In FLAMES the extra A stays on the page, so the count goes up to five. Cross out E, M, S, L and A. Now you have <strong>F for Friends</strong>.</p>
+</details>
+<h2>Can you get 100% and L for Love together?</h2>
+<p>Try to find two names with no shared letters. You’ll need 100 letter points without a bonus. A total of ten letters between the names gives you a count that lands on L at the end.</p>
+<details>
+  <summary>One pair that works</summary>
+  <p>Ajay adds up to 37. Nikhil adds up to 63. They share no letters. Count by tens to remove M, A, S, F and E. Check the rounds on the <a href="{{ '/flames-calculator.html' | relative_url }}">FLAMES calculator</a>.</p>
+</details>
+<p>These rules belong to the games on this site. Changing a spelling can flip either answer without changing a thing between two people. If you want a score based on what you remember about each other, try the <a href="{{ '/friendship-challenge-quiz.html' | relative_url }}">friendship challenge</a>.</p>
+{% endcapture %}
+{% include workshop.html body=story %}

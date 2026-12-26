@@ -14,3 +14,10 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      series: chat

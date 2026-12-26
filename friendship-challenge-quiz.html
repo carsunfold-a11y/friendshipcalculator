@@ -1,0 +1,88 @@
+---
+layout: default
+title: "Friendship Challenge Quiz | Make a Quiz for Your Friends"
+label: "Friendship challenge quiz"
+description: "Choose five questions about yourself and share a quiz link on WhatsApp. Your friends can guess on their own phones, compare answers and send their score back."
+permalink: /friendship-challenge-quiz.html
+updated: "2026-12-26"
+script: challenge.js
+invitation: "Which of us knows the other better? Make a five-question friendship challenge."
+social_title: "Can you get 5 out of 5?"
+social_description: "Five guesses. Compare answers, then take a turn making your own friendship challenge."
+preview_card: "challenge"
+---
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"WebApplication",
+  "@id":"{{ page.url | absolute_url }}#quiz","url":{{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage":{"@id":"{{ page.url | absolute_url }}#webpage"},
+  "name":{{ page.label | jsonify }},"description":{{ page.description | jsonify }},
+  "applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,
+  "featureList":["Five-question quiz builder","Shareable challenge link","Side-by-side answer review"],
+  "inLanguage":"en-IN","offers":{"@type":"Offer","price":0,"priceCurrency":"INR"}
+}
+</script>
+<div class="dots challenge">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <section class="challenge-grid" aria-labelledby="challenge-title">
+      <div class="intro">
+        <h1 id="challenge-title">Friendship <span>Challenge<svg class="swoop" viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q113 -6 274 8Q282 12 272 17Q149 9 6 20Q-1 20 4 13" fill="#ffdc51"/></svg></span> Quiz</h1>
+        <p id="pitch">Pick five answers about yourself. Send a link and let your friends guess on their phones.</p>
+        <svg class="phone-pals" aria-hidden="true" viewBox="0 0 350 168" fill="none" stroke="#211c29" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="169" cy="148" rx="144" ry="10" stroke="none" fill="#211c29" opacity=".09"/>
+          <g transform="rotate(-10 95 85)">
+            <rect x="51" y="14" width="90" height="136" rx="20" fill="#a580f9"/>
+            <rect x="59" y="22" width="74" height="108" rx="14" fill="white" stroke-width="3"/>
+            <path d="M86 31h20M91 140h10"/>
+            <use stroke="none" href="#smile" x="65" y="46" width="62" height="62" fill="#ffdc51"/>
+          </g>
+          <g transform="rotate(11 258 85)">
+            <rect x="208" y="14" width="90" height="136" rx="20" fill="#ffdc51"/>
+            <rect x="216" y="22" width="74" height="108" rx="14" fill="#fff" stroke-width="3"/>
+            <path d="M243 31h20M248 140h10"/>
+            <use stroke="none" href="#love" x="222" y="47" width="62" height="62" fill="#ff91bc"/>
+          </g>
+          <path d="M150 43h45q15 0 15 14v16q0 15-15 15h-18l-16 15V88h-11q-14 0-14-15V57q0-14 14-14Z" fill="#b3edd8"/>
+          <path d="M158 66h.1m15 0h.1m15 0h.1" stroke-width="8"/>
+          <path d="M21 67 9 56m9 31-13-1m317-24 9-12m-5 31 16-4"/>
+          <use href="#four" x="150" y="4" width="26" height="32" fill="#ff91bc" stroke="none"/>
+          <use href="#four" x="169" y="108" width="25" height="31" fill="#ffdc51" stroke="none"/>
+        </svg>
+      </div>
+      <div class="panel" id="quiz">
+        <h2>Can your friend guess all five?</h2>
+        <p>Pick one answer per question. You can swap any prompt before you send the link.</p>
+        <noscript><p>Turn on JavaScript to make a quiz link or play the five questions below in your chat.</p></noscript>
+      </div>
+    </section>
+  </div>
+</div>
+<section class="challenge-notes wrap" aria-labelledby="send-challenge">
+  <h2 id="send-challenge">How to send a friendship challenge on WhatsApp</h2>
+  <ol>
+    <li><strong>Answer as yourself.</strong> Pick what you’d actually do this weekend. If none of the choices fit, use <strong>Swap question</strong>. There are four prompts for each spot.</li>
+    <li><strong>Review your five answers.</strong> Tap one to change it. When you’re happy, choose <strong>Create quiz link</strong>. The link contains your answer key, so anyone who gets it can play and see your picks.</li>
+    <li><strong>Choose Share quiz.</strong> Read the message, then choose WhatsApp and pick a chat. You can also copy just the link. Keep the short code after the # when you paste it.</li>
+  </ol>
+  <h2>Who got the surprise right?</h2>
+  <p>Say you usually order chips at the cinema. You choose “Popcorn” because you’ve already had lunch. Your friend guesses chips. They get zero for that question, even if they’ve bought your snacks a dozen times.</p>
+  <p>Each matching guess earns one point. Four matches give you 4 out of 5. After the last guess, compare the choices side by side. Ask what made your friend so sure about the one they missed.</p>
+  <div class="chat-test">
+    <h2>Five questions for a round without a link</h2>
+    <p>Write down your five letters first. Send the questions in a chat, then compare your letters with your friend’s reply. You can play this round without opening the quiz.</p>
+    <ol>
+      <li>I’ve got the window seat. Am I looking outside, taking photos or asleep before we leave?</li>
+      <li>My train is an hour late. Will I buy a snack, call you or finish a chapter?</li>
+      <li>What comes home from the trip? A postcard, a fridge magnet or a pocketful of tickets?</li>
+      <li>I have room for one more photo. Do I pick the view, the food or the two of us?</li>
+      <li>When do I unpack? As soon as I arrive, the next morning or when I need the bag again?</li>
+    </ol>
+    <p>First choice is A, second is B, third is C. If you wrote <b>A B C C A</b> and your friend sends <b>A A C C B</b>, they matched questions 1, 3 and 4.</p>
+  </div>
+  <h2>Where do my friends’ scores go?</h2>
+  <p>Each friend sees their own score. They can send it back using <strong>Share my score</strong>. Nothing gets posted automatically. To compare a group, send everyone the same link and ask for scores in the chat before anyone shares the answers.</p>
+  <p>There’s no account or public leaderboard. Keep a copy of your link if you want another round. A new link won’t cancel one you’ve sent. See <a href="{{ '/privacy-policy.html' | relative_url }}#sharing">what’s in a quiz link</a>.</p>
+  <h2>Playing together on one phone?</h2>
+  <p>Try the <a href="{{ '/best-friend-quiz.html' | relative_url }}">ten-question best friend quiz</a> and pass the phone between turns. For a game with no answer key, send a clue from <a href="{{ '/games-to-play-over-text.html' | relative_url }}#reviews">Bad Reviews</a>.</p>
+</section>

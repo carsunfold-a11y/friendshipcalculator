@@ -17,10 +17,7 @@
   ];
   let current;
 
-  // One base letter plus its marks makes a matching unit in either name.
-  const letters = text => text.toLowerCase().normalize('NFC').match(/\p{L}\p{M}*/gu) || [];
-  const value = letter => /^[a-z]/.test(letter) ? letter.charCodeAt(0) - 96 : letter.codePointAt(0) % 26 + 1;
-  const sum = list => list.reduce((n, letter) => n + value(letter), 0);
+  const {letters,value,loveScore}=window.FCNames;
 
   function nickname(names) {
     const segments = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
@@ -35,20 +32,8 @@
   }
 
   function calculate(names) {
-    const groups = names.map(letters);
-    const remaining = groups[1].slice();
-    const paired = [];
-    for (const letter of groups[0]) {
-      const index = remaining.indexOf(letter);
-      if (index === -1) continue;
-      remaining.splice(index, 1);
-      paired.push(letter);
-    }
-    const totals = groups.map(sum);
-    const bonus = paired.length * 5;
-    const total = totals[0] + totals[1] + bonus;
-    const score = total % 101;
-    return {names, groups, paired, totals, bonus, total, score, blend:nickname(names), question:questions[score % questions.length]};
+    const game=loveScore(names);
+    return {...game,blend:nickname(names),question:questions[game.score % questions.length]};
   }
 
   function explain(game) {
