@@ -9,31 +9,6 @@ preview_card: "friends"
 updated: "2026-12-26"
 permalink: "/"
 ---
-{% capture page_style %}
-.extras{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.extras a,.copy .learn a{color:var(--link);font-weight:bold;text-decoration:underline;text-underline-offset:4px;font-size:16px}
-.directory{width:min(1070px,88%);margin:auto;padding:56px 0 15px}
-.directory h2{margin-bottom:26px}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
-.shelf a{border:var(--edge);border-radius:18px;background:#fff;box-shadow:4px 5px var(--ink);padding:22px 22px 24px;display:block}
-.shelf a:hover,.shelf a:focus-visible{background:var(--lilac)}
-.shelf strong{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.13;margin:15px 0 10px}
-.shelf b{border:var(--line);padding:3px 11px;background:var(--yellow);display:inline-block;border-radius:12px;font-size:14px;color:var(--ink);transform:rotate(-2deg)}
-.shelf a:nth-child(3n+2) b{background:var(--pink);transform:rotate(2deg)}
-.shelf a:nth-child(3n) b{background:var(--lilac)}
-.shelf span{display:block;color:var(--muted);font-size:16px}
-#comparePaper{margin-top:15px;color:var(--link);font-size:16px}
-#result .form-links{margin-top:5px}
-#scoreContrast{font-size:16px;color:var(--ink);font-weight:bold;text-align:center;margin:14px 0 4px}
-#guides .guide-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
-.directory .more-guides,.directory .more-games{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
-.directory .more-guides:hover,.directory .more-games:hover{background:#ffce29}
-#guides .guide-link:after{content:"→";color:var(--purple);font-size:23px}
-@media(max-width:850px){.shelf{grid-template-columns:1fr;gap:20px}.shelf strong{margin:10px 0 6px}}
-@media(max-width:580px){.shelf{grid-template-columns:1fr;gap:20px}.directory{padding-top:42px}.shelf a{padding:18px}.shelf strong{margin:12px 0 7px}}
-
-{% endcapture %}
-<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <section class="hero" aria-labelledby="title">
   <div class="doodles" aria-hidden="true">
    <svg class="loop" viewBox="0 0 180 110" fill="none" stroke="#211c29" stroke-width="3.2" stroke-linecap="round"><path d="M3 95C54 103 102 28 68 26C34 24 43 94 150 22" stroke-dasharray="7 8"/><path d="M121 26L155 17L143 49" stroke-width="4"/></svg>
@@ -164,7 +139,7 @@ permalink: "/"
     </section>
    </div>
    <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 15v2"/></svg>Just for fun. We don’t save your names.</p>
-   <div class="extras"><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Try birthdays</a><a href="{{ '/flames-calculator.html' | relative_url }}">Play FLAMES</a><a href="{{ '/love-calculator.html' | relative_url }}">Love calculator</a><a href="{{ '/games/' | relative_url }}">All games</a></div>
+   <div class="extras"><a href="{{ '/friendship-calculator-by-date-of-birth.html' | relative_url }}">Try birthdays</a><a href="{{ '/friendship-duration-calculator.html' | relative_url }}">Count our days</a><a href="{{ '/flames-calculator.html' | relative_url }}">Play FLAMES</a><a href="{{ '/love-calculator.html' | relative_url }}">Love calculator</a><a href="{{ '/games/' | relative_url }}">All games</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 24Q88 -12 178 24T358 24T538 24T718 24T898 24T1078 24T1258 24T1438 24L1442 23V52H-2Z" fill="#eee7ff" stroke="#211c29" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
  </section>

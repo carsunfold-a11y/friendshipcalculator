@@ -8,6 +8,7 @@
 .story:hover{transform:translateY(-3px);box-shadow:6px 9px var(--ink)}
 .cover{display:grid;place-items:center;border-bottom:var(--edge);background-color:#eee7ff;background-image:radial-gradient(#211c2917 1px,transparent 1.5px);background-size:18px 18px;padding:14px}
 .cover svg{width:min(100%,260px);height:auto}
+.cover-memories{background-color:#cff3ec}
 .cover-envelope{background-color:#ffe0e9}
 .cover-messages{background-color:#d0f2e4}
 .cover-cake{background-color:#ffe88a}

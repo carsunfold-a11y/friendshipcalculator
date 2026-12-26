@@ -1,4 +1,5 @@
 ---
+styles: [game-board]
 layout: "default"
 title: "FLAMES Calculator by Name | Friendship, Love & All 5 Rounds"
 label: "FLAMES calculator"
@@ -7,91 +8,6 @@ description: "Enter two names to play FLAMES. See which letters cancel, where ea
 permalink: "/flames-calculator.html"
 updated: "2026-12-26"
 ---
-{% capture page_style %}
-.play-wrap{width:min(1100px,89%);margin:auto}
-.play-grid{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(35px,5vw,80px);padding:55px 0 84px}
-.play-grid>*{min-width:0}
-.play-grid h1{font-size:clamp(51px,5.35vw,74px);letter-spacing:-.06em;line-height:1.02;text-wrap:initial}
-.play-grid h1 span{display:table}
-.play-grid .lead-in{margin:27px 0 0;max-width:465px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
-.play-art{width:min(345px,84%);margin:24px 0 0}
-.board{padding:clamp(23px,2.5vw,37px);scroll-margin-top:22px;line-height:1.5;overflow-wrap:anywhere}
-.board h2{font-size:clamp(23px,2vw,30px);margin:0 0 16px}
-.board p{font-size:16px}
-.board label{display:block;font-size:17px;font-weight:700}
-.board input,.board select{display:block;min-width:0;width:100%;height:53px;margin:7px 0 19px;border:var(--line);border-radius:13px;padding:0 13px;font-size:17px;background:var(--cream);color:inherit}
-.board input[type=date]{appearance:none;line-height:1.3}
-.board .namebox{position:relative}
-.namebox svg{position:absolute;width:26px;height:26px;top:13px;left:13px}
-.namebox input{padding-left:50px}
-.board .btn{width:100%;padding:14px 9px;font-size:17px}
-.board .btn:hover{transform:translateY(-1px)}
-.board .btn:active{transform:translate(2px,2px)}
-.board .link,.linklike{display:block;font-size:15px;color:var(--link);text-decoration:underline;text-underline-offset:4px;margin:10px auto 0;padding:9px 4px}
-.board p.fine{font-size:14px;line-height:1.45;text-align:center;margin-top:15px}
-.board .warn{color:#a62247;font-weight:700;margin-bottom:13px}
-.board .warn:empty{display:none}
-.board .result{text-align:center}
-.result h2{font-size:clamp(32px,3vw,43px);color:var(--link);margin:8px 0 12px}
-.result .eyebrow{display:inline-block;line-height:1.35;font-weight:700;padding:5px 14px;transform:rotate(-2deg);border-radius:8px;background:var(--yellow);border:2px solid var(--ink);margin-bottom:7px;font-size:16px}
-.result p+p{margin-top:10px}
-.result details{margin-top:17px;text-align:left;font-size:15px}
-.result summary{color:var(--link);font-weight:700;padding-block:7px}
-.result .btn{margin-top:20px}
-.result ol{padding-left:23px}
-.result li{padding:5px 0}
-.result .pairs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
-.result .pairs span{border:1.5px solid;border-radius:7px;padding:1px 7px;font-weight:700}
-.result .pairs del{background:var(--lilac);color:#5d5368;padding:1px 6px;border-radius:6px;text-decoration:line-through 2px #9f3155}
-.breakdown{padding:12px 16px;border-radius:15px;background:var(--lilac);margin-top:16px;text-align:left}
-.breakdown div{padding:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:15px}
-.breakdown div+div{border-top:1px dashed #aba2c4}
-.breakdown strong{text-align:right}
-.board progress{accent-color:var(--purple);display:block;width:100%;height:13px;margin:8px 0 20px}
-.board .choices{display:grid;gap:12px}
-.board .choices button,.board .themes button{border:2px solid var(--ink);padding:11px;border-radius:12px;text-align:left;background:var(--cream);font-size:16px;line-height:1.4}
-.board .choices button:hover,.board .themes button[aria-pressed=true]{background:var(--lilac);border-color:#6945c8;color:var(--link)}
-.board .themes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px auto}
-.board .themes button{text-align:center}
-.board .stamp{width:auto;margin:6px auto 20px;transform:none;border:2px dashed var(--ink);padding:18px 12px;border-radius:18px;text-align:center;background:var(--cream)}
-.board .stamp b{color:var(--link);font-size:35px;display:block;letter-spacing:-.04em}
-.board .stamp p{font-size:17px}
-.board button:focus-visible{outline-offset:3px}
-.board h2:focus,.board:focus{outline:0}
-.play-notes{border-block:var(--line);background:var(--lilac)}
-.play-notes>div{padding:60px 0;max-width:800px}
-.play-notes h2{font-size:clamp(28px,3vw,37px)}
-.play-notes h3{margin-top:27px;font-size:22px}
-.play-notes p,.play-notes ol{margin-top:14px}
-.play-notes ol{padding-left:24px}
-.play-notes li{padding-left:4px;margin-bottom:6px}
-.play-notes .example{border:2px solid;border-radius:16px;background:var(--cream);padding:21px 24px;margin:23px 0}
-.example strong{color:var(--ink)}
-.play-notes .example p:first-child{margin-top:0}
-.related{padding:42px 0 54px;max-width:800px}
-.related h2{font-size:26px}
-.related ul{list-style:none;padding:0;margin-top:15px}
-.related li{border-top:1px solid #c9bdd9;padding:11px 0}
-.related a{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.related a:after{content:'→';font-size:22px}
-@media(max-width:870px){
- .play-grid{grid-template-columns:minmax(0,1fr);max-width:545px;margin:auto;gap:17px;padding:29px 0 52px}
- .play-grid h1{font-size:clamp(38px,9.5vw,58px);text-align:center}
- .play-grid h1 span{display:inline-block}
- .play-grid .lead-in{font-size:17px;margin:19px auto 0;text-align:center;max-width:450px}
- .play-art{width:190px;margin:10px auto -14px}
- .play-notes>div{padding:43px 0}
-}
-@media(max-width:500px){
- .play-wrap{width:90%}.board{padding:22px 18px;border-radius:19px;box-shadow:4px 5px}
- .board .themes button{font-size:15px}.board .btn{font-size:16px}
- .play-art{width:162px}.play-grid{padding-top:24px}.play-grid .lead-in{font-size:16px}
- .play-notes .example{padding:17px}.breakdown{padding-inline:12px}
-}
-
-@media(max-width:480px){.play-wrap .crumbs{font-size:12px;gap:5px}.play-wrap .crumbs a{flex:none}}
-{% endcapture %}
-<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <script type="application/ld+json">
 {
  "@context":"https://schema.org","@type":"WebApplication",

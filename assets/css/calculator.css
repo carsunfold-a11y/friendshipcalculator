@@ -206,3 +206,25 @@ figcaption{margin:23px auto 0;font-size:15px;line-height:1.5;max-width:370px;col
  .how h2{font-size:28px}
  .how h2 svg{width:19px}
 }
+
+.extras{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.extras a,.copy .learn a{color:var(--link);font-weight:bold;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.directory{width:min(1070px,88%);margin:auto;padding:56px 0 15px}
+.directory h2{margin-bottom:26px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.shelf a{border:var(--edge);border-radius:18px;background:#fff;box-shadow:4px 5px var(--ink);padding:22px 22px 24px;display:block}
+.shelf a:hover,.shelf a:focus-visible{background:var(--lilac)}
+.shelf strong{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.13;margin:15px 0 10px}
+.shelf b{border:var(--line);padding:3px 11px;background:var(--yellow);display:inline-block;border-radius:12px;font-size:14px;color:var(--ink);transform:rotate(-2deg)}
+.shelf a:nth-child(3n+2) b{background:var(--pink);transform:rotate(2deg)}
+.shelf a:nth-child(3n) b{background:var(--lilac)}
+.shelf span{display:block;color:var(--muted);font-size:16px}
+#comparePaper{margin-top:15px;color:var(--link);font-size:16px}
+#result .form-links{margin-top:5px}
+#scoreContrast{font-size:16px;color:var(--ink);font-weight:bold;text-align:center;margin:14px 0 4px}
+#guides .guide-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 2px;border-bottom:1px solid #b9adc6;font-size:clamp(17px,2.1vw,21px);font-weight:bold;letter-spacing:-.025em}
+.directory .more-guides,.directory .more-games{background:var(--yellow);color:var(--ink);width:fit-content;margin:28px auto 0;font-weight:700}
+.directory .more-guides:hover,.directory .more-games:hover{background:#ffce29}
+#guides .guide-link:after{content:"→";color:var(--purple);font-size:23px}
+@media(max-width:850px){.shelf{grid-template-columns:1fr;gap:20px}.shelf strong{margin:10px 0 6px}}
+@media(max-width:580px){.shelf{grid-template-columns:1fr;gap:20px}.directory{padding-top:42px}.shelf a{padding:18px}.shelf strong{margin:12px 0 7px}}

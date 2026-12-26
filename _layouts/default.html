@@ -17,7 +17,7 @@
   <script defer src="{{ '/assets/js/name-games.js' | relative_url }}?v=1"></script>
   {% endif %}
   {% if page.script %}
-  <script defer src="{{ '/assets/js/' | append: page.script | relative_url }}{% if page.script == 'games.js' %}?v=2{% elsif page.script == 'calculator.js' or page.script == 'love.js' %}?v=20261226{% endif %}"></script>
+  <script defer src="{{ '/assets/js/' | append: page.script | relative_url }}{% if page.script == 'games.js' or page.script == 'duration.js' %}?v=2{% elsif page.script == 'calculator.js' or page.script == 'love.js' %}?v=20261226{% endif %}"></script>
   {% endif %}
 </body>
 </html>

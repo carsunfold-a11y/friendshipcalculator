@@ -1,6 +1,22 @@
 <svg viewBox="0 0 300 174" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#211c29" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
     {% case include.design %}
+    {% when 'memories' %}
+    <g transform="rotate(-12 103 89)">
+      <rect x="42" y="19" width="125" height="134" rx="8" fill="white"/>
+      <rect x="52" y="30" width="105" height="90" rx="4" fill="#c6efe0"/>
+      <use href="#smile" fill="#ffdc51" x="70" y="40" width="71" height="71"/>
+      <path d="M76 136h55"/>
+    </g>
+    <g transform="rotate(10 191 90)">
+      <rect x="139" y="18" width="123" height="135" rx="8" fill="white"/>
+      <rect x="149" y="29" width="103" height="90" rx="4" fill="#e4d6ff"/>
+      <use href="#love" fill="#ff91bc" x="165" y="37" width="73" height="73"/>
+      <path d="M175 135h48"/>
+    </g>
+    <path d="M110 14l82-5 1 22-82 6Z" fill="#ffdc51"/>
+    <use href="#four" fill="#ff91bc" x="8" y="81" width="27" height="33"/>
+    <use href="#four" fill="#ffdc51" x="256" y="104" width="33" height="41"/>
     {% when 'versus' %}
     <g transform="rotate(-9 94 80)">
       <rect x="29" y="31" width="130" height="102" rx="16" fill="#b79afe"/>

@@ -31,13 +31,64 @@
  const today=()=>{const t=new Date();return at(t.getFullYear(),t.getMonth(),t.getDate());};
  function init(begin='',until=''){
    if(begin){draw(initial,false);id('met').value=begin;id('met').focus();}
-   id('dates').querySelector('button[type=submit]').disabled=false;
+   const submit=id('dates').querySelector('button[type=submit]');
+   submit.disabled=false;
+   board.querySelector('.date-mode').hidden=false;
+   let approximate=false;
+   function mode(monthOnly){
+     approximate=monthOnly;
+     id('exact-fields').hidden=monthOnly;
+     id('met').disabled=monthOnly;
+     id('month-fields').hidden=!monthOnly;
+     id('sample').hidden=monthOnly;
+     id('exact').setAttribute('aria-pressed',String(!monthOnly));
+     id('approx').setAttribute('aria-pressed',String(monthOnly));
+     submit.textContent=monthOnly?'Estimate our days →':'Count our days →';
+     text('error','');
+     if(monthOnly&&id('met').value&&!id('since-year').value){
+       const [y,m]=id('met').value.split('-');
+       id('since-month').value=String(+m);
+       id('since-year').value=y;
+     }
+   }
+   id('exact').onclick=()=>mode(false);
+   id('approx').onclick=()=>mode(true);
+   id('dates').oninput=()=>text('error','');
    id('until').value=until||iso(today());
    id('today').onclick=()=>{id('until').value=iso(today());text('error','');};
    id('sample').onclick=()=>{id('met').value='2020-02-29';id('until').value='2023-02-28';id('dates').requestSubmit();};
    id('dates').onsubmit=e=>{
      e.preventDefault();
      const a=id('met').valueAsDate,b=id('until').valueAsDate;
+     if(approximate){
+       const m=+id('since-month').value,year=id('since-year').value;
+       if(!m||!/^\d{4}$/.test(year)||+year<1000||+year>9998){
+         text('error','Choose a month and enter a four-digit year from 1000 to 9998.');
+         id(m?'since-year':'since-month').focus();return;
+       }
+       const first=at(+year,m-1,1);
+       if(!b||b<first||b.getUTCFullYear()>9998){
+         text('error','Choose an end date within or after that month, up to year 9998.');
+         id('until').focus();return;
+       }
+       const last=new Date(Math.min(+at(+year,m,0),+b));
+       const low=(b-last)/days,high=(b-first)/days;
+       const fmt=n=>n.toLocaleString('en-US');
+       const range=(low===high?fmt(high):fmt(low)+' to '+fmt(high))+(high===1?' day':' days');
+       draw(`<div class="result"><span class="eyebrow">Estimated time as friends</span>
+         <h2>${range}</h2><p>Counting up to ${show(b)}</p>
+         <div class="breakdown"><div>Earliest possible start<strong>${show(first)}</strong></div>
+         <div>Latest possible start<strong>${show(last)}</strong></div></div>
+         <p>The earlier you met, the longer you’ve been friends. We count completed days, so the day you met counts as zero.</p>
+         <p class="fine">Use an exact date for the anniversary countdown and certificate.</p>
+         ${btn('Change dates','range-edit')}<div class="date-edits">${plain('Clear dates','range-clear')}</div></div>`);
+       id('range-edit').onclick=()=>{
+         draw(initial,false);init('',iso(b));id('approx').click();
+         id('since-year').value=year;id('since-month').value=String(m);id('since-month').focus();
+       };
+       id('range-clear').onclick=()=>{draw(initial,false);init();id('met').focus();};
+       return;
+     }
      if(!a||!b||a>b||a.getUTCFullYear()<1000||b.getUTCFullYear()>9998){
        text('error','Enter two valid dates from year 1000 to 9998. The end date must be on or after the day you met.');return;
      }
@@ -79,6 +130,7 @@
         <ol id="timeline" aria-live="polite"></ol>
         <p class="fine">The first date counts the day you met as day one. The second counts full days since then. Calendar files include the event date.</p>
        </details>
+       <p class="fine"><a href="/1000-days-of-friendship.html#make-card">Make a card with three memories</a></p>
        <p id="download-info" role="status"></p>
        <div class="date-edits">${again('Change dates')}${plain('Clear dates','clearDays')}</div>
      </div>`);

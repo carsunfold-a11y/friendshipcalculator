@@ -1,6 +1,7 @@
 ---
 layout: "default"
 guide: true
+styles: [reading]
 series: chat
 topic: "Conversation cards"
 cover: chat
@@ -11,34 +12,6 @@ description: "Choose from 25 questions for a quiet chat, a long-distance call or
 permalink: "/questions-to-ask-your-best-friend.html"
 updated: "2026-12-23"
 ---
-{% capture page_style %}
-.read,.related{max-width:748px}
-.read .crumbs svg{flex:none}
-.read h1{font-size:clamp(37px,5vw,65px);line-height:1.06;margin:16px 0 22px;overflow-wrap:anywhere}
-.read .tag{display:inline-block;background:var(--yellow);padding:3px 12px;font-weight:bold;color:var(--ink);font-size:15px;border:var(--line);border-radius:9px;transform:rotate(-2deg);margin-top:36px}
-.read .lead{font-size:clamp(19px,2vw,22px);line-height:1.48}
-.read .credit{font-size:14px;border-bottom:var(--line);padding:15px 0 24px}
-.read h2,.related h2{font-size:clamp(25px,3vw,33px);margin:36px 0 16px}
-.read :is(p,ol,ul,details){margin-top:14px}
-.read li,.related li{margin:10px 0;padding-left:4px}
-.read ol,.read ul,.related ul{padding-left:22px}
-.read li::marker,.related li::marker{font-weight:700;color:var(--link)}
-.read .pad{background:white;padding:clamp(16px,4vw,32px);border:var(--edge);border-radius:20px;box-shadow:5px 5px var(--ink);margin:28px 0 34px}
-.read .pad>:first-child{margin-top:0}
-.read .pad .btn{margin:18px 10px 4px 0}
-.read .pad .big{font-size:clamp(21px,3vw,28px);font-weight:bold;color:var(--link);line-height:1.33}
-.read table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,2vw,17px);margin:20px 0 25px}
-.read td,.read th{padding:9px 5px;border-bottom:1px solid #b9aecf}
-.read th{background:var(--lilac);line-height:1.3}
-.read summary{cursor:pointer;color:var(--link);font-weight:bold}
-.read label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:10px 0;font-weight:bold}
-.read input{padding:6px;border:var(--line);border-radius:8px;width:85px}
-.read .formula{border-left:5px solid var(--purple);padding:18px;background:var(--lilac);font-weight:bold;color:var(--ink);border-radius:0 14px 14px 0;margin:24px 0}
-.related{padding:0 0 52px;margin-top:42px;border-top:var(--line)}
-@media print{.site-header,footer,.crumbs,.skip,.related,button,.read .pad .btn{display:none}.read{width:100%}.read h2{break-after:avoid}.read .pad,tr,li{break-inside:avoid}body{background:white;font-size:12pt}.read h1{font-size:26pt}}
-
-{% endcapture %}
-<link rel="stylesheet" href="data:text/css;charset=utf-8,{{ page_style | strip | url_encode | replace: '+', '%20' }}">
 <script type="application/ld+json">
 {
  "@context":"https://schema.org","@type":"Article",

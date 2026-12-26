@@ -1,0 +1,17 @@
+#make-card{scroll-margin-top:16px}
+.card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:start;gap:clamp(16px,3vw,28px);margin:22px 0 14px}
+.card-fields label{margin-bottom:12px}
+.card-fields label:last-of-type{margin-bottom:3px}
+.card-fields .small{color:var(--muted)}
+.card-tools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-preview{text-align:center}
+#memory{width:100%;height:auto;display:block;border-radius:16px;border:var(--line)}
+#preview-hint{font-size:14px;color:var(--muted);margin-top:7px}
+#download-card{margin-top:13px;width:100%;padding-inline:5px}
+#card-warning:not(:empty){font-size:15px;color:#932049;margin-top:15px}
+#make-card [aria-invalid=true]{border-color:#a81b4e}
+@media(max-width:740px){
+ .card-grid{grid-template-columns:100%}
+ .card-preview{max-width:355px;margin:auto;width:100%}
+ .card-fields label{margin-bottom:9px}
+}

@@ -1,0 +1,79 @@
+---
+layout: default
+guide: true
+series: dates
+topic: "Friendship milestones"
+workshop: true
+cover: memories
+on_home: true
+styles: [memories]
+script: memories.js
+title: "1,000 Days of Friendship | Celebration Ideas & Free Card"
+label: "How to celebrate 1,000 days of friendship"
+permalink: /1000-days-of-friendship.html
+published_on: "2026-12-26"
+updated: "2026-12-26"
+description: "Check which date marks 1,000 days, turn three memories into a free card or plan a surprise for a best friend who lives far away."
+intro: "Send your friend a picture of the first place you remember sitting together. Crop it down to one detail, like the chipped blue paint on the bench. Ask them where it is. Keep the full picture for the day you celebrate."
+invitation: "Can you remember where we first sat together? Let’s make a card for our next friendship milestone."
+---
+{% capture story %}
+<p><a href="#make-card">Make a memory card</a> or <a href="#plan">pick a plan for the day</a>.</p>
+<h2>Is it your 1,000th day or 1,000 days since you met?</h2>
+<p>Suppose you met on 1 January 2024. Write a small “1” on that date in a diary. The page marked “1,000” falls on <strong>26 September 2026</strong>. The following morning, on <strong>27 September</strong>, you can say “We met 1,000 days ago.”</p>
+<p>For your dates, open the <a href="{{ '/friendship-duration-calculator.html' | relative_url }}">friendship duration calculator</a>, enter the day you met and choose <strong>Plan a milestone</strong> after counting. Select 1,000. Use the second date for a card that says “1,000 days of friendship”.</p>
+<p>Only remember the month? Choose <strong>Month only</strong> to check the range. If you’re unsure about the exact day, you can leave the number off your card.</p>
+
+<section id="make-card" class="panel" aria-labelledby="card-heading">
+  <h2 id="card-heading">Three memories, one card</h2>
+  <p>Pick a detail from the beginning, a joke you still share and one plan you’d like to keep. Use short phrases, the way you’d write on the back of a photo.</p>
+  <div id="card-studio" hidden>
+    <div class="card-grid">
+      <div class="card-fields">
+        <label>Occasion
+          <select id="occasion">
+            <option value="days">Days of friendship</option>
+            <option value="birthday">Birthday</option>
+            <option value="any">Just because</option>
+          </select>
+        </label>
+        <label id="day-field">Number of days
+          <input type="text" id="day-count" autocomplete="off" inputmode="numeric" value="1000" maxlength="7" aria-describedby="card-warning">
+        </label>
+        <label>Where it started<input type="text" dir="auto" id="start-line" maxlength="52" autocomplete="off" placeholder="The blue bench by the gate"></label>
+        <label>Still makes us laugh<input type="text" dir="auto" id="joke-line" maxlength="52" autocomplete="off" placeholder="Calling every pigeon Gary"></label>
+        <label>Next on our list<input type="text" dir="auto" id="plan-line" maxlength="52" autocomplete="off" placeholder="A train to Jaipur this winter"></label>
+        <span class="small">Up to 52 characters per line.</span>
+        <div class="card-tools">
+          <button type="button" class="plain" id="example-card">Try an example</button>
+          <button type="button" class="plain" id="clear-card">Clear</button>
+        </div>
+      </div>
+      <div class="card-preview">
+        <canvas id="memory" width="1080" height="1350" role="img" aria-label="Preview of your memory card"></canvas>
+        <p id="preview-hint" class="small">Example card</p>
+        <button class="btn primary" id="download-card" type="button">Save card as PNG ↓</button>
+        <p id="card-warning" role="alert"></p>
+        <p id="card-status" role="status"></p>
+      </div>
+    </div>
+    <p class="small">The image includes the words you enter. Check for private details before sharing. Your browser makes the card here. We don’t keep a copy.</p>
+  </div>
+  <noscript><p>You can make this on paper too. Fold a sheet into thirds. Write one memory in each of the first two panels and an invitation in the last.</p></noscript>
+</section>
+
+<h2 id="plan">Pick a celebration that fits the two of you</h2>
+<h3>If you have twenty minutes after class</h3>
+<p>Meet at the first place you used to wait for each other. Each of you brings a snack the other person liked back then. Take a photo in your old spots. If one spot has disappeared, draw it in on a printout and write what used to be there.</p>
+<h3>If you live in different cities</h3>
+<p>Agree on a time to take a ten-minute walk. At the halfway point, both of you stop and record fifteen seconds of whatever you can hear. Exchange the clips and guess where the other person is. Keep strangers’ conversations out of the recording.</p>
+<p>Can’t find a time that works? Send a <a href="{{ '/games-to-play-over-text.html' | relative_url }}#receipt">mystery receipt</a> from a day you spent together. Your friend can play when they wake up.</p>
+<h3>If one of you always forgets the date</h3>
+<p>Give them an invitation instead of a test. Try “We’ve had 1,000 days to find the best sandwich in town. I’ve narrowed it down to two. Saturday at one?” For a quieter note, start with one of these <a href="{{ '/friendship-anniversary-wishes.html' | relative_url }}">friendship anniversary messages</a>.</p>
+
+<h2>Make something to open after 2,000 days</h2>
+<p>Each write a prediction on a scrap of paper. Who will still be using the same phone? Which café will you be meeting at? What’s one phrase you’ll both have stopped saying?</p>
+<p>Swap envelopes, seal them and write the opening date on the outside. To get that date, keep the original start date in the calculator and type 2000 under <strong>Plan a milestone</strong>. Save the date for 2,000 completed days to your calendar. If you’re counting from 1 January 2024, that’s 23 June 2029.</p>
+<p>If you’d rather tie your next catch-up to both birthdays, try a <a href="{{ '/birthday-midpoint.html' | relative_url }}">date halfway between them</a>.</p>
+{% endcapture %}
+{% include workshop.html body=story %}
